@@ -1,4 +1,4 @@
-# The Requirements #
+## The Requirements ##
 
 We have, in our specifications, tables of quantities.
 Some of these quantities have units, some don't. Some of these
@@ -14,6 +14,9 @@ So we really want to be able to put some quantities together in a
 data-structure, while NOT making their units invisible.  The datatype Q
 is a non-solution as, while it allows all sorts of quantities to be put
 together, it hides the units.
+
+## Solution Design ##
+### Problems ###
 
 I had thought of Prisms as a technique to allow us to solve this
 problem.  It is, and it isn't.  A prism allows you to deconstruct a
@@ -50,6 +53,8 @@ essentially the same as
 However, that data-type is not really what we want, as it forces us to
 split up types (such as FundUnit and DerUChunk) that don't need to be
 split.  So the original design of MUChunk is best.  So how do we get there?
+
+### Solution ###
 
 1. Define a new way to see units:
 
