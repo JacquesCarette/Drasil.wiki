@@ -18,11 +18,8 @@ together, it hides the units.
 ## Solution Design ##
 ### Problems ###
 
-I had thought of Prisms as a technique to allow us to solve this
-problem.  It is, and it isn't.  A prism allows you to deconstruct a
-(generalization of) a sum type, i.e. a set of alternatives. [Note that
-they might come in quite handy for some of our ASTs like LaTeX and HTML
-- but that is a digression].   So let's look at MUChunk:
+I had thought of Prisms as a technique to allow us to solve this problem.  It is, and it isn't.  A prism allows you to deconstruct a (generalization of) a sum type, i.e. a set of alternatives. [Note that they might come in quite handy for some of our ASTs like LaTeX and HTML - but that is a digression].
+So let's look at MUChunk:
 
     data MUChunk where --May have Unit chunk
        Has :: (Quantity h, Unit h) => h -> MUChunk
@@ -58,14 +55,14 @@ split.  So the original design of MUChunk is best.  So how do we get there?
 
 1. Define a new way to see units:
 
-    class Quantity u => Unit' u where
-       unit' :: Simple Lens u (Maybe USymb)
+        class Quantity u => Unit' u where
+           unit' :: Simple Lens u (Maybe USymb)
 
 2. Define an instance of MUChunk of this different lens:
 
-    instance Unit' MUChunk where
-       unit' f (Has    h) = fmap (Has . maybe h (\t -> set unit t h)) (f $ Just $ h^.unit)
-       unit' f (HasNot h) = fmap (HasNot . maybe h (\_ -> h)) (f $ Nothing)
+        instance Unit' MUChunk where
+           unit' f (Has    h) = fmap (Has . maybe h (\t -> set unit t h)) (f $ Just $ h^.unit)
+           unit' f (HasNot h) = fmap (HasNot . maybe h (\_ -> h)) (f $ Nothing)
 
 And that's it.  That instance was rather difficult to write, even though
 the final answer looks small.  The main point is that MUChunk is still a
