@@ -1,4 +1,4 @@
-## Reference Material: ALREADY GENERATED
+## Reference Material: ALREADY GENERATED (via RefProg intro)
 
 Table of Units: ALREADY GENERATED
 
