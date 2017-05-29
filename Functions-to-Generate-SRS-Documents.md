@@ -66,6 +66,8 @@ Non-functional Requirements: NOT YET GENERATED
 
 ## Tractability of Matrices and Graphs: traceMGF
 
+## Off the Shelf Solutions: NOT YET GENERATED
+
 ## Appendix: NOT YET GENERATED
 
 ## References: NOT YET GENERATED
