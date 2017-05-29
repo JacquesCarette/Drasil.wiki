@@ -1,66 +1,38 @@
 ## Reference Material: ALREADY GENERATED (via RefProg intro)
 
-Table of Units: ALREADY GENERATED
-
-Table of Symbols: ALREADY GENERATED
-
-Abbreviations and Acronyms: ALREADY GENERATED
+Table of Units: ALREADY GENERATED | Table of Symbols: ALREADY GENERATED | Abbreviations and Acronyms: ALREADY GENERATED
 
 ## Introduction: introF
 
-Purpose of Document: prpsOfDocF
-
-Scope of Requirements: NOT YET GENERATED
-
-Organization of Document: orgSec & orgSecWTS
+Purpose of Document: prpsOfDocF | Scope of Requirements: NOT YET GENERATED | Organization of Document: orgSec & orgSecWTS
 
 ## Stakeholders: stakehldr
 
-The Client: NOT YET GENERATED
-
-The Customer: NOT YET GENERATED
+The Client: NOT YET GENERATED | The Customer: NOT YET GENERATED
 
 ## General System Description: genSysF
 
-User Characteristics: NOT YET GENERATED
-
-System Constraints: systCon
+User Characteristics: NOT YET GENERATED | System Constraints: systCon
 
 ## Scope of the Project: NOT YET GENERATED
 
-Product Use Case Table: NOT YET GENERATED
-
-Individual Product Use Cases: NOT YET GENERATED
+Product Use Case Table: NOT YET GENERATED | Individual Product Use Cases: NOT YET GENERATED
 
 ## Specific System Description: specSysDesF
 
 ### Problem Description: NOT YET GENERATED
 
-Terminology and Definitions: termDefnF
-
-Physical System Description: NOT YET GENERATED
-
-Goal Statements: NOT YET GENERATED
+Terminology and Definitions: termDefnF | Physical System Description: NOT YET GENERATED | Goal Statements: NOT YET GENERATED
 
 ### Solution Characteristics Specification: solChSpecF
 
-Assumptions: assumpF & assumpF'
+Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitions: genDefnF | Data Definitions: dataDefnF 
 
-Theoretical Models: thModF
-
-General Definitions: genDefnF
-
-Data Definitions: dataDefnF
-
-Instance Models: inModelF & inModelF'
-
-Data Constraints: datConF
+Instance Models: inModelF & inModelF' | Data Constraints: datConF
 
 ## Requirements: reqF
 
-Functional Requirements: NOT YET GENERATED
-
-Non-functional Requirements: NOT YET GENERATED
+Functional Requirements: NOT YET GENERATED | Non-functional Requirements: NOT YET GENERATED
 
 ## Likely Changes: NOT YET GENERATED
 
