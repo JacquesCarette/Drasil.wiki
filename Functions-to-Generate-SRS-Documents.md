@@ -26,9 +26,7 @@ Terminology and Definitions: termDefnF | Physical System Description: NOT YET GE
 
 ### Solution Characteristics Specification: solChSpecF
 
-Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitions: genDefnF | Data Definitions: dataDefnF 
-
-Instance Models: inModelF & inModelF' | Data Constraints: datConF
+Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitions: genDefnF | Data Definitions: dataDefnF | Instance Models: inModelF & inModelF' | Data Constraints: datConF
 
 ## Requirements: reqF
 
