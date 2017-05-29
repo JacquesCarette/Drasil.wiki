@@ -52,7 +52,7 @@ General Definitions: genDefnF
 
 Data Definitions: dataDefnF
 
-Instance Models: inModelF and inModelF'
+Instance Models: inModelF & inModelF'
 
 Data Constraints: datConF
 
