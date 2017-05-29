@@ -1,5 +1,4 @@
 ## Reference Material: ALREADY GENERATED (via RefProg intro)
-
 Table of Units: ALREADY GENERATED
 
 Table of Symbols: ALREADY GENERATED
