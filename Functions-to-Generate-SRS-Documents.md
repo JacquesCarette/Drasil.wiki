@@ -8,7 +8,7 @@ Table of Units: ALREADY GENERATED | Table of Symbols: ALREADY GENERATED | Abbrev
 
 ## Introduction: introF
 
-Purpose of Document: prpsOfDocF | Scope of Requirements: NOT YET GENERATED | Organization of Document: orgSec & orgSecWTS
+Purpose of Document: prpsOfDocF | Scope of Requirements: NOT YET GENERATED | Characteristics of Intended Reader: charIntRdrF | Organization of Document: orgSec & orgSecWTS
 
 ## Stakeholders: stakehldr
 
