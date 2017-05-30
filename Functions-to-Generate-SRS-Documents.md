@@ -16,7 +16,7 @@ The Client: NOT YET GENERATED | The Customer: NOT YET GENERATED
 
 ## General System Description: genSysF (generates subsections)
 
-User Characteristics: NOT YET GENERATED | System Constraints: systCon
+User Characteristics: GENERATED VIA genSysF (verbatum) | System Constraints: systCon
 
 ## Scope of the Project: NOT YET GENERATED
 
