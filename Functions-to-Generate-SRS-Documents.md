@@ -16,7 +16,7 @@ The Client: NOT YET GENERATED | The Customer: NOT YET GENERATED
 
 ## General System Description: genSysF (generates subsections)
 
-User Characteristics: GENERATED VIA genSysF (verbatum) | System Constraints: systCon
+User Characteristics: NOT YET GENERATED (verbatum via genSysF ) | System Constraints: systCon
 
 ## Scope of the Project: NOT YET GENERATED
 
@@ -30,7 +30,7 @@ Terminology and Definitions: termDefnF | Physical System Description: NOT YET GE
 
 ### Solution Characteristics Specification: solChSpecF (generates subsections)
 
-Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitions: genDefnF | Data Definitions: dataDefnF | Instance Models: inModelF & inModelF' | Data Constraints: datConF
+Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitions: genDefnF | Data Definitions: dataDefnF | Instance Models: inModelF & inModelF' | Data Constraints: datConF | Properties of a Correct Solution: NOT YET GENERATED (verbatim via solChSpecF)
 
 ## Requirements: reqF
 
