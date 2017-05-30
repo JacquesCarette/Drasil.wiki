@@ -14,7 +14,7 @@ Purpose of Document: prpsOfDocF | Scope of Requirements: NOT YET GENERATED | Org
 
 The Client: NOT YET GENERATED | The Customer: NOT YET GENERATED
 
-## General System Description: genSysF
+## General System Description: genSysF (generates subsections)
 
 User Characteristics: NOT YET GENERATED | System Constraints: systCon
 
@@ -28,7 +28,7 @@ Product Use Case Table: NOT YET GENERATED | Individual Product Use Cases: NOT YE
 
 Terminology and Definitions: termDefnF | Physical System Description: NOT YET GENERATED | Goal Statements: NOT YET GENERATED
 
-### Solution Characteristics Specification: solChSpecF
+### Solution Characteristics Specification: solChSpecF (generates subsections)
 
 Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitions: genDefnF | Data Definitions: dataDefnF | Instance Models: inModelF & inModelF' | Data Constraints: datConF
 
