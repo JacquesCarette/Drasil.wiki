@@ -26,7 +26,7 @@ Product Use Case Table: NOT YET GENERATED | Individual Product Use Cases: NOT YE
 
 ### Problem Description: probDescF
 
-Terminology and Definitions: termDefnF | Physical System Description: physSystDesc | Goal Statements: NOT YET GENERATED
+Terminology and Definitions: termDefnF | Physical System Description: physSystDesc | Goal Statements: goalStmtF
 
 ### Solution Characteristics Specification: solChSpecF (generates subsections)
 
