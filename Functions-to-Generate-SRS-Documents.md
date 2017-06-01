@@ -34,7 +34,7 @@ Assumptions: assumpF & assumpF' | Theoretical Models: thModF | General Definitio
 
 ## Requirements: reqF
 
-Functional Requirements: NOT YET GENERATED | Non-functional Requirements: NOT YET GENERATED
+Functional Requirements: NOT YET GENERATED | Non-functional Requirements: nonFuncReqF
 
 ## Likely Changes: NOT YET GENERATED
 
