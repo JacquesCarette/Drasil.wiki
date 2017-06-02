@@ -10,9 +10,9 @@ Table of Units: ALREADY GENERATED | Table of Symbols: ALREADY GENERATED | Abbrev
 
 Purpose of Document: prpsOfDocF | Scope of Requirements: scpOfReqF | Characteristics of Intended Reader: charIntRdrF | Organization of Document: orgSec & orgSecWTS
 
-## Stakeholders: stakehldr
+## Stakeholders: stakehldrGeneral (generates subsections)
 
-The Client: NOT YET GENERATED | The Customer: NOT YET GENERATED
+The Client: tClientF | The Customer: tCustomerF
 
 ## General System Description: genSysF (generates subsections)
 
