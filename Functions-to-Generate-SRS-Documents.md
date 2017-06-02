@@ -6,7 +6,7 @@ The following is an organized list to say which sections have a function in Orga
 
 Table of Units: ALREADY GENERATED | Table of Symbols: ALREADY GENERATED | Abbreviations and Acronyms: ALREADY GENERATED
 
-## Introduction: introF
+## Introduction: introductionF (generates subsections); introF (remove?)
 
 Purpose of Document: prpsOfDocF | Scope of Requirements: scpOfReqF | Characteristics of Intended Reader: charIntRdrF | Organization of Document: orgSec & orgSecWTS
 
