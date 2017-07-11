@@ -1,14 +1,14 @@
-## ## ## How to Read This Document
+## How to Read This Document
 Headers in bold denote typeclasses. The symbol associated with this typeclass precedes the header. Functions listed after the header represent the typeclasses defining fields. Types are listed under a typeclass with a (\-).
 
-## ## ## Typeclasses
-### ### ### LayoutObj
+## Typeclasses
+### LayoutObj
 - Contents
 - Section
-### ### ### NounPhrase
+### NounPhrase
 - NP
 - CI
-### ### ### Chunk: id
+### Chunk: id
 Everything that follows is a `chunk`
-### ### ### CommonIdea
+### CommonIdea
 - CI
