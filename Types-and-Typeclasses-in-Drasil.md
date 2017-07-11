@@ -38,5 +38,26 @@ All `Unit`s are `Concept`s in addition to;
 - UnitalChunk
 - CQSWrapper
 - UCWrapper
+\* Note `UncertQ` and `ConstrConcept` are instances of `Concept`.
+### SymbolForm
+All `Constrained` and `UncertaiQuantity` chunks are an instance of `SymbolForm` in addition to;
+- QDefinition
+- E
+- SF
+- UnitaryChunk
+- VarChunk
+- QSWapper
+- UWrapper
+### Unitary
+These are `Chunks` that have a unit.
+### Quantity
+These are `Chunks` that are a quantity (not necessarily have a unit). All `SymbolForm`s are instances of `Quantity` with the exception of `SF`.
+### Constrained
+All `UncertainQuantity` are instances of `Constrained` in addition to;
+- ConstrainedChunk
+- ConstrWrapper
 - ConstrConcept
+### UncertainQuantity
 - UncertQ
+- UncertainChunk
+- UncertainWrapper
