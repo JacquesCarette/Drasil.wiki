@@ -20,6 +20,7 @@ All types that are instances of `Concept` and `SymbolForm`* in addition to;
 - NamedChunk
 - NamedRelation
 - NWrapper
+
 \* Note `SF` is not an instance of `NamedIdea`
 ### UnitEq
 - DerUChunk
