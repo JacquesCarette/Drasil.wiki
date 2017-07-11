@@ -13,13 +13,14 @@ Everything that follows is a `chunk`
 ### CommonIdea
 - CI
 ### NamedIdea: term
-All types that are instances of `Concept` and `SymbolForm` in addition to;
+All types that are instances of `Concept` and `SymbolForm`* in addition to;
 - LCChunk
 - MethodChunk
 - ReqChunk
 - NamedChunk
 - NamedRelation
 - NWrapper
+* Note `SF` is not an instance of `NamedIdea`
 ### UnitEq
 - DerUChunk
 ### Unit
@@ -27,6 +28,7 @@ All `UnitEq` have instance `Unit`. This just adds `DerUChunk` currently.
 - FundUnit
 - UnitDefn
 ### Concept: defn, cdom
+All `Unit`s are `Concept`s in addition to;
 - ConceptChunk
 - CWrapper
 - ConVar
