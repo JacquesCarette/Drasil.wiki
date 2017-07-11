@@ -32,24 +32,24 @@ All `UnitEq` have instance `Unit`. This just adds `DerUChunk` currently.
 All `Unit`s are `Concept`s in addition to;
 - ConceptChunk
 - CWrapper
-- ConVar
+- ConVar&#9734;
 - ModualChunk
 - RelationConcept
-- UnitalChunk
-- CQSWrapper
-- UCWrapper
+- UnitalChunk&#9734;&Dagger;
+- CQSWrapper&#9734;
+- UCWrapper&#9734;&Dagger;
 
 \* Note `UncertQ` and `ConstrConcept` are instances of `Concept`.
-### SymbolForm
+### &#9734; SymbolForm
 All `Constrained` and `UncertaiQuantity` chunks are an instance of `SymbolForm` in addition to;
 - QDefinition
 - E
 - SF
-- UnitaryChunk
+- UnitaryChunk&Dagger;
 - VarChunk
 - QSWapper
-- UWrapper
-### Unitary
+- UWrapper&Dagger;
+### &Dagger; Unitary
 These are `Chunks` that have a unit.
 ### Quantity
 These are `Chunks` that are a quantity (not necessarily have a unit). All `SymbolForm`s are instances of `Quantity` with the exception of `SF`.
@@ -62,5 +62,3 @@ All `UncertainQuantity` are instances of `Constrained` in addition to;
 - ConstrainedChunk
 - ConstrWrapper
 - ConstrConcept
-
-&Dagger;
