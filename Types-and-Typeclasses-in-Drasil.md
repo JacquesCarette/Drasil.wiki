@@ -17,4 +17,23 @@ All types that are instances of `Concept` and `SymbolForm` in addition to;
 - LCChunk
 - MethodChunk
 - ReqChunk
--NamedChunk
+- NamedChunk
+- NamedRelation
+- NWrapper
+### UnitEq
+- DerUChunk
+### Unit
+All `UnitEq` have instance `Unit`. This just adds `DerUChunk` currently.
+- FundUnit
+- UnitDefn
+### Concept: defn, cdom
+- ConceptChunk
+- CWrapper
+- ConVar
+- ModualChunk
+- RelationConcept
+- UnitalChunk
+- CQSWrapper
+- UCWrapper
+- ConstrConcept
+- UncertQ
