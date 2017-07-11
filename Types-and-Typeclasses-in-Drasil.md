@@ -53,12 +53,12 @@ All `Constrained` and `UncertaiQuantity` chunks are an instance of `SymbolForm` 
 These are `Chunks` that have a unit.
 ### Quantity
 These are `Chunks` that are a quantity (not necessarily have a unit). All `SymbolForm`s are instances of `Quantity` with the exception of `SF`.
+### UncertainQuantity
+- UncertQ
+- UncertainChunk
+- UncertainWrapper
 ### Constrained
 All `UncertainQuantity` are instances of `Constrained` in addition to;
 - ConstrainedChunk
 - ConstrWrapper
 - ConstrConcept
-### UncertainQuantity
-- UncertQ
-- UncertainChunk
-- UncertainWrapper
