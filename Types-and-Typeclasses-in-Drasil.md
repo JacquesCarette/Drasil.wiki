@@ -14,6 +14,7 @@ Everything that follows is a `chunk`
 - CI
 ### NamedIdea: term
 All types that are instances of `Concept` and `SymbolForm`* in addition to;
+- CI
 - LCChunk
 - MethodChunk
 - ReqChunk
