@@ -12,3 +12,9 @@ Headers in bold denote typeclasses. The symbol associated with this typeclass pr
 Everything that follows is a `chunk`
 ### CommonIdea
 - CI
+### NamedIdea: term
+All types that are instances of `Concept` and `SymbolForm` in addition to;
+- LCChunk
+- MethodChunk
+- ReqChunk
+-NamedChunk
