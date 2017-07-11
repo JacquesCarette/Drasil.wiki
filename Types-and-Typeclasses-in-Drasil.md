@@ -3,7 +3,7 @@ Headers in bold denote typeclasses. The symbol associated with this typeclass pr
 
 ## Typeclasses
 ### LayoutObj
-- Contents: Assumption, 
+- Contents
 - Section
 ### NounPhrase
 - NP
