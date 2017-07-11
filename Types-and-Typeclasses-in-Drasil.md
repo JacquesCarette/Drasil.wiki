@@ -38,6 +38,7 @@ All `Unit`s are `Concept`s in addition to;
 - UnitalChunk
 - CQSWrapper
 - UCWrapper
+
 \* Note `UncertQ` and `ConstrConcept` are instances of `Concept`.
 ### SymbolForm
 All `Constrained` and `UncertaiQuantity` chunks are an instance of `SymbolForm` in addition to;
