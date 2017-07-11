@@ -62,3 +62,5 @@ All `UncertainQuantity` are instances of `Constrained` in addition to;
 - ConstrainedChunk
 - ConstrWrapper
 - ConstrConcept
+
+&Dagger;
