@@ -69,6 +69,6 @@ All ExprRelat are NamedIdeas
 - QDefinition&#9734;&Dagger;
 - GenDefn<sup>C</sup>
 ### Theory
-- TWrapper
+- TWrapper (not a `Chunk`)
 - TheoryChunk
 - TheoryModel<sup>C</sup>
