@@ -29,18 +29,15 @@ All types that are instances of `Concept` and `SymbolForm`* in addition to;
 All `UnitEq` have instance `Unit`. This just adds `DerUChunk` currently.
 - FundUnit
 - UnitDefn
-### Concept: defn, cdom
+### <sup>C</sup>Concept: defn, cdom
 All `Unit`s are `Concept`s in addition to;
 - ConceptChunk
 - CWrapper
 - ConVar&#9734;
 - ModualChunk
-- RelationConcept
 - UnitalChunk&#9734;&Dagger;
 - CQSWrapper&#9734;
 - UCWrapper&#9734;&Dagger;
-- TheoryModel
-- GenDefn<sup>c</sup>
 
 Note `UncertQ` and `ConstrConcept` are also instances of `Concept`.
 ### &#9734; SymbolForm
@@ -68,10 +65,10 @@ All `UncertainQuantity` are instances of `Constrained` in addition to;
 ### ExprRelat: relat
 All ExprRelat are NamedIdeas
 - NamedRelation
-- RelationConcept (Also a Concept)
+- RelationConcept<sup>C</sup>
 - QDefinition&#9734;&Dagger;
-- GenDefn (Also a Concept)
+- GenDefn<sup>C</sup>
 ### Theory
 - TWrapper
 - TheoryChunk
-- TheoryModel (Also a Concept)
+- TheoryModel<sup>C</sup>
