@@ -2,6 +2,8 @@
 Headers in bold denote typeclasses. The symbol associated with this typeclass precedes the header. Functions listed after the header represent the typeclasses defining fields. Types are listed under a typeclass with a (&bull;).
 
 ## Typeclasses
+### HasName
+- Person
 ### LayoutObj
 - Contents
 - Section
