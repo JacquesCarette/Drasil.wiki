@@ -54,14 +54,14 @@ These are `Chunks` that have a unit.
 ### Quantity
 These are `Chunks` that are a quantity (not necessarily have a unit). All `SymbolForm`s are instances of `Quantity` with the exception of `SF`.
 ### UncertainQuantity
-- UncertQ&#9734;
+- UncertQ<sup>C</sup>&#9734;
 - UncertainChunk&#9734;
 - UncertainWrapper&#9734;
 ### Constrained
 All `UncertainQuantity` are instances of `Constrained` in addition to;
 - ConstrainedChunk&#9734;
 - ConstrWrapper&#9734;
-- ConstrConcept&#9734;
+- ConstrConcept<sup>C</sup>&#9734;
 ### ExprRelat: relat
 All ExprRelat are NamedIdeas
 - NamedRelation
