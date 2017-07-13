@@ -63,3 +63,7 @@ All `UncertainQuantity` are instances of `Constrained` in addition to;
 - ConstrainedChunk&#9734;
 - ConstrWrapper&#9734;
 - ConstrConcept&#9734;
+### ExprRelat
+All ExprRelat are NamedIdeas
+- NamedRelation
+- RelationConcept (Also a Concept)
