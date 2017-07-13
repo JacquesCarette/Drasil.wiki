@@ -39,6 +39,8 @@ All `Unit`s are `Concept`s in addition to;
 - UnitalChunk&#9734;&Dagger;
 - CQSWrapper&#9734;
 - UCWrapper&#9734;&Dagger;
+- TheoryModel
+- GenDefn<sup>c</sup>
 
 Note `UncertQ` and `ConstrConcept` are also instances of `Concept`.
 ### &#9734; SymbolForm
@@ -69,3 +71,7 @@ All ExprRelat are NamedIdeas
 - RelationConcept (Also a Concept)
 - QDefinition&#9734;&Dagger;
 - GenDefn (Also a Concept)
+### Theory
+- TWrapper
+- TheoryChunk
+- TheoryModel (Also a Concept)
