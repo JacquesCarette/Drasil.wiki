@@ -72,3 +72,9 @@ All ExprRelat are NamedIdeas
 - TWrapper (not a `Chunk`)
 - TheoryChunk
 - TheoryModel<sup>C</sup>
+### CodeEntity
+- CodeDefinition&#9734;&Dagger;<sup>C</sup>
+- CodeChunk&#9734;&Dagger;<sup>C</sup>
+### CodeIdea
+All `CodeEntity`s are `CodeIdea`s in addition to
+- CodeName
