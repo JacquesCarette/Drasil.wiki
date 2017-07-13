@@ -67,3 +67,5 @@ All `UncertainQuantity` are instances of `Constrained` in addition to;
 All ExprRelat are NamedIdeas
 - NamedRelation
 - RelationConcept (Also a Concept)
+- QDefinition&#9734;&Dagger;
+- GenDefn (Also a Concept)
