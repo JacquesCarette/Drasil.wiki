@@ -42,4 +42,4 @@ These can be added to a `UnitalChunk` to create a new `UnitalChunk`. Examples;
 - ratio
 - vector / unit
 # Examples of use and ideal implementation
-We can take **Temperature** and combine it with **Water** and modify it with **Final**. Give temperature the symbol T. Then add the subscript W for water to get T<sub>W</sub>. Then add a second subscript or superscript for final to get T<sub>W</sub><sup>f</sup>.
+We can take **Temperature** and combine it with **Water** and modify it with **Final**. Give temperature the symbol T. Then add the subscript W for water to get T<sub>W</sub>. Then add a second subscript or superscript for final to get T<sup>f</sup><sub>W</sub>.
