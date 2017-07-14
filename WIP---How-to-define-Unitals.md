@@ -1,5 +1,5 @@
 # Purpose of this Wiki
-This is a wiki to note an idea to think about `Concepts` that require a symbol to be used in these SRS documents. This is to help with a number of current issues with capturing and rendering the knowledge. See #91 or #265 for example.
+This is a wiki to note an idea to think about `Concepts` that require a symbol to be used in these SRS documents. This is to help with a number of current issues with capturing and rendering the knowledge. See [#91](https://github.com/JacquesCarette/literate-scientific-software/issues/91) or [#265](https://github.com/JacquesCarette/literate-scientific-software/issues/265) for example.
 
 # Capturing Knowledge
 We create three groups to capture concepts.
