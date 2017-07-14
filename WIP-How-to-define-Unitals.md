@@ -23,7 +23,7 @@ Examples:
 ### Auxiliaries
 This is for concepts that cannot fit in the other two categories. Examples:
 - Coordinates such as x, y, (x,y,z), (i,j,k)
-- (Arbitrary) Constants, functions, variables, or parameters such as y=**m**x + **b**, find **x(t)** were mx''=-kx
+- (Arbitrary) Constants, functions, variables, or parameters such as y=**m**x + **b**, find **x(t)** where mx''=-kx
 - Misc ? such as gradient operator &nabla;
 ## Putting them together
 ### Idea property pair
