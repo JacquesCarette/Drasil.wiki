@@ -38,7 +38,7 @@ These can be added to a `UnitalChunk` to create a new `UnitalChunk`. Examples;
 - initial / final
 - normal / shear
 - angular
-- difference (think change in temperature or :Delta;x)
+- difference (think change in temperature or &Delta;x)
 - ratio
 - vector 
 - unit (as in unit vector)
