@@ -38,7 +38,7 @@ Functional Requirements: NOT YET GENERATED | Non-functional Requirements: nonFun
 
 ## Likely Changes: NOT YET GENERATED
 
-## Tractability of Matrices and Graphs: traceMGF
+## Traceability Matrices and Graphs: traceMGF
 
 ## Off the Shelf Solutions: NOT YET GENERATED
 
