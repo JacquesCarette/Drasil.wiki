@@ -6,6 +6,7 @@ Here are a few papers (and books) that are relevant:
 
 There are various papers that explain the theory, such as
 * [Shannon information and Kolmogorov Complexity](https://homepages.cwi.nl/~paulv/papers/info.pdf).  This is a good reference, but is not as helpful as a guide for how to actually come up with good models.
+* and the Ph.D. thesis [Minimum Description Length Model Selection](https://www.illc.uva.nl/Research/Publications/Dissertations/DS-2008-07.text.pdf).
 
 These are mathematically interesting, but probably not useful for us:
 * [On statistical learning via the lens of compression](https://arxiv.org/abs/1610.03592)
