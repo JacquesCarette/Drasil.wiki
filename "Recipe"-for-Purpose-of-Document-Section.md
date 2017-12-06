@@ -47,3 +47,7 @@ I think this example highlights some knowledge that should be included in Drasil
 - We could go deeper and define every term, like requirement, quality, unambiguous etc.  For each definition would could include the citation that provided this definition.  This might be going too far, at least for the time being.  In the example above, I just pointed to a reference that had the relevant information.
 
 The current SRS documents include information to "teach" about requirements and software development, such as the reference to Parnas's "fake it" paper.  This seems like valuable information to some audiences.  However, it can interrupt the flow of the presentations, especially for those already familiar with it.  In the revised version, I've tried to just point to external citations instead.  
+
+# Notes
+
+- for some purposes the emphasis of the existing template on solutions doesn't fit.  Some scientists (like Isobel and Alex P from Physics) are more interested in exploration and analysis.  Characterizing the information more in terms of output, rather than solution, might help
