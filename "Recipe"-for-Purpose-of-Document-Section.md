@@ -51,3 +51,10 @@ The current SRS documents include information to "teach" about requirements and 
 # Notes
 
 - for some purposes the emphasis of the existing template on solutions doesn't fit.  Some scientists (like Isobel and Alex P from Physics) are more interested in exploration and analysis.  Characterizing the information more in terms of output, rather than solution, might help
+
+Steps
+
+- need to determine what notation is used to represent scientific knowledge in the SRS (analogy with 5 <= x <= 10)
+- what this notation means (analogy with P(x) = 5 <= x AND x <= 10, P: R -> B)
+- what it REALLY means (analogy with {x: R | x \in [5, 10]})
+- how we want to represent the scientific knowledge (analogy with [x: Real, Interval(Closed(5), Closed(10))])
