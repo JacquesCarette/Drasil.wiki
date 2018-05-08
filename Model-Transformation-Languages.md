@@ -20,7 +20,7 @@ Could we enter an expression in one of these languages and generate documentatio
 
 # Resarch (WIP)
 
-## StephanAndStevenson2009
+## [StephanAndStevenson2009](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/2f70a21d01b17288ab6b18f2ae1025d200d58d79/SciCompAndSoftEngPapers/StephanAndStevenson2009.pdf)
 - "EMT, KerMeta, and ATL are popular M2M model transformation languages that support the transformation of Ecore models
 within the Eclipse Modeling Framework (EMF)"
 - Atlas (ATL) : "ease of use and expressive power and still allows for modularity"
