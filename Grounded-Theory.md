@@ -8,7 +8,7 @@ I must admit that the part which is fuzziest to me is [Open Coding](https://en.w
 
 ## Sam's Found References
 
-From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, though it is long.
+From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, and was suggested by Grounded Theory for Geeks, although it is long. Ground Theory for Geeks also recommended [Theoretical Sensitivity](https://books.google.ca/books/about/Theoretical_Sensitivity.html?id=wuv4LQEACAAJ&redir_esc=y) by Glaser - I can't find an online PDF. 
 
 # Discussion
 
