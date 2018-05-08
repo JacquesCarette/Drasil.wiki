@@ -5,9 +5,21 @@ https://en.wikipedia.org/wiki/Model_transformation_language.
 We should look at this list and determine what lessons there are to be learned from others.  The specific question is whether the knowledge in Drasil could be captured in an existing MDL.
 
 # Definition of MDL
+* model transformation can be broken down into M2M transformation or M2Text/Code (a.k.a. code generation) (StephanAndStevenson)
 
 # Advantages of Using MDLs
 * syntax is available to make referencing model elements with more ease (https://en.wikipedia.org/wiki/Model_transformation_language)
+* "models are the only elements that change (as the implementing software code is generated and updated automatically)" (StephanAndStevenson2009)
 
 # Review of Existing MDLs
 We need some way to compare and contrast the existing tools.  The key question is whether they can capture Drasil style knowledge.  Could we enter an expression in one of these languages and generate documentation and code?
+
+# Resarch (WIP)
+
+## StephanAndStevenson2009
+- "EMT, KerMeta, and ATL are popular M2M model transformation languages that support the transformation of Ecore models
+within the Eclipse Modeling Framework (EMF)"
+- Atlas (ATL) : "ease of use and expressive power and still allows for modularity"
+- EMF = a graph-transformation based approach
+- KerMeta = a direct-manipulation approach
+- ATL = hybrid approach
