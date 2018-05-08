@@ -14,3 +14,4 @@ There may be useful resources found using the search terms expert systems and de
 ## Possibly Relevant 
 1. https://pdfs.semanticscholar.org/ecd5/fd6495da16f6b09a063c16029877151c9466.pdf
 2. https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6832486
+3. https://ai.ia.agh.edu.pl/wiki/_media/pl:miw:2009:brankevaluationsikdd2005.pdf
