@@ -6,6 +6,8 @@ From an SE perspective, it is worth reading [Grounded Theory in Software Enginee
 
 I must admit that the part which is fuzziest to me is [Open Coding](https://en.wikipedia.org/wiki/Open_coding). It basically seems to come down to finding _commonalities_, and then coming up with reasonable words to label them. See [this example](https://prpost.wordpress.com/2013/07/22/an-example-of-how-to-perform-open-coding-axial-coding-and-selective-coding/) and [this slightly longer discussion](http://pages.cpsc.ucalgary.ca/~saul/wiki/uploads/CPSC681/open-coding.pdf).
 
+## Sam's Found References
+
 From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, though it is long.
 
 # Discussion
