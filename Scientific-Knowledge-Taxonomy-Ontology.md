@@ -16,3 +16,5 @@ There may be useful resources found using the search terms expert systems and de
 2. https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6832486
 3. https://ai.ia.agh.edu.pl/wiki/_media/pl:miw:2009:brankevaluationsikdd2005.pdf
 4. https://pdfs.semanticscholar.org/7753/2e4ecc6ab2f0ff38922d5dc39413a370ad13.pdf
+5. Natalya F Noy and Deborah L McGuinness.  Ontology development 101: A guide to creating your first
+ontology, 2001
