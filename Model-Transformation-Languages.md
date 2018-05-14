@@ -21,9 +21,17 @@ Could we enter an expression in one of these languages and generate documentatio
 # Research (WIP)
 
 ## [StephanAndStevenson2009](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/2f70a21d01b17288ab6b18f2ae1025d200d58d79/SciCompAndSoftEngPapers/StephanAndStevenson2009.pdf)
-- "EMT, KerMeta, and ATL are popular M2M model transformation languages that support the transformation of Ecore models
-within the Eclipse Modeling Framework (EMF)"
-- Atlas (ATL) : "ease of use and expressive power and still allows for modularity"
-- EMF = a graph-transformation based approach
-- KerMeta = a direct-manipulation approach
-- ATL = hybrid approach
+Talks about the following 3 popular M2M model transformation languages and compares their work with Ecore models as a foundation for comparison:
+- Atlas (ATL) : 
+### **_EMF_**
+- a graph-transformation based approach
+- work with Ecore models (which is widely used in both industry and research)
+- "based on the Query/View/Transformation (QVT) standard set by the Object Management Group"
+### **_KerMeta_**
+- a direct-manipulation approach
+- work with Ecore models (which is widely used in both industry and research)
+- "based on the Query/View/Transformation (QVT) standard set by the Object Management Group"
+### _**ATL**_
+- hybrid approach
+- work with Ecore models (which is widely used in both industry and research)
+- "ease of use and expressive power and still allows for modularity"
