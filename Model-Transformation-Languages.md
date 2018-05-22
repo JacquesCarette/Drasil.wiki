@@ -27,11 +27,19 @@ Talks about the following 3 popular M2M model transformation languages and compa
 - a graph-transformation based approach
 - work with Ecore models (which is widely used in both industry and research)
 - "based on the Query/View/Transformation (QVT) standard set by the Object Management Group"
+- "provides an entirely graphical interface to describe in-place transformation rules" (colors play an important role in relay of info)
+- Figure 2 is a figure that shows how model elements are structured before and after transformation
+- build upon the graph transformation tool AGG
 ### **_KerMeta_**
 - a direct-manipulation approach
 - work with Ecore models (which is widely used in both industry and research)
 - "based on the Query/View/Transformation (QVT) standard set by the Object Management Group"
+- intended for meta modeling
+- "allows for navigation and manipulation of a model in an object-oriented way"
+- "M2M model transformation is accomplished in KerMeta by using actual instances located within the target model in conjunction with those from the source model"
 ### _**ATL**_
 - hybrid approach
 - work with Ecore models (which is widely used in both industry and research)
 - "ease of use and expressive power and still allows for modularity"
+- composed of 3 types of rules: lazy (execute only when called by another), matched (automatically called), and called ("do not include a source pattern and may contain optional local variables/parameters")
+- 2 types of execution modes: (normal and refined ("used to focus on specific transformations...to transform one source model element into one target model element and focus while leaving the rest implicitly copied" (**RELATED TO SWHS AND NOPCM?**)))
