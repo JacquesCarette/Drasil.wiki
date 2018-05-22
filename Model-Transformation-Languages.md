@@ -21,8 +21,8 @@ Could we enter an expression in one of these languages and generate documentatio
 # Research (WIP)
 
 ## [StephanAndStevenson2009](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/2f70a21d01b17288ab6b18f2ae1025d200d58d79/SciCompAndSoftEngPapers/StephanAndStevenson2009.pdf)
-Talks about the following 3 popular M2M model transformation languages and compares their work with Ecore models as a foundation for comparison:
-- Atlas (ATL) : 
+Talks about the following 3 popular M2M model transformation languages and compares their work with Ecore models as a foundation for comparison qualitatively (in terms of expressiveness, ease of use, and modularization):
+
 ### **_EMF_**
 - a graph-transformation based approach
 - work with Ecore models (which is widely used in both industry and research)
@@ -42,4 +42,10 @@ Talks about the following 3 popular M2M model transformation languages and compa
 - work with Ecore models (which is widely used in both industry and research)
 - "ease of use and expressive power and still allows for modularity"
 - composed of 3 types of rules: lazy (execute only when called by another), matched (automatically called), and called ("do not include a source pattern and may contain optional local variables/parameters")
-- 2 types of execution modes: (normal and refined ("used to focus on specific transformations...to transform one source model element into one target model element and focus while leaving the rest implicitly copied" (**RELATED TO SWHS AND NOPCM?**)))
+- 2 types of execution modes: (normal and refined ("used to focus on specific transformations...to transform one source model element into one target model element and focus while leaving the rest implicitly copied" (**RELATED TO SWHS AND NOPCM**)))
+
+### _**Other points**_
+- it's quite the common occurrence for a "software project wants to change the underlying platform-
+independent implementation", which is difficult to do manually; which is how a transformation language or approach to accomplish this is now used
+- transformation languages should maximize ease of allowing writer "to have a mental map of both the source and target meta models simultaneously and visualize the transition from one to the other"
+- "A tool that supports the choice to execute transformations recursively would be more expressive than a language that forces one option in all cases."
