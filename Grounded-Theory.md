@@ -14,6 +14,21 @@ I also found [A Critique of Using Grounded Theory as a Research Method](https://
 
 Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself, it is a fluid process and changes with the data available.
 
+## Summary of Whitman2003
+
+### Introduction to Grounded Theory
+
+Grounded Theory (GT) takes data from observational study and creates a theory from it. The theory originates from the data itself and isn't based on preconceived notions. Data is collected until no new information can be obtained. Multiple GT studies must be conducted over a long enough time frame to create a generalized formal theory.
+
+#### Stages
+
+Data Collection - transcribing data obtained
+Open Coding - classifying recurring themes and labelling them as "codes"
+Axial Coding - finding relationship between codes and grouping them into categories
+Theoretical Models - writing up ideas about codes and their relationships
+Selective Coding - refining categories and forming core categories
+Research Iteration - Constantly comparing new data with old codes and vice versa
+
 # Discussion
 
 What I am puzzled about is that I found no discussion of _reconceptualization_ in the, admittedly cursory, look I did through the grounded theory literature. What if your search through the data was biased (for whatever reason), causing you to do a sub-optimal classification of the data and patterns?  You might have not coded certain aspects of the data which turn out to be crucial. Or you might prematurely find patterns (codes for codes) that fit, but skew things in a bad direction.  How do you recover from that?  I think that a Kolmogorov Complexity influenced approach might really help here.
