@@ -12,7 +12,7 @@ From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads
 
 I also found [A Critique of Using Grounded Theory as a Research Method](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Allan2003.pdf) (GitLab link to Allan2003) which contains good examples of what good codes should look like and the process of categorization and sorting.
 
-Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself, it is a fluid process and changes with the data available.
+Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself, it is a fluid process and changes with the data available.
 
 ## Summary of Whitman2003
 
@@ -22,12 +22,12 @@ Grounded Theory (GT) takes data from observational study and creates a theory fr
 
 #### Stages
 
-Data Collection - transcribing data obtained
-Open Coding - classifying recurring themes and labelling them as "codes"
-Axial Coding - finding relationship between codes and grouping them into categories
-Theoretical Models - writing up ideas about codes and their relationships
-Selective Coding - refining categories and forming core categories
-Research Iteration - Constantly comparing new data with old codes and vice versa
+1. Data Collection - transcribing data obtained
+2. Open Coding - classifying recurring themes and labelling them as "codes"
+3. Axial Coding - finding relationship between codes and grouping them into categories
+4. Theoretical Models - writing up ideas about codes and their relationships
+5. Selective Coding - refining categories and forming core categories
+6. Research Iteration - Constantly comparing new data with old codes and vice versa
 
 # Discussion
 
