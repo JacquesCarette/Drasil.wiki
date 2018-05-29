@@ -22,4 +22,6 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - "install LaTeX and then use it to write something, since, like most technology, it is best learned by using it"
 
 ### GitHub
-Insert brief description, some links
+- Insert brief description, some links
+- [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
+    - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
