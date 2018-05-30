@@ -56,3 +56,8 @@ independent implementation", which is difficult to do manually; which is how a t
 - transformation languages should maximize ease of allowing writer "to have a mental map of both the source and target meta models simultaneously and visualize the transition from one to the other"
 - "A tool that supports the choice to execute transformations recursively would be more expressive than a language that forces one option in all cases."
 - Concluding point: "Seeing as ATL is being integrated into official Eclipse's M2M project stream, we believe that it will eventually establish itself as a prevalent approach to perform M2M transformations"
+
+## [Beanbag](http://sei.pku.edu.cn/~xiongyf04/papers/SES09.pdf) ADD TO SE4SC REPO?
+"A Language for Automatic Model Inconsistency Fixing"
+- "A program in Beanbag mainly defines a consistency relation, but also has a fixing semantics defining how to propagate updates to fix an inconsistency"
+- Similar to Drasil in terms of consistency goals when updating models, as the paper recognizes that "manually implementing such fixing behavior is time-consuming and error-prone" EXPAND
