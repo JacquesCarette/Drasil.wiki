@@ -30,6 +30,10 @@ Talks about the following 3 popular M2M model transformation languages and compa
 - "provides an entirely graphical interface to describe in-place transformation rules" (colors play an important role in relay of info)
 - Figure 2 is a figure that shows how model elements are structured before and after transformation
 - build upon the graph transformation tool AGG
+- more intuitive and comprehensive
+- "best suited to when the source and target meta models are the same" though "is possible to write transformation
+rules from one metamodel to another"
+- "lack of automatic build tools makes running the transformations problematic"
 ### **_KerMeta_**
 - a direct-manipulation approach
 - work with Ecore models (which is widely used in both industry and research)
@@ -37,15 +41,18 @@ Talks about the following 3 popular M2M model transformation languages and compa
 - intended for meta modeling
 - "allows for navigation and manipulation of a model in an object-oriented way"
 - "M2M model transformation is accomplished in KerMeta by using actual instances located within the target model in conjunction with those from the source model"
+- powerful, less intuitive, "not designed with transformations in mind"
 ### _**ATL**_
 - hybrid approach
 - work with Ecore models (which is widely used in both industry and research)
-- "ease of use and expressive power and still allows for modularity"
+- "ease of use and expressive power and still allows for modularity" (which "is achieved using helper functions and transformation staging")
 - composed of 3 types of rules: lazy (execute only when called by another), matched (automatically called), and called ("do not include a source pattern and may contain optional local variables/parameters")
-- 2 types of execution modes: (normal and refined ("used to focus on specific transformations...to transform one source model element into one target model element and focus while leaving the rest implicitly copied" (**RELATED TO SWHS AND NOPCM**)))
+- 2 types of execution modes: (normal and refined ("used to focus on specific transformations...to transform one source model element into one target model element and focus while leaving the rest implicitly copied" (**RELATED TO SWHS AND NOPCM**?)))
+- avoids imperative language "constructs in favor of splitting the complex transformation into two or more simpler transformations that run in sequence"
 
 ### _**Other points**_
 - it's quite the common occurrence for a "software project wants to change the underlying platform-
 independent implementation", which is difficult to do manually; which is how a transformation language or approach to accomplish this is now used
 - transformation languages should maximize ease of allowing writer "to have a mental map of both the source and target meta models simultaneously and visualize the transition from one to the other"
 - "A tool that supports the choice to execute transformations recursively would be more expressive than a language that forces one option in all cases."
+- Concluding point: "Seeing as ATL is being integrated into official Eclipse's M2M project stream, we believe that it will eventually establish itself as a prevalent approach to perform M2M transformations"
