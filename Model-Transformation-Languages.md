@@ -61,3 +61,4 @@ independent implementation", which is difficult to do manually; which is how a t
 "A Language for Automatic Model Inconsistency Fixing"
 - "A program in Beanbag mainly defines a consistency relation, but also has a fixing semantics defining how to propagate updates to fix an inconsistency"
 - Similar to Drasil in terms of consistency goals when updating models, as the paper recognizes that "manually implementing such fixing behavior is time-consuming and error-prone" EXPAND
+- LOOK INTO heterogeneous data synchronization AS A RELATED TOPIC
