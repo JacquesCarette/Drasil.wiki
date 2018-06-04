@@ -27,6 +27,8 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
 - Keep PRs as small as possible.
 - Always make sure you're up to date with `master` when starting a new branch.
+- **Making changes**
+    - All changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
 
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
