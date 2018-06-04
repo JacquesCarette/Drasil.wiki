@@ -18,11 +18,15 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - INSERT BRIEF DESCRIPTION, SOME LINKS
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
-- INSERT about merging pull requests (who should do it, theory vs practice?)
+- Merging Pull Requests:
+    - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
+    - **(Theory vs practice)** If you want to work on a new branch, but require the changes made to a branch that has not been merged into `master` yet, in theory, you don't need to wait, as doing `git merge oldBranchName` while on the new branch will ensutre that when it comes time to merge back into master, there should be no conflict. In practice, if the branch is merged into `master` and a branch has already been created, you'll still want to merge master into your branch, to make sure there are indeed no conflicts.
+- [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 
 ### Desired Workflow
 - Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
 - Keep PRs as small as possible.
+- Always make sure you're up to date with `master` when starting a new branch.
 
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
