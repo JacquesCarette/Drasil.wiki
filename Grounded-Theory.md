@@ -12,7 +12,7 @@ From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads
 
 I also found [A Critique of Using Grounded Theory as a Research Method](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Allan2003.pdf) (GitLab link to Allan2003) which contains good examples of what good codes should look like and the process of categorization and sorting.
 
-Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself, it is a fluid process and changes with the data available.
+Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself; it is a fluid process and changes with the data available.
 
 ## Summary of Whitman2003
 
@@ -28,6 +28,23 @@ Grounded Theory (GT) takes data from observational study and creates a theory fr
 4. Theoretical Models - writing up ideas about codes and their relationships
 5. Selective Coding - refining categories and forming core categories
 6. Research Iteration - Constantly comparing new data with old codes and vice versa
+
+### "Issues" with Grounded Theory
+
+GT at first glance seems too inductive with not enough deduction. However, there needs to be a balance of deduction and induction in science; after all, we learn from induction. Bias and subjectivity are eliminated by constantly comparing data. Another problem is knowing when to stop iterating the process. When new data collected yields very little new information (ie. codes or connections), it is probably best to stop. There is also the question of if analyzing the data should be flexible or structured. In the end, using set and agreed-upon procedures as a guideline is helpful, but you must not filter out data that you deem "unimportant" just because it says something you don't like. A happy medium is best.
+
+The objectivist perspective is that truth is out there, while the subjectivist perspective is that truth must be interpreted by us collectively. Once again, a balance is needed; the research must be performed rigourously and be scientifically sound, but the very nature of the data collection (the main form of which is interviews) makes subjective analysis almost unavoidable.
+
+The argument has been that qualitative research must be evaluated using trustworthiness, instead of validity (with respect to the positivist/objectivist view). The following summaries are given verbatim in Table 1 on pages 149-150 of the positivist view vs. the view to take when using GT:
+
+1. Objectivity - findings are free from researcher bias vs.  
+   Confirmability - conclusions depend on sujects and conditions of the study...
+2. Reliability - the study findings can be replicated independently of context, time or researcher vs. 
+   Dependability/Auditability - the study process is consistent and reasonably stable over time and between researchers
+3. Internal validitiy - a statistically-significant relationship is established, to demonstrate that certain conditions are associated with other conditions... vs.  
+   Internal consistency - the research findings are credible and consistent to the people we study and to our readers....
+4. External Validity - the researcher establishes a domain in which findings are generalizable vs.  
+   Transferability - how far can the findings/conclusions be transferred to other contexts and how do thy help to derive useful theories?
 
 # Discussion
 
