@@ -12,15 +12,14 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 ### Haskell
 - If you haven't already done so, you should install the latest version of the Haskell Platform from https://www.haskell.org/platform/.
 - An excellent introductory text for Haskell is available at http://learnyouahaskell.com/
-- Lensing is used throughout Drasil, and since it is a very new and complex, the following link provides a great summary of subject making them challenging to learn [basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing)
+- Lensing is used throughout Drasil, and since it is a very new and complex, the following link provides a great summary of the subject: [Basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing)
 
 ### GitHub
-- INSERT BRIEF DESCRIPTION, SOME LINKS
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
 - Merging Pull Requests:
     - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
-    - **(Theory vs practice)** If you want to work on a new branch, but require the changes made to a branch that has not been merged into `master` yet, in theory, you don't need to wait, as doing `git merge oldBranchName` while on the new branch will ensutre that when it comes time to merge back into master, there should be no conflict. In practice, if the branch is merged into `master` and a branch has already been created, you'll still want to merge master into your branch, to make sure there are indeed no conflicts.
+    - **(Theory vs practice)** If you want to work on a new branch, but require the changes made to a branch that has not yet been merged into `master`, in theory, you don't need to wait, as doing `git merge oldBranchName` while on the new branch will ensure that when it comes time to merge back into master, there should be no conflict. In practice, if the branch is merged into `master` and a branch has already been created, you'll still want to merge `master` into your branch, to make sure there are indeed no conflicts.
 - [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 
 ### Desired Workflow
@@ -28,7 +27,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Keep PRs as small as possible.
 - Always make sure you're up to date with `master` when starting a new branch.
 - **Making changes**
-    - All changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
+    - **All** changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
 
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
@@ -36,6 +35,6 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - [Table Generator](https://www.tablesgenerator.com/#)
 
 ### Papers and Other Reads
-- [Paper describing the Drasil framework](https://github.com/JacquesCarette/Drasil/blob/master/Dan/ICSE%20Workshop%20-%20SE4Science/ICSE_LiterateFrameworkForSCSoftware_LSS.pdf) INSERT RATIONALE?
-- [Overview of rational documentation for scientific software](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/Writing/SoftEngForScienceBook/SoftEngForScienceBook.pdf) INSERT RATIONALE?
-- [Learn You a Physics for Great Good!](https://dslsofmath.github.io/BScProj2018/index.html)
+- Paper describing the Drasil framework: [Position Paper: A Knowledge-Based Approach to Scientific Software Development](https://github.com/JacquesCarette/Drasil/blob/master/Dan/ICSE%20Workshop%20-%20SE4Science/ICSE_LiterateFrameworkForSCSoftware_LSS.pdf)
+- [Overview of rational documentation for scientific software](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/Writing/SoftEngForScienceBook/SoftEngForScienceBook.pdf)
+- Cool ongoing project: [Learn You a Physics for Great Good!](https://dslsofmath.github.io/BScProj2018/index.html)
