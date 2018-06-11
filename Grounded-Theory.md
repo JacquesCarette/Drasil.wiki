@@ -14,13 +14,13 @@ I also found [A Critique of Using Grounded Theory as a Research Method](https://
 
 Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself; it is a fluid process and changes with the data available.
 
-## Summary of Whitman2003
+# Summary of Grounded Theory
 
 ### Introduction to Grounded Theory
 
-Grounded Theory (GT) takes data from observational study and creates a theory from it. The theory originates from the data itself and isn't based on preconceived notions. Data is collected until no new information can be obtained. Multiple GT studies must be conducted over a long enough time frame to create a generalized formal theory.
+Grounded Theory (GT) takes data from observational study and creates a theory from it. The theory originates from the data itself and isn't based on preconceived notions. Data is collected until no new information can be obtained. Multiple GT studies must be conducted over a long enough time frame to create a generalized formal theory. (Whitman2003)
 
-#### Stages
+#### Stages (Whitman2003)
 
 1. Data Collection - transcribing data obtained
 2. Open Coding - classifying recurring themes and labelling them as "codes"
@@ -31,11 +31,11 @@ Grounded Theory (GT) takes data from observational study and creates a theory fr
 
 ### "Issues" with Grounded Theory
 
-GT at first glance seems too inductive with not enough deduction. However, there needs to be a balance of deduction and induction in science; after all, we learn from induction. Bias and subjectivity are eliminated by constantly comparing data. Another problem is knowing when to stop iterating the process. When new data collected yields very little new information (ie. codes or connections), it is probably best to stop. There is also the question of if analyzing the data should be flexible or structured. In the end, using set and agreed-upon procedures as a guideline is helpful, but you must not filter out data that you deem "unimportant" just because it says something you don't like. A happy medium is best.
+GT at first glance seems too inductive with not enough deduction. However, there needs to be a balance of deduction and induction in science; after all, we learn from induction. Bias and subjectivity are eliminated by constantly comparing data. Another problem is knowing when to stop iterating the process. When new data collected yields very little new information (ie. codes or connections), it is probably best to stop. There is also the question of if analyzing the data should be flexible or structured. In the end, using set and agreed-upon procedures as a guideline is helpful, but you must not filter out data that you deem "unimportant" just because it says something you don't like. A happy medium is best. (Whitman2003)
 
-The objectivist perspective is that truth is out there, while the subjectivist perspective is that truth must be interpreted by us collectively. Once again, a balance is needed; the research must be performed rigourously and be scientifically sound, but the very nature of the data collection (the main form of which is interviews) makes subjective analysis almost unavoidable.
+The objectivist perspective is that truth is out there, while the subjectivist perspective is that truth must be interpreted by us collectively. Once again, a balance is needed; the research must be performed rigourously and be scientifically sound, but the very nature of the data collection (the main form of which is interviews) makes subjective analysis almost unavoidable. (Whitman2003)
 
-The argument has been that qualitative research must be evaluated using trustworthiness, instead of validity (with respect to the positivist/objectivist view). The following summaries are given verbatim in Table 1 on pages 149-150 of the positivist view vs. the view to take when using GT:
+The argument has been that qualitative research must be evaluated using trustworthiness, instead of validity (with respect to the positivist/objectivist view). The following summaries are given verbatim in Table 1 on pages 149-150 of Whitman2003, regarding the differences between the positivist view and the view to take when using GT:
 
 1. Objectivity - findings are free from researcher bias vs.  
    Confirmability - conclusions depend on sujects and conditions of the study...
