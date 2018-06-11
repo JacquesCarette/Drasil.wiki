@@ -16,18 +16,20 @@ Also, to address your concern of reconceptualization, I found [The Handbook of I
 
 # Summary of Grounded Theory
 
-### Introduction to Grounded Theory
+### Introduction
 
-Grounded Theory (GT) takes data from observational study and creates a theory from it. The theory originates from the data itself and isn't based on preconceived notions. Data is collected until no new information can be obtained. Multiple GT studies must be conducted over a long enough time frame to create a generalized formal theory. (Whitman2003)
+Grounded Theory (GT) takes data from observational study and creates a theory from it. The theory originates from the data itself and isn't based on preconceived notions. Data is collected until no new information can be obtained. Completing more case studies allows for a "double check" of the codes, concepts, and categories that are formed, and strengthens your theory. A single case study doesn't allow for generalizability, but a theory based on multiple case studies over a long time period is very generalizable. (Allan2003) Multiple GT studies must be conducted over a long enough time frame to create a generalized formal theory. (Whitman2003)
 
 #### Stages (Whitman2003)
 
 1. Data Collection - transcribing data obtained
-2. Open Coding - classifying recurring themes and labelling them as "codes"
+2. Open Coding - classifying recurring themes and labeling them as "codes"
 3. Axial Coding - finding relationship between codes and grouping them into categories
 4. Theoretical Models - writing up ideas about codes and their relationships
 5. Selective Coding - refining categories and forming core categories
 6. Research Iteration - Constantly comparing new data with old codes and vice versa
+
+Coding is the most important part of GT. The repetition of ideas highlight an important concept; this can be used to filter out unimportant "noise". However, the process of coding can sound too ambiguous. A strategy for this is to describe the meaning in phrases, and find similarities. Also, realize that multiple codes can be found in the same text. It is also a good idea to identify which data the codes come from. This allows for traceability and prevents re-coding the same code on future passes of the data. (Allan2003)
 
 ### "Issues" with Grounded Theory
 
@@ -45,6 +47,10 @@ The argument has been that qualitative research must be evaluated using trustwor
    Internal consistency - the research findings are credible and consistent to the people we study and to our readers....
 4. External Validity - the researcher establishes a domain in which findings are generalizable vs.  
    Transferability - how far can the findings/conclusions be transferred to other contexts and how do thy help to derive useful theories?
+
+The process of coding has to be carefully monitored. Coding word-by-word and line-by-line takes a lot of time and creates a lot of data to sift through later. It can also cause confusion, as it can be unclear how small "divisions" should be. Looking for codes in phrases and ideas yields results that are much more fruitful. (Allan2003)
+
+The role of a literature search is also ambiguous. A literature search should be completed sufficiently enough to have a literacy in the field of research, but not so thoroughly as to already develop hypotheses. Research that is too intensive exposes the researcher to worldviews and preconceived notions that can affect how they view the data. It is best to let the data speak for itself, which is really the goal of GT, so a cursory look through key terms and definitions is probably sufficient. (Allan2003)
 
 # Discussion
 
