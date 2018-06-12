@@ -11,8 +11,7 @@ I must admit that the part which is fuzziest to me is [Open Coding](https://en.w
 From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, and was suggested by Grounded Theory for Geeks, although it is long. Ground Theory for Geeks also recommended [Theoretical Sensitivity](https://books.google.ca/books/about/Theoretical_Sensitivity.html?id=wuv4LQEACAAJ&redir_esc=y) by Glaser - I can't find an online PDF. 
 
 I also found [A Critique of Using Grounded Theory as a Research Method](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Allan2003.pdf) (GitLab link to Allan2003) which contains good examples of what good codes should look like and the process of categorization and sorting.
-
-Also, to address your concern of reconceptualization, I found [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) which isn't the prettiest PDF, but pages 151-152 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself; it is a fluid process and changes with the data available.
+Also, [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) isn't the prettiest PDF, but has a lot of good content.
 
 # Summary of Grounded Theory
 
@@ -51,6 +50,11 @@ The argument has been that qualitative research must be evaluated using trustwor
 The process of coding has to be carefully monitored. Coding word-by-word and line-by-line takes a lot of time and creates a lot of data to sift through later. It can also cause confusion, as it can be unclear how small "divisions" should be. Looking for codes in phrases and ideas yields results that are much more fruitful. (Allan2003)
 
 The role of a literature search is also ambiguous. A literature search should be completed sufficiently enough to have a literacy in the field of research, but not so thoroughly as to already develop hypotheses. Research that is too intensive exposes the researcher to worldviews and preconceived notions that can affect how they view the data. It is best to let the data speak for itself, which is really the goal of GT, so a cursory look through key terms and definitions is probably sufficient. (Allan2003)
+
+## Reconceptualization
+
+To address Dr. Carette's concern of reconceptualization, I found that pages 151-152 of Whitman2003 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself; it is a fluid process and changes with the data available.
+
 
 # Discussion
 
