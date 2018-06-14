@@ -51,6 +51,10 @@ The process of coding has to be carefully monitored. Coding word-by-word and lin
 
 The role of a literature search is also ambiguous. A literature search should be completed sufficiently enough to have a literacy in the field of research, but not so thoroughly as to already develop hypotheses. Research that is too intensive exposes the researcher to worldviews and preconceived notions that can affect how they view the data. It is best to let the data speak for itself, which is really the goal of GT, so a cursory look through key terms and definitions is probably sufficient. (Allan2003)
 
+### History 
+
+The GT method was developed by Barney Glaser and Anselm Strauss, while researching dying hospital patients. It was popularized due to criticism towards how deductive the most common research methods were. It gained credibility because of how systematic it was in creating a theory. It has gained traction in not only health, but other areas of research as well, like manufacturing and education. (Ground Theory, Wikipedia)
+
 ## Reconceptualization
 
 To address Dr. Carette's concern of reconceptualization, I found that pages 151-152 of Whitman2003 talk about how a hierarchical coding scheme should be avoided to counter this very issue. When codes are built from the bottom up, it is easier to see how they relate later on, so codes should be modified as much as necessary in the early stage. However, an aspect of Grounded Theory is iteration, so new codes are applied to old data and vice versa. This way, if you see a code that you made previously isn't really applicable to new data, you can eliminate it. A GT is a process based on the data itself; it is a fluid process and changes with the data available.
