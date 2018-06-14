@@ -21,6 +21,12 @@ If you have any requests or suggestions, please contact the maintainer at niazim
     - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
     - **(Theory vs practice)** If you want to work on a new branch, but require the changes made to a branch that has not yet been merged into `master`, in theory, you don't need to wait, as doing `git merge oldBranchName` while on the new branch will ensure that when it comes time to merge back into master, there should be no conflict. In practice, if the branch is merged into `master` and a branch has already been created, you'll still want to merge `master` into your branch, to make sure there are indeed no conflicts.
 - [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+- Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
+- Deleting commits: 
+    - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
+
+### Make
+- `stack clean` allows for make to be run from scratch
 
 ### Desired Workflow
 - Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
