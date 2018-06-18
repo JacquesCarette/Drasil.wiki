@@ -23,12 +23,14 @@ Grounded Theory (GT) takes data from observational study and creates a theory fr
 
 1. Data Collection - transcribing data obtained
 2. Open Coding - classifying recurring themes and labeling them as "codes"
-3. Axial Coding - finding relationship between codes and grouping them into categories
+3. Axial Coding - finding relationships between codes and grouping them into categories
 4. Theoretical Models - writing up ideas about codes and their relationships
 5. Selective Coding - refining categories and forming core categories
 6. Research Iteration - Constantly comparing new data with old codes and vice versa
 
 Coding is the most important part of GT. The repetition of ideas highlight an important concept; this can be used to filter out unimportant "noise". However, the process of coding can sound too ambiguous. A strategy for this is to describe the meaning in phrases, and find similarities. Also, realize that multiple codes can be found in the same text. It is also a good idea to identify which data the codes come from. This allows for traceability and prevents re-coding the same code on future passes of the data. (Allan2003)
+
+A major part of axial coding (ie. the formation of categories) is memoing. Memos are written, in the form of notes, diagrams, sketches, etc., to describe exactly how the codes fit together. These memos are then sorted, by switching between them and the theory that is being developed to work in all the categories. (StolEtAl2016) - This is similar to Step (4) and might be merged in future?
 
 ### "Issues" with Grounded Theory
 
