@@ -25,6 +25,10 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Deleting commits: 
     - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
 
+### Coding Style
+- Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
+- Please don't add too many blank lines, 1 to 2 are enough!
+
 ### Make
 - `stack clean` allows for make to be run from scratch
 
