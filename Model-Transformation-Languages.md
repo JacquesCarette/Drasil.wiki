@@ -6,6 +6,14 @@ https://en.wikipedia.org/wiki/Model_transformation_language.
 We should look at this list and determine what lessons there are to be learned from others.
 The specific question is whether the knowledge in Drasil could be captured in an existing MTL.
 
+***
+
+## What lessons can be learned from others?
+
+## Can the knowledge in Drasil be captured in an existing MTL?
+
+***
+
 # Definition of MTL
 * model transformation can be broken down into M2M transformation or M2Text/Code (a.k.a. code generation) (StephanAndStevenson2009)
 
@@ -78,3 +86,9 @@ independent implementation", which is difficult to do manually; which is how a t
     - "It is important to maintain some sort of reference, link, and other intermediate values. These are required to correlate graph objects across the two domains." **(DRASIL'S FOCUS ON TRACEABILITY AIM; SWHS to NOPCM EXAMPLE?)**
     - solution = "to use the source and destination meta-models to explicitly specify the temporary vertices and edges" --> a unified meta-model that can be treated as a single graph
 3. As a control flow language ("control the application of the productions and allow the user to manage the complexity of the transformation"; features include sequencing, non-determinism, hierarchy, recursion, test/case)
+
+## [UML-RSDS](https://nms.kcl.ac.uk/kevin.lano/uml2web/) 
+- "solves the long-standing problem of how to combine declarative high-level specification of model transformations and general software systems, with efficient execution"
+- users write their specifications in OCL and class diagrams --> automatically generates efficient Java code from these specifications
+- "The tool can be used to quickly sketch designs in UML and immediately generate working code - even for incomplete models"
+- "It can also be used to quickly produce prototypes or test scripts."
