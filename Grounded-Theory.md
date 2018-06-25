@@ -8,7 +8,7 @@ I must admit that the part which is fuzziest to me is [Open Coding](https://en.w
 
 ## Sam's Found References
 
-From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, and was suggested by Grounded Theory for Geeks, although it is long. Ground Theory for Geeks also recommended [Theoretical Sensitivity](https://books.google.ca/books/about/Theoretical_Sensitivity.html?id=wuv4LQEACAAJ&redir_esc=y) by Glaser - I can't find an online PDF. 
+From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, and was suggested by Grounded Theory for Geeks, although it is long. Grounded Theory for Geeks also recommended [Theoretical Sensitivity](https://books.google.ca/books/about/Theoretical_Sensitivity.html?id=wuv4LQEACAAJ&redir_esc=y) by Glaser - I can't find an online PDF. 
 
 I also found [A Critique of Using Grounded Theory as a Research Method](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Allan2003.pdf) (GitLab link to Allan2003) which contains good examples of what good codes should look like and the process of categorization and sorting.
 Also, [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) isn't the prettiest PDF, but has a lot of good content.
@@ -21,16 +21,18 @@ Grounded Theory (GT) takes data from observational study and creates a theory fr
 
 #### Stages (Whitman2003)
 
-1. Data Collection - transcribing data obtained
-2. Open Coding - classifying recurring themes and labeling them as "codes"
-3. Axial Coding - finding relationships between codes and grouping them into categories
-4. Theoretical Models - writing up ideas about codes and their relationships
-5. Selective Coding - refining categories and forming core categories
-6. Research Iteration - Constantly comparing new data with old codes and vice versa
-
-Coding is the most important part of GT. The repetition of ideas highlight an important concept; this can be used to filter out unimportant "noise". However, the process of coding can sound too ambiguous. A strategy for this is to describe the meaning in phrases, and find similarities. Also, realize that multiple codes can be found in the same text. It is also a good idea to identify which data the codes come from. This allows for traceability and prevents re-coding the same code on future passes of the data. (Allan2003)
-
-A major part of axial coding (ie. the formation of categories) is memoing. Memos are written, in the form of notes, diagrams, sketches, etc., to describe exactly how the codes fit together. These memos are then sorted, by switching between them and the theory that is being developed to work in all the categories. (StolEtAl2016) - This is similar to Step (4) and might be merged in future?
+1. **Data Collection** - transcribing data obtained<br>
+   Collecting data is usually done in the form of interviewing. The data should be qualitative, as this is what GT excels at pulling theories from.
+2. **Open Coding** - classifying recurring themes and labeling them as "codes"<br>
+   Coding is the most important part of GT. The repetition of ideas highlight an important concept; this can be used to filter out unimportant "noise". However, the process of coding can sound too ambiguous. A strategy for this is to describe the meaning in phrases, and find similarities. Also, realize that multiple codes can be found in the same text. It is also a good idea to identify which data the codes come from, which allows for traceability and prevents re-coding the same code on future passes of the data. (Allan2003)
+3. **Axial Coding** - finding relationships between codes and grouping them into categories<br>
+   This is where the theory begins to emerge. 
+4. **Theoretical Models** - writing up ideas about codes and their relationships<br>
+   (Also called memo sorting.) Memos are written, in the form of notes, diagrams, sketches, etc., to describe exactly how the codes fit together. These memos are then sorted, by switching between them and the theory that is being developed to work in all the categories. (StolEtAl2016)
+5. **Selective Coding** - refining categories and forming core categories<br>
+   This is where the theory really starts taking shape.
+6. **Research Iteration** - Constantly comparing new data with old codes and vice versa<br>
+   GT is not a linear process; it is important to continually return to the data to find new codes and the codes to find new relationships. This greatly reduces missed information capture.
 
 ### "Issues" with Grounded Theory
 
@@ -55,7 +57,7 @@ The role of a literature search is also ambiguous. A literature search should be
 
 ### History 
 
-The GT method was developed by Barney Glaser and Anselm Strauss, while researching dying hospital patients. It was popularized due to criticism towards how deductive the most common research methods were. It gained credibility because of how systematic it was in creating a theory. It has gained traction in not only health, but other areas of research as well, like manufacturing and education. (Ground Theory, Wikipedia)
+The GT method was developed by Barney Glaser and Anselm Strauss, while researching dying hospital patients. It was popularized due to criticism towards how deductive the most common research methods were. GT gained credibility because of how systematic it was in creating a theory, and has gained traction in not only health, but other areas of research as well, like manufacturing and education. (Grounded Theory, Wikipedia)
 
 ## Reconceptualization
 
