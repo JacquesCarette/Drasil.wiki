@@ -11,7 +11,7 @@ I must admit that the part which is fuzziest to me is [Open Coding](https://en.w
 From the Wikipedia page, [this book](http://www.sxf.uevora.pt/wp-content/uploads/2013/03/Glaser_1967.pdf) by Glaser and Strauss seems like the original description and founding of Grounded Theory, and was suggested by Grounded Theory for Geeks, although it is long. Grounded Theory for Geeks also recommended [Theoretical Sensitivity](https://books.google.ca/books/about/Theoretical_Sensitivity.html?id=wuv4LQEACAAJ&redir_esc=y) by Glaser - I can't find an online PDF. 
 
 I also found [A Critique of Using Grounded Theory as a Research Method](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Allan2003.pdf) (GitLab link to Allan2003) which contains good examples of what good codes should look like and the process of categorization and sorting.
-Also, [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) isn't the prettiest PDF, but has a lot of good content.
+Also, [The Handbook of Information Systems Research](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Whitman2003.pdf) (Whitman2003) isn't the prettiest PDF, but has a lot of good content. [Introduction to Grounded Theory](http://www.analytictech.com/mb870/introtogt.htm) by Steve Borgatti offers some useful clarification on some points.
 
 # Summary of Grounded Theory
 
@@ -26,13 +26,25 @@ Grounded Theory (GT) takes data from observational study and creates a theory fr
 2. **Open Coding** - classifying recurring themes and labeling them as "codes"<br>
    Coding is the most important part of GT. The repetition of ideas highlight an important concept; this can be used to filter out unimportant "noise". However, the process of coding can sound too ambiguous. A strategy for this is to describe the meaning in phrases, and find similarities. Also, realize that multiple codes can be found in the same text. It is also a good idea to identify which data the codes come from, which allows for traceability and prevents re-coding the same code on future passes of the data. (Allan2003)
 3. **Axial Coding** - finding relationships between codes and grouping them into categories<br>
-   This is where the theory begins to emerge. 
+   Causal relationships are found to easier see how data is related. The elements given in Table 1 are focused upon to provide a frame.
 4. **Theoretical Models** - writing up ideas about codes and their relationships<br>
    (Also called memo sorting.) Memos are written, in the form of notes, diagrams, sketches, etc., to describe exactly how the codes fit together. These memos are then sorted, by switching between them and the theory that is being developed to work in all the categories. (StolEtAl2016)
-5. **Selective Coding** - refining categories and forming core categories<br>
-   This is where the theory really starts taking shape.
-6. **Research Iteration** - Constantly comparing new data with old codes and vice versa<br>
+5. **Selective Coding** - refining categories and forming a core category<br>
+   One category formed is chosen to be the main one around which all the other categories revolve. This allows one, unified, interconnected theory to develop that entails all of the research performed. (Steve Borgatti)
+6. **Research Iteration** - constantly comparing new data with old codes and vice versa<br>
    GT is not a linear process; it is important to continually return to the data to find new codes and the codes to find new relationships. This greatly reduces missed information capture.
+
+##### Table 1
+
+|Element|Description|
+|---|---|
+|Phenomenon|The main concept in the grounded theory; the central focus|
+|Casual Conditions|Events or variables that lead to the phenomenon|
+|Context|Background conditions that lead to the phenomenon less directly than casual conditions|
+|Action Strategies|Intentional actions taken with regard to the phenomenon|
+|Consequences|All consequences of the action strategies, including intended ones|
+
+ex. If studying effectiveness of medication, "the phenomenon of interest [could be] pain, the causal conditions ... arthritis, the action strategy ... taking drugs, and the consequence ... pain relief." (Steve Borgatti)
 
 ### "Issues" with Grounded Theory
 
