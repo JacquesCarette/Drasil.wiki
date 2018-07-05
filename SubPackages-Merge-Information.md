@@ -55,6 +55,11 @@ code
 |       |   Drasil.hs -> re-exports drasil-lang
 |       |
 |       └───Drasil
+|           |   Development.hs -> re-exports Language.Drasil.Development
+|           |
+|           └───Development
+|               |   Unit
+|               |   UnitLang
 ```
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
 
