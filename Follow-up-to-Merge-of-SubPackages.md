@@ -24,17 +24,35 @@ code
 └───drasil-code
 │   └───Language
 |       └───Drasil
-|           └───Code.hs -> re-exports drasil-code
-│   
+|           |   Code.hs -> re-exports drasil-code
+|           |   CodeSpec.hs
+|           |   Generate.hs
+|           |
+|           └───Chunk
+|           |   |   Code.hs
+|           |
+|           └───Code
+|               |   AST.hs
+|               |   Code.hs
+|               |   CodeGeneration.hs
+|               |   CodeTest.hs
+|               |   DataDesc.hs
+|               |
+|               └───Imperative
+|                   |...
+|
 └───drasil-data
 |   └───Data
 |       └───Drasil
+|
 └───drasil-example
 |   └───Example
 |       └───Drasil
+|
 └───drasil-language
 │   └───Language
+|       |   Drasil.hs -> re-exports drasil-lang
+|       |
 |       └───Drasil
-|       └───Drasil.hs -> re-exports drasil-lang
 ```
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
