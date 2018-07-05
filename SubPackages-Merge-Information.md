@@ -1,4 +1,4 @@
-As you probably know, SubPackages got merged into master, and a lot of changes took place because of this. This wiki page will consist of a breakdown of what changed and act as a FAQ section. Feel free to email the creator of this page at sam.crawford82@gmail.com with specific or general questions about this merge.
+As you probably know, SubPackages got merged into master, and a lot of changes took place because of this. This wiki page will consist of a breakdown of what changed and act as an FAQ section. Feel free to email the creator of this page at sam.crawford82@gmail.com with specific or general questions about this merge.
 
 Long story short - a lot of sub branches are going to break. Sorry, I thought the merge would go a lot more smoothly.
 
