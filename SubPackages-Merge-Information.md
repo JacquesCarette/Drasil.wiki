@@ -57,3 +57,9 @@ code
 |       └───Drasil
 ```
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
+
+# FAQ
+
+**Q:** My code is there but an example isn't building properly/ I'm getting an import error when everything should work. 
+
+**A:** 1. First try running `make clean`, as this will run `stack clean` in all directories and delete the logs and the build, then running `make` again. If this doesn't work, bump up the version number in the cabal file of whatever package you are working on, and in its corresponding dependencies. This forces it to re-compile and "find" your changes.
