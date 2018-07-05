@@ -14,8 +14,9 @@ code
 |   └───Drasil
 |
 └───Language
+|   |   Drasil.hs -> re-exports Language.Drasil
+|   |
 |   └───Drasil
-|   └───Drasil.hs -> re-exports Language.Drasil
 ```
 
 And the new file structure is:
