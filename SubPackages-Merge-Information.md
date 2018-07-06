@@ -63,8 +63,22 @@ code
 ```
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
 
+## Dependencies
+
+Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. The order is `drasil-lang` -> `drasil-code` -> `drasil-data` -> `drasil-example`. These dependencies are enforced in the following sub-changes.
+
+### Cabal Files
+
+As part of this reorganization, the one drasil.cabal file in code/ got split into four .cabal files, one for each package with the same name as the package itself, and moved into their corresponding directories. Each file has a list of dependencies, which includes the Drasil subpackages, following the above hierarchy. Thus, a change to `drasil-lang` might require the version number to be bumped up (both in drasil-lang.cabal's header and in its superpackages' dependency lists) in order for changes to be recompiled.
+
+### Makefile
+
+The Makefile used to build the Drasil framework all at once, but again, that process has changed. It now builds them following the order of dependencies described above.
+
+`make clean` has also been updated to (in addition to deleting build and logs) run `stack clean` in every directory required, which will help with some compilation issues.
+
 # FAQ
 
 **Q:** My code is there but an example isn't building properly/ I'm getting an import error when everything should work. 
 
-**A:** First try running `make clean`, as this will run `stack clean` in all directories and delete the logs and the build, then running `make` again. If this doesn't work, bump up the version number in the cabal file of whatever package you are working on, and in its corresponding dependencies. This forces it to re-compile and "find" your changes.
+**A:** First try running `make clean`, then running `make` again. If this doesn't work, bump up the version number in the cabal file of whatever package you are working on, and in its corresponding dependencies. This forces it to re-compile and "find" your changes.
