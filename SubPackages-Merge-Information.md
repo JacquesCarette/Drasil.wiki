@@ -84,3 +84,7 @@ The Makefile used to build the Drasil framework all at once, but again, that pro
 **Q:** My code is there but an example isn't building properly/ I'm getting an import error when everything should work. 
 
 **A:** First try running `make clean`, then running `make` again. If this doesn't work, bump up the version number in the cabal file of whatever package you are working on, and in its corresponding dependencies. This forces it to re-compile and "find" your changes.
+
+**Q:** The Travis CI build of `master` passes, but my local machine has errors.
+
+**A:** What's probably happening is that your local machine is still generated code based on whatever branch you were working on. Bump the version number of your change, run `make`, then bump the version number back down. This doesn't change `master`, but it forces your local machine to build from it.
