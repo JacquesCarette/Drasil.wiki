@@ -63,6 +63,8 @@ code
 ```
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
 
+Language.Drasil also involves a "subsubpackage" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future.
+
 ## Dependencies
 
 Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. The order is `drasil-lang` -> `drasil-code` -> `drasil-data` -> `drasil-example`. These dependencies are enforced in the following sub-changes.
