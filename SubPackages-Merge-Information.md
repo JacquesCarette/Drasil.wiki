@@ -1,6 +1,6 @@
 As you probably know, the SubPackages branch got merged into master, and a lot of changes took place because of this. This wiki page will consist of a breakdown of what changed and act as an FAQ section. Feel free to email the creator of this page at sam.crawford82@gmail.com with specific or general questions about this merge.
 
-Long story short - a lot of sub branches are going to break. Sorry, the merge seems to have replaced any changes made - read the FAQ for help.
+If while working, you encounter an error that should be fixed, is based on nonexistent code, or seems to propagate from changes made in another branch (including master), run `make stackArgs=--force-dirty`, forcing your machine to recompile from scratch. Read the FAQ for more information.
 
 # Changes
 ## File Structure
