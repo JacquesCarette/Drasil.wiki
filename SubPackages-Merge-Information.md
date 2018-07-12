@@ -40,11 +40,25 @@ code
 |               |   DataDesc.hs
 |               |
 |               └───Imperative
-|                   |...
+|                   |   ...
 |
 └───drasil-data
 |   └───Data
 |       └───Drasil
+|
+└───drasil-docLang
+|   └───Drasil
+|       |   DocLang.hs -> re-exports drasil-docLang
+|       |   DocumentLanguage.hs
+|       |
+|       └───DocLang
+|       |   |   SRS.hs -> another module in drasil-docLang
+|       |
+|       └───DocumentLanguage
+|       |   |   ...
+|       |
+|       └───Sections
+|           |   ...
 |
 └───drasil-example
 |   └───Example
@@ -58,12 +72,12 @@ code
 |           |   Development.hs -> re-exports Language.Drasil.Development
 |           |
 |           └───Development
-|               |   Unit
-|               |   UnitLang
+|               |   Unit.hs
+|               |   UnitLang.hs
 ```
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
 
-Language.Drasil also involves a "subsubpackage" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future.
+drasil-lang involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. drasil-docLang also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
 
 ## Dependencies
 
