@@ -61,8 +61,7 @@ code
 |           |   ...
 |
 └───drasil-example
-|   └───Example
-|       └───Drasil
+|   └───Drasil
 |
 └───drasil-language
 │   └───Language
