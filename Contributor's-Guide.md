@@ -24,6 +24,18 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
 - Deleting commits: 
     - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
+- **Creating a Good Issue**
+    - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
+        - Include excerpts of PDF/HTML documentation, especially annotated excerpts, when referring to output (desired or generated).
+            - Highlighting specific portions of such screenshots helps text/discrepancies stand out to the reader.
+        - Linking to related issues, pull requests, comments, and commit hashes is also really helpful for easy navigation through related and significant content and discussion in the repo.
+        - If there are certain code segments you want to link to an issue, instead of copy-pasting it, permalink is another option. Please see [Creating a Permanent Link to a Code Snippet](https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/) for more information. 
+        - Familiarizing yourself with working with markdown will be useful in allowing text in your issues to be easier to read. For instance, when recommending a solution (or otherwise inserting multiline code), mentioning the language of the code allows for syntax highlighting (e.g. in Haskell below:
+``` Haskell
+var :: String
+var = "Hello"
+```
+)
 
 ### Coding Style
 - Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
