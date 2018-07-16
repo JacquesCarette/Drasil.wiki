@@ -35,6 +35,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 var :: String
 var = "Hello"
 ```
+        - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes.
 )
 
 ### Coding Style
