@@ -63,6 +63,11 @@ code
 └───drasil-example
 |   └───Drasil
 |
+└───drasil-gen
+|   └───Language
+|       └───Drasil
+|           |   Generate.hs -> the only fbornile in drasil-gen
+|
 └───drasil-language
 │   └───Language
 |       |   Drasil.hs -> re-exports drasil-lang
@@ -74,7 +79,7 @@ code
 |               |   Unit.hs
 |               |   UnitLang.hs
 ```
-Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`.
+Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. `drasil-gen` was recently borne from `drasil-code`, and `drasil-docLang` from `drasil-example`.
 
 drasil-lang involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. drasil-docLang also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
 
