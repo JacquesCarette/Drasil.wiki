@@ -30,7 +30,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
             - Highlighting specific portions of such screenshots helps text/discrepancies stand out to the reader.
         - Linking to related issues, pull requests, comments, and commit hashes is also really helpful for easy navigation through related and significant content and discussion in the repo.
         - If there are certain code segments you want to link to an issue, instead of copy-pasting it, permalink is another option. Please see [Creating a Permanent Link to a Code Snippet](https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/) for more information.
-        - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes.
+        - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes. For instance, when something is considered fixed, please give a pointer to the fix, so that others can inspect your fixes.
         - Familiarizing yourself with working with markdown will be useful in allowing text in your issues to be easier to read. For instance, when recommending a solution (or otherwise inserting multiline code), mentioning the language of the code allows for syntax highlighting (e.g. in Haskell below:
 ``` Haskell
 var :: String
