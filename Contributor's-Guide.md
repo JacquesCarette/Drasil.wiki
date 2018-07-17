@@ -24,26 +24,31 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
 - Deleting commits: 
     - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
-- **Creating a Good Issue**
-    - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
-        - Include excerpts of PDF/HTML documentation, especially annotated excerpts, when referring to output (desired or generated).
-            - Highlighting specific portions of such screenshots helps text/discrepancies stand out to the reader.
-        - Linking to related issues, pull requests, comments, and commit hashes is also really helpful for easy navigation through related and significant content and discussion in the repo.
-        - If there are certain code segments you want to link to an issue, instead of copy-pasting it, permalink is another option. Please see [Creating a Permanent Link to a Code Snippet](https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/) for more information.
-        - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes. For instance, when something is considered fixed, please give a pointer to the fix, so that others can inspect your fixes.
-        - Familiarizing yourself with working with markdown will be useful in allowing text in your issues to be easier to read. For instance, when recommending a solution (or otherwise inserting multiline code), mentioning the language of the code allows for syntax highlighting (e.g. in Haskell below:
+
+### Issue Tracking
+- Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
+    - Include excerpts of PDF/HTML documentation, especially annotated excerpts, when referring to output (desired or generated).
+    - Highlighting specific portions of such screenshots helps text/discrepancies stand out to the reader.
+    - Linking to related issues, pull requests, comments, and commit hashes is also really helpful for easy navigation through related and significant content and discussion in the repo.
+    - If there are certain code segments you want to link to an issue, instead of copy-pasting it, permalink is another option. Please see [Creating a Permanent Link to a Code Snippet](https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/) for more information.
+    - Familiarizing yourself with working with markdown will be useful in allowing text in your issues to be easier to read. For instance, when recommending a solution (or otherwise inserting multiline code), mentioning the language of the code allows for syntax highlighting (e.g. in Haskell below:
 ``` Haskell
 var :: String
 var = "Hello"
 ```
 )
+- When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes. For instance, when something is considered fixed, please give a pointer to the fix, so that others can inspect your fixes.
 
 ### Coding Style
 - Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
 - Please don't add too many blank lines, 1 to 2 are enough!
 
-### Make
-- `stack clean` allows for make to be run from scratch
+### Make and Drasil Packages
+- `make clean` allows for make to be run from scratch (by running `stack clean` in all the directories)
+- Bumping up version numbers in the .cabal files:
+    - The version number should be bumped up only by +0.0.1 in most circumstances.
+    - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to Language.Drasil.hs, or a change to the signature of any function that is exported there.
+    - Please then also bump up the dependencies of the other packages, so that they will pick up the new version.
 
 ### Desired Workflow
 - Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
