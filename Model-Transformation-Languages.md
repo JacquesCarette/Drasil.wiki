@@ -30,7 +30,7 @@ Could we enter an expression in one of these languages and generate documentatio
 # Research (WIP)
 
 ## [StephanAndStevenson2009](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/2f70a21d01b17288ab6b18f2ae1025d200d58d79/SciCompAndSoftEngPapers/StephanAndStevenson2009.pdf)
-Talks about the following 3 popular M2M model transformation languages and compares their work with Ecore models as a foundation for comparison qualitatively (in terms of expressiveness, ease of use, and modularization):
+Talks about the following 3 popular M2M model transformation languages and compares their work with Ecore models (which are metamodels "at the heart of" the Eclipse Modelling Framework) as a foundation for comparison qualitatively (in terms of expressiveness, ease of use, and modularization):
 
 ### **_EMF_**
 - a graph-transformation based approach
@@ -69,8 +69,8 @@ independent implementation", which is difficult to do manually; which is how a t
 ## [Beanbag](http://sei.pku.edu.cn/~xiongyf04/papers/SES09.pdf) **ADD TO SE4SC REPO?**
 "A Language for Automatic Model Inconsistency Fixing"
 - "A program in Beanbag mainly defines a consistency relation, but also has a fixing semantics defining how to propagate updates to fix an inconsistency"
-- Similar to Drasil in terms of consistency goals when updating models, as the paper recognizes that "manually implementing such fixing behavior is time-consuming and error-prone"** EXPAND**
--** LOOK INTO** heterogeneous data synchronization **AS A RELATED TOPIC**
+- Similar to Drasil in terms of consistency goals when updating models, as the paper recognizes that "manually implementing such fixing behavior is time-consuming and error-prone"**EXPAND**
+- **LOOK INTO** heterogeneous data synchronization **AS A RELATED TOPIC**
 
 ## [Graph Rewriting and Transformation language (GReAT) - Agrawal2003](https://pdfs.semanticscholar.org/8acf/8cb63c4bb5a6d08475cdba8406ac57c620cb.pdf)
 - use of model-driven architecture for a particular domain "helps developers to represent their systems using familiar domain concepts"; "high productivity... users are familiar with the use of modeling"
