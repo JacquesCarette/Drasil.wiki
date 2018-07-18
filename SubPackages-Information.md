@@ -89,6 +89,22 @@ Before, Drasil could be built all at once, starting with the "smallest" part and
 
 ![dependency_tree](https://user-images.githubusercontent.com/35857611/42906965-7f8d3878-8aaa-11e8-8518-b38afef61868.png)
 
+<!-- Source code:
+digraph G {
+  "drasil-lang"    -> "drasil-code"
+  "drasil-lang"    -> "drasil-data"
+  "drasil-lang"    -> "drasil-docLang"
+  "drasil-data"    -> "drasil-docLang"
+  "drasil-lang"    -> "drasil-gen"
+  "drasil-code"    -> "drasil-gen"
+  "drasil-lang"    -> "drasil-example"
+  "drasil-code"    -> "drasil-example"
+  "drasil-data"    -> "drasil-example"
+  "drasil-gen"     -> "drasil-example"
+  "drasil-docLang" -> "drasil-example"
+}
+-->
+
 ### Cabal Files
 
 As part of this reorganization, the one drasil.cabal file in code/ got split into six .cabal files, one for each package with the same name as the package itself, and moved into their corresponding directories. Each file has a list of dependencies, which includes the Drasil subpackages, following the above hierarchy. Thus, a change to `drasil-lang` might require the version number to be bumped up (both in drasil-lang.cabal's header and in its superpackages' dependency lists) in order for changes to be recompiled.
