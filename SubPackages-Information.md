@@ -85,11 +85,13 @@ drasil-lang involves a "submodule" (if you will) called Language.Drasil.Developm
 
 ## Dependencies
 
-Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. The order is `drasil-lang` -> `drasil-code` -> `drasil-data` -> `drasil-example`. These dependencies are enforced in the following sub-changes.
+Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with those at the top being the most basic and arrows pointing from the dependency to what is dependent on it.
+
+![dependency_tree](https://user-images.githubusercontent.com/35857611/42906965-7f8d3878-8aaa-11e8-8518-b38afef61868.png)
 
 ### Cabal Files
 
-As part of this reorganization, the one drasil.cabal file in code/ got split into four .cabal files, one for each package with the same name as the package itself, and moved into their corresponding directories. Each file has a list of dependencies, which includes the Drasil subpackages, following the above hierarchy. Thus, a change to `drasil-lang` might require the version number to be bumped up (both in drasil-lang.cabal's header and in its superpackages' dependency lists) in order for changes to be recompiled.
+As part of this reorganization, the one drasil.cabal file in code/ got split into six .cabal files, one for each package with the same name as the package itself, and moved into their corresponding directories. Each file has a list of dependencies, which includes the Drasil subpackages, following the above hierarchy. Thus, a change to `drasil-lang` might require the version number to be bumped up (both in drasil-lang.cabal's header and in its superpackages' dependency lists) in order for changes to be recompiled.
 
 ### Makefile
 
