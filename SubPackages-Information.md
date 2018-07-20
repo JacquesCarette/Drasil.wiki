@@ -78,30 +78,53 @@ code
 |           └───Development
 |               |   Unit.hs
 |               |   UnitLang.hs
+|
+└───drasil-printers
+│   └───Language
+|       |   Format.hs
+|       |   Printers.hs -> re-exports drasil-printers
+|       |
+|       └───HTML
+|       |   |   ...
+|       |
+|       └───Make
+|       |   |   ...
+|       |
+|       └───Output
+|       |   |   ...
+|       |
+|       └───Printing
+|       |   |   ...
+|       |
+|       └───TeX
+|           |   ...       
 ```
-Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. `drasil-gen` was recently borne from `drasil-code`, and `drasil-docLang` from `drasil-example`.
+Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. `drasil-gen` was split from `drasil-code`, `drasil-docLang` from `drasil-example`, and `drasil-printers` from `drasil-lang`.
 
-drasil-lang involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. drasil-docLang also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
+`drasil-lang` involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. `drasil-docLang` also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
 
 ## Dependencies
 
 Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with those at the top being the most basic and arrows pointing from the dependency to what is dependent on it.
 
-![dependency_tree](https://user-images.githubusercontent.com/35857611/42906965-7f8d3878-8aaa-11e8-8518-b38afef61868.png)
+![dependency_tree](https://user-images.githubusercontent.com/35857611/43009664-43528e54-8c0c-11e8-9831-de278d01e08b.png)
 
 <!-- Source code:
-digraph G {
-  "drasil-lang"    -> "drasil-code"
-  "drasil-lang"    -> "drasil-data"
-  "drasil-lang"    -> "drasil-docLang"
-  "drasil-data"    -> "drasil-docLang"
-  "drasil-lang"    -> "drasil-gen"
-  "drasil-code"    -> "drasil-gen"
-  "drasil-lang"    -> "drasil-example"
-  "drasil-code"    -> "drasil-example"
-  "drasil-data"    -> "drasil-example"
-  "drasil-gen"     -> "drasil-example"
-  "drasil-docLang" -> "drasil-example"
+digraph Drasil {
+  "drasil-lang"     -> "drasil-code"
+  "drasil-lang"     -> "drasil-data"
+  "drasil-lang"     -> "drasil-docLang"
+  "drasil-lang"     -> "drasil-example"
+  "drasil-lang"     -> "drasil-gen"
+  "drasil-lang"     -> "drasil-printers"
+  "drasil-code"     -> "drasil-example"
+  "drasil-code"     -> "drasil-gen"
+  "drasil-data"     -> "drasil-docLang"
+  "drasil-data"     -> "drasil-example"
+  "drasil-docLang"  -> "drasil-example"
+  "drasil-gen"      -> "drasil-example"
+  "drasil-printers" -> "drasil-example"
+  "drasil-printers" -> "drasil-gen"
 }
 -->
 
