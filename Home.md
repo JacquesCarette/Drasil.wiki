@@ -6,3 +6,5 @@ At some point we should document the requirements for Drasil and its design.
 
 - Emphasis in text, likely for definitions: [#12](../issues/12) (and comments therein)
 - Generation code for integration/summation [#72](../issues/72).
+
+- Addition of friction and collisions to Game physics engine: [#298](../issues/298)
