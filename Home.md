@@ -4,5 +4,5 @@ At some point we should document the requirements for Drasil and its design.
 
 # Issues we would like to return to #
 
-- Emphasis in text, likely for definitions: #12 (and comments therein)
-- Generation code for integration/summation #72.
+- Emphasis in text, likely for definitions: [#12](../issues/12) (and comments therein)
+- Generation code for integration/summation [#72](../issues/72).
