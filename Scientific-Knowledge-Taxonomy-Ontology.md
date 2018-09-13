@@ -5,11 +5,16 @@ Define, compare and contrast glossary, dictionary, taxonomy and ontology.  This 
 
 http://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/
 
+# Lists of Ontologies
+
+* [Where to publish and find ontologies? a survey of ontology libraries](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3293483/)
+* [dbpedia - ontolology](https://wiki.dbpedia.org/services-resources/ontology)
+* [Ontology list](http://info.slis.indiana.edu/~dingying/Teaching/S604/OntologyList.html) from a course [S604 - metadata & semantics](http://info.slis.indiana.edu/%7Edingying/S604Spring2011.html) by [Ying Ding](http://info.slis.indiana.edu/~dingying/) a professor of Cognitive Science at Indiana University.
+* [List of ontologies](https://www.w3.org/wiki/Lists_of_ontologies) from W3C.
+
 # Literature Review
 
-Start by finding as many resources as possible.  Ideally, someone will give an actual taxonomy or ontology that we can point to.  Any examples from science would be helpful.  Particular areas that Drasil already overlaps with are physics, computational mechanics, thermodynamics, heat transfer, and solid mechanics.  We also have knowledge of computer science, including data structures and algorithms.  As resources are identified, we should add them to the papers repo in se4sc.  It would be good to start a separate bib file that stores the scientific knowledge classification resources.
-
-There may be useful resources found using the search terms expert systems and decision support systems, in combination with the domain areas that we are interested in.
+(to do: give proper names to the links below)
 
 ## Possibly Relevant 
 1. https://pdfs.semanticscholar.org/ecd5/fd6495da16f6b09a063c16029877151c9466.pdf
