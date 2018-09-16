@@ -1,7 +1,7 @@
 To assist with progress on Drasil, we need to know the best practices for capturing and documenting (scientific and computing) knowledge.  We should also take advantage of any previous classifications and organizations of (scientific) knowledge.
 
 # Glossary, Dictionary, Taxonomy and Ontology
-We should have a good understanding of the definitions, and differences, between glossary, dictionary, taxonomy and ontology.  [The Data Maven](http://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/) has an interesting take on the topic. The headers below link to the appropriate page on Wikipedia, and the definition is adapted from both those sources:
+We should have a good understanding of the definitions, and differences, between glossary, dictionary, taxonomy and ontology.  [The Data Maven](https://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/) has an interesting take on the topic. The headers below link to the appropriate page on Wikipedia (or W3C), and the definition is adapted from both those sources:
 
 <dl>
   <dt><a href="https://en.wikipedia.org/wiki/Glossary">Glossary</a></dt>
@@ -14,12 +14,14 @@ A broad distinction is made between general and specialized dictionaries. Specia
 
 There is also a contrast between prescriptive or descriptive dictionaries; the former reflect what is seen as correct use of the language while the latter reflect recorded actual use.</dd>
 
-  <dt>Taxonomy</dt>
-  <dd>blah blah blah</dd>
+  <dt><a href="https://en.wikipedia.org/wiki/Taxonomy_(general)">Taxonomy</a></dt>
+  <dd>Taxonomy is the practice and science of classification. A nice example: a
+[taxonomy for static analysis](https://www.researchgate.net/publication/251940397_Taxonomy_of_static_code_analysis_tools).</dd>
 
-  <dt>Ontology</dt>
-  <dd>blah blah blah</dd>
-
+  <dt><a href="https://en.wikipedia.org/wiki/Ontology">Ontology</a>&nbsp;(philosophy)</dt>
+  <dd>Ontology is the philosophical study of being. More broadly, it studies concepts that directly relate to being, in particular becoming, existence, reality, as well as the basic categories of being and their relations. Traditionally listed as a part of the major branch of philosophy known as metaphysics, ontology often deals with questions concerning what entities exist or may be said to exist and how such entities may be grouped, related within a hierarchy, and subdivided according to similarities and differences.</dd>
+  <dt><a href="https://www.w3.org/standards/semanticweb/ontology">Ontology</a> (computing)</dt>
+  <dd>An ontology, is a formal naming and definitions of the types, properties and interrelationships of the entities that fundamentally exist for a particular domain of discourse. It is a practical application of philosophical ontology, with a taxonomy. An ontology compartmentalizes the variables needed for some set of computations and establishes the relationships between them. In the semantic web, ontologies can then be used for inference.</dd>
 </dl>
 
 # Lists of Ontologies
