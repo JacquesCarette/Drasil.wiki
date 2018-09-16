@@ -30,6 +30,7 @@ There is also a contrast between prescriptive or descriptive dictionaries; the f
 * [dbpedia - ontolology](https://wiki.dbpedia.org/services-resources/ontology)
 * [Ontology list](http://info.slis.indiana.edu/~dingying/Teaching/S604/OntologyList.html) from a course [S604 - metadata & semantics](http://info.slis.indiana.edu/%7Edingying/S604Spring2011.html) by [Ying Ding](http://info.slis.indiana.edu/~dingying/) a professor of Cognitive Science at Indiana University.
 * [List of ontologies](https://www.w3.org/wiki/Lists_of_ontologies) from W3C.
+* The journal [Applied Ontology](https://www.iospress.nl/journal/applied-ontology/) appears to publish ontologies.
 
 # Literature Review
 
