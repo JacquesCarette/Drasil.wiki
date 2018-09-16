@@ -1,7 +1,26 @@
 To assist with progress on Drasil, we need to know the best practices for capturing and documenting (scientific and computing) knowledge.  We should also take advantage of any previous classifications and organizations of (scientific) knowledge.
 
 # Glossary, Dictionary, Taxonomy and Ontology
-We should have a good understanding of the definitions, and differences, between glossary, dictionary, taxonomy and ontology.  [The Data Maven](http://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/) has an interesting take on the topic.
+We should have a good understanding of the definitions, and differences, between glossary, dictionary, taxonomy and ontology.  [The Data Maven](http://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/) has an interesting take on the topic. The headers below link to the appropriate page on Wikipedia, and the definition is adapted from both those sources:
+
+<dl>
+  <dt><a href="https://en.wikipedia.org/wiki/Glossary">Glossary</a></dt>
+  <dd>A glossary, also known as a vocabulary or clavis, is an alphabetical list of terms in a particular domain of knowledge with the definitions for those terms. Traditionally, a glossary appears at the end of a book and includes terms within that book that are either newly introduced, uncommon, or specialized.</dd>
+
+  <dt><A href="https://en.wikipedia.org/wiki/Dictionary">Dictionary</a></dt>
+  <dd>A dictionary is a collection of words in one or more specific languages, often arranged alphabetically, which may include information on definitions, usage, etymologies, pronunciations, translation, etc. It is a lexicographical product which shows inter-relationships among the data.
+
+A broad distinction is made between general and specialized dictionaries. Specialized dictionaries include words in specialist fields, rather than a complete range of words in the language. Lexical items that describe concepts in specific fields are usually called terms instead of words, although there is no consensus whether lexicology and terminology are two different fields of study. Specialized dictionaries are supposed to be onomasiological, first identifying concepts and then establishing the terms used to designate them. 
+
+There is also a contrast between prescriptive or descriptive dictionaries; the former reflect what is seen as correct use of the language while the latter reflect recorded actual use.</dd>
+
+  <dt>Taxonomy</dt>
+  <dd>blah blah blah</dd>
+
+  <dt>Ontology</dt>
+  <dd>blah blah blah</dd>
+
+</dl>
 
 # Lists of Ontologies
 
