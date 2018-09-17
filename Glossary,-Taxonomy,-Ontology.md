@@ -1,7 +1,7 @@
 To assist with progress on Drasil, we need to know the best practices for capturing and documenting (scientific and computing) knowledge.  We should also take advantage of any previous classifications and organizations of (scientific) knowledge.
 
 # Glossary, Dictionary, Taxonomy and Ontology
-We should have a good understanding of the definitions, and differences, between glossary, dictionary, taxonomy and ontology.  [The Data Maven](https://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/) has an interesting take on the topic. The headers below link to the appropriate page on Wikipedia (or W3C), and the definition is adapted from both those sources:
+We should have a good understanding of the definitions, and differences, between glossary, dictionary, taxonomy and ontology.  [The Data Maven](https://thedatamaven.net/2017/04/whats-the-difference-glossary-dictionary-taxonomy-ontology/) has an interesting take on the topic; another take is the paper [Clarity in the usage of terms Ontology, Taxonomy and Classification](https://pdfs.semanticscholar.org/b3e0/86fade8cbf248a3633e96b244611bbba26ce.pdf?_ga=2.165503295.1242279257.1537186598-259700611.1537186598). The headers below link to the appropriate page on Wikipedia (or W3C), and the definition is adapted from both those sources:
 
 <dl>
   <dt><a href="https://en.wikipedia.org/wiki/Glossary">Glossary</a></dt>
