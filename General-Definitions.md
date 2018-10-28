@@ -1,4 +1,5 @@
 [Captures Jacques' thoughts on the matter as of Oct. 28th, 2018]
+
 After looking a number of examples, I have come to the tentative conclusion that 'general definition' means:
 - semantically, nothing that theory/definition doesn't already mean. So it is not a semantic notion.
 - for exposition, quite a bit. It seems to mean a set of important definitions that sets the context for interpreting the rest of the document. They seem to be called 'general definition' because they actually belong to the body of background knowledge rather than the current more 'specialized' document at hand.
