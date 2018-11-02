@@ -9,4 +9,4 @@ At some point we should document the requirements for Drasil and its design.
 - Addition of friction and collisions to Game physics engine: [#298](../issues/298)
 - Formatting options of lists: see side discussion in [#327](../issues/327)
 - When we get back to code generation, esp. for SSP and GamePhys, some features are missing [#372](../issues/372)
-- Add a Design Document [#470](../issues/470)
+- Add a Design Document [#417](../issues/417); should probably also use Grounded Theory do to it? 
