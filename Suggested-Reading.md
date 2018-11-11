@@ -1,0 +1,9 @@
+> All of these papers are suggesting DSLs as future work, as far as I can tell, we are well ahead of others are making this a reality.
+>
+> https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/ffcebd8967c05be2a2b3d5a3d73c2e31c7d0297b/SciCompAndSoftEngPapers/SimmEtAl2018.pdf
+>
+> https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/c9a468aaf3b9d062cc5dd145884697acce477155/SciCompAndSoftEngPapers/JohansonAndHasselbring2018.pdf
+>
+> https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/SciCompAndSoftEngPapers/Smith2018.pdf
+
+Courtesy of Spencer Smith, taken from issue [#630](https://github.com/JacquesCarette/Drasil/issues/630)
