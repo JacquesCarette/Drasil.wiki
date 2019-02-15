@@ -19,7 +19,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
 - Merging Pull Requests:
     - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
-    - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master`, do not create a new branch. Instead, work on the branch that has the pull request open, and add commits to the existing pull request. Independent changes should each get their own branch and pull request.
+    - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master`, do not create a new branch. Instead, work on the branch that has the pull request open, and add commits to the existing pull request. If you are planning on doing this, make a note in the pull request description that the branch will continue to be used. Independent changes should each get their own branch and pull request.
 - [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
 - Deleting commits: 
