@@ -5,6 +5,9 @@ If while working, you encounter an error that should be fixed, is based on nonex
 # Changes
 ## File Structure
 The biggest and most obvious change is the file structure. The old code/ directory looked like:
+<details>
+<summary>Click to show old file structure</summary>
+
 ```
 code
 └───Data
@@ -18,8 +21,12 @@ code
 |   |
 |   └───Drasil
 ```
+</details>
 
 And the new file structure is:
+<details>
+<summary>Click to show current file structure</summary>
+
 ```
 code
 └───drasil-code
@@ -99,6 +106,8 @@ code
 |       └───TeX
 |           |   ...       
 ```
+</details>
+
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. `drasil-gen` was split from `drasil-code`, `drasil-docLang` from `drasil-example`, and `drasil-printers` from `drasil-lang`.
 
 `drasil-lang` involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. `drasil-docLang` also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
