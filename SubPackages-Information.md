@@ -108,7 +108,14 @@ code
 ```
 </details>
 
-Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. `drasil-gen` was split from `drasil-code`, `drasil-docLang` from `drasil-example`, and `drasil-printers` from `drasil-lang`.
+Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. The following splits were made for the smaller packages:
+
+| This package... | ... was split from this one. |
+|---|---|
+| `drasil-gen` | `drasil-code` |
+| `drasil-docLang` | `drasil-example` |
+| `drasil-printers` | `drasil-lang`|
+| `drasil-build` | `drasil-printers` |
 
 `drasil-lang` involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. `drasil-docLang` also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
 
