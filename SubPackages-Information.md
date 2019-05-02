@@ -1,8 +1,4 @@
-This wiki page consists of a breakdown of what changed after the split of Drasil into subpackages and act as an FAQ section. Questions can be asked by creating issues and assigning them to @samm82.
-
-
-NOTE: Since Gabe's work on how Drasil is built, this is most likely obsolete:
-> If while working, you encounter an error that should be fixed, is based on nonexistent code, or seems to propagate from changes made in another branch (including master), run `make stackArgs=--force-dirty`, forcing your machine to recompile from scratch. Read the FAQ for more information.
+This wiki page consists of a breakdown of what changed after the split of Drasil into subpackages and acts as an FAQ section. Questions can be asked by creating issues and assigning them to @samm82.
 
 # Changes
 ## File Structure
@@ -170,10 +166,6 @@ The Makefile used to build the Drasil framework all at once, but again, that pro
 
 # FAQ
 
-**Q:** My code is there but an example isn't building properly/ I'm getting an import error when everything should work. 
+**Q:** My code is there but an example isn't building properly/ I'm getting an import error when everything should work/ The Travis CI build of `master` passes, but my local machine has errors.
 
-**A:** First try running `make clean`, then running `make` again. If this doesn't work, run `make stackArgs=--force-dirty`. This forces your machine to recompile, using the packages on your local branch. Worst case, you might need to bump up the version number in the cabal file of whatever package you are working on, and in its corresponding dependencies. This achieves the same effect as running `make stackArgs=--force-dirty` by telling stack that the package has been updated.
-
-**Q:** The Travis CI build of `master` passes, but my local machine has errors.
-
-**A:** What's probably happening is that your local machine is still generated code based on whatever branch you were working on. Run `make stackArgs=--force-dirty`. This forces your machine to recompile, using the packages on your local branch.
+**A:** First try running `make clean`, then running `make` again. This forces your machine to recompile, using the packages on your local branch.
