@@ -1,6 +1,8 @@
-As you probably know, the SubPackages branch got merged into master, and a lot of changes took place because of this. This wiki page will consist of a breakdown of what changed and act as an FAQ section. Feel free to email the creator of this page at sam.crawford82@gmail.com with specific or general questions about this merge.
+This wiki page consists of a breakdown of what changed after the split of Drasil into subpackages and act as an FAQ section. Questions can be asked by creating issues and assigning them to @samm82.
 
-If while working, you encounter an error that should be fixed, is based on nonexistent code, or seems to propagate from changes made in another branch (including master), run `make stackArgs=--force-dirty`, forcing your machine to recompile from scratch. Read the FAQ for more information.
+
+NOTE: Since Gabe's work on how Drasil is built, this is most likely obsolete:
+> If while working, you encounter an error that should be fixed, is based on nonexistent code, or seems to propagate from changes made in another branch (including master), run `make stackArgs=--force-dirty`, forcing your machine to recompile from scratch. Read the FAQ for more information.
 
 # Changes
 ## File Structure
@@ -29,34 +31,37 @@ And the new file structure is:
 
 ```
 code
+└───drasil-build
+│   └───Build
+|       └───Drasil
+|           |   Drasil.hs
+|           |
+|           └───Make
+|               |   ...
+|
 └───drasil-code
 │   └───Language
 |       └───Drasil
 |           |   Code.hs -> re-exports drasil-code
 |           |   CodeSpec.hs
-|           |   Generate.hs
 |           |
 |           └───Chunk
 |           |   |   Code.hs
 |           |
 |           └───Code
-|               |   AST.hs
-|               |   Code.hs
-|               |   CodeGeneration.hs
-|               |   CodeTest.hs
-|               |   DataDesc.hs
-|               |
-|               └───Imperative
-|                   |   ...
+|               |   ...
 |
 └───drasil-data
 |   └───Data
 |       └───Drasil
+|           |   ...
 |
 └───drasil-docLang
 |   └───Drasil
 |       |   DocLang.hs -> re-exports drasil-docLang
 |       |   DocumentLanguage.hs
+|       |   ExtractDocDesc.hs
+|       |   TraceTable.hs
 |       |
 |       └───DocLang
 |       |   |   SRS.hs -> another module in drasil-docLang
@@ -69,13 +74,14 @@ code
 |
 └───drasil-example
 |   └───Drasil
+|       |   ...
 |
 └───drasil-gen
 |   └───Language
 |       └───Drasil
-|           |   Generate.hs -> the only fbornile in drasil-gen
+|           |   Generate.hs -> the only file in drasil-gen
 |
-└───drasil-language
+└───drasil-lang
 │   └───Language
 |       |   Drasil.hs -> re-exports drasil-lang
 |       |
@@ -83,39 +89,43 @@ code
 |           |   Development.hs -> re-exports Language.Drasil.Development
 |           |
 |           └───Development
-|               |   Unit.hs
-|               |   UnitLang.hs
+|           |   |   Unit.hs
+|           |   |   UnitLang.hs
+|           |
+|           |   ...
 |
 └───drasil-printers
 │   └───Language
-|       |   Format.hs
-|       |   Printers.hs -> re-exports drasil-printers
-|       |
-|       └───HTML
-|       |   |   ...
-|       |
-|       └───Make
-|       |   |   ...
-|       |
-|       └───Output
-|       |   |   ...
-|       |
-|       └───Printing
-|       |   |   ...
-|       |
-|       └───TeX
-|           |   ...       
+|       └───Drasil
+|           |   Format.hs
+|           |   Printers.hs -> re-exports drasil-printers
+|           |
+|           └───HTML
+|           |   |   ...
+|           |
+|           └───Output
+|           |   |   ...
+|           |
+|           └───Printing
+|           |   |   ...
+|           |
+|           └───TeX
+|               |   ...       
 ```
 </details>
 
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. The following splits were made for the smaller packages:
 
-| This package... | ... was split from this one. |
-|---|---|
-| `drasil-gen` | `drasil-code` |
-| `drasil-docLang` | `drasil-example` |
-| `drasil-printers` | `drasil-lang`|
-| `drasil-build` | `drasil-printers` |
+| This package ... | ... which is responsible for ... | ... was split from this one. |
+|---|---|---|
+| `drasil-lang` | representation language for two levels (basic information and chunks) | (present in old structure) |
+| `drasil-code` | code generation | `drasil-lang` |
+| `drasil-gen`  | generation of all artifacts | `drasil-code` |
+| `drasil-printers` | document generation | `drasil-lang`|
+| `drasil-build` | building system languages and renderers | `drasil-printers` |
+| `drasil-data` | fundamental knowledge that is shareable amongst many pieces of software | (present in old structure) |
+| `drasil-example` | examples of Drasil use | (present in old structure) |
+| `drasil-docLang` | document language routines | `drasil-example` |
 
 `drasil-lang` involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. `drasil-docLang` also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
 
@@ -123,30 +133,34 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 
 Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with those at the top being the most basic and arrows pointing from the dependency to what is dependent on it.
 
-![dependency_tree](https://user-images.githubusercontent.com/35857611/43009664-43528e54-8c0c-11e8-9831-de278d01e08b.png)
+<img src="https://user-images.githubusercontent.com/35857611/57091650-abf15880-6cd7-11e9-90f3-7d8fc69d799c.png" alt="dependency_tree" width="500">
 
 <!-- Source code:
 digraph Drasil {
-  "drasil-lang"     -> "drasil-code"
-  "drasil-lang"     -> "drasil-data"
-  "drasil-lang"     -> "drasil-docLang"
-  "drasil-lang"     -> "drasil-example"
-  "drasil-lang"     -> "drasil-gen"
-  "drasil-lang"     -> "drasil-printers"
-  "drasil-code"     -> "drasil-example"
-  "drasil-code"     -> "drasil-gen"
-  "drasil-data"     -> "drasil-docLang"
-  "drasil-data"     -> "drasil-example"
-  "drasil-docLang"  -> "drasil-example"
-  "drasil-gen"      -> "drasil-example"
-  "drasil-printers" -> "drasil-example"
-  "drasil-printers" -> "drasil-gen"
+  "lang"     -> "code"
+  "lang"     -> "data"
+  "lang"     -> "docLang"
+  "lang"     -> "example"
+  "lang"     -> "gen"
+  "lang"     -> "printers"
+  "lang"     -> "build"
+  "code"     -> "example"
+  "code"     -> "gen"
+  "data"     -> "docLang"
+  "data"     -> "example"
+  "docLang"  -> "example"
+  "gen"      -> "example"
+  "printers" -> "example"
+  "printers" -> "gen"
+  "build"    -> "code"
+  "build"    -> "gen"
+  "build"    -> "printers"
 }
 -->
 
 ### Cabal Files
 
-As part of this reorganization, the one drasil.cabal file in code/ got split into six .cabal files, one for each package with the same name as the package itself, and moved into their corresponding directories. Each file has a list of dependencies, which includes the Drasil subpackages, following the above hierarchy. Thus, a change to `drasil-lang` might require the version number to be bumped up (both in drasil-lang.cabal's header and in its superpackages' dependency lists) in order for changes to be recompiled.
+As part of this reorganization, the one drasil.cabal file in code/ got split into multiple .cabal files, one for each package with the same name as the package itself, and moved into their corresponding directories. Each file has a list of dependencies, which includes the Drasil subpackages, following the above hierarchy. Thus, a change to `drasil-lang` might require the version number to be bumped up (both in drasil-lang.cabal's header and in its superpackages' dependency lists) in order for changes to be recompiled.
 
 ### Makefile
 
