@@ -131,30 +131,30 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 
 ## Dependencies
 
-Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with those at the top being the most basic and arrows pointing from the dependency to what is dependent on it.
+Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with arrows pointing towards what a package is dependent on.
 
-<img src="https://user-images.githubusercontent.com/35857611/57091650-abf15880-6cd7-11e9-90f3-7d8fc69d799c.png" alt="dependency_tree" width="500">
+<img src="https://user-images.githubusercontent.com/35857611/57095682-75204000-6ce1-11e9-9fe7-deb587e12cb0.png" alt="dependency_tree" width="500">
 
 <!-- Source code:
 digraph Drasil {
-  "lang"     -> "code"
-  "lang"     -> "data"
-  "lang"     -> "docLang"
-  "lang"     -> "example"
-  "lang"     -> "gen"
-  "lang"     -> "printers"
-  "lang"     -> "build"
-  "code"     -> "example"
-  "code"     -> "gen"
-  "data"     -> "docLang"
-  "data"     -> "example"
-  "docLang"  -> "example"
-  "gen"      -> "example"
-  "printers" -> "example"
-  "printers" -> "gen"
-  "build"    -> "code"
-  "build"    -> "gen"
-  "build"    -> "printers"
+  "code"     -> "lang"
+  "data"     -> "lang"
+  "docLang"  -> "lang"
+  "example"  -> "lang"
+  "gen"      -> "lang"
+  "printers" -> "lang"
+  "build"    -> "lang"
+  "example"  -> "code"
+  "gen"      -> "code"
+  "docLang"  -> "data"
+  "example"  -> "data"
+  "example"  -> "docLang"
+  "example"  -> "gen"
+  "example"  -> "printers"
+  "gen"      -> "printers"
+  "code"     -> "build"
+  "gen"      -> "build"
+  "printers" -> "build"
 }
 -->
 
