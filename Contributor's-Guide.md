@@ -17,6 +17,10 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 ### GitHub
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
+- Branching
+    - For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a PR.
+- Creating Pull Requests
+    - You shouldn't submit a PR then keep adding commits to it. You should be doing that work locally instead, and submit a PR when it is ready to be merged.
 - Merging Pull Requests:
     - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
     - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master`, do not create a new branch. Instead, work on the branch that has the pull request open, and add commits to the existing pull request. If you are planning on doing this, make a note in the pull request description that the branch will continue to be used. Independent changes should each get their own branch and pull request.
