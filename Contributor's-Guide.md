@@ -19,6 +19,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
 - Branching
     - For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request.
+    - For changes that are likely to conflict, make small edits, update stable, commit, then merge master to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master, to minimize conflicts.
 - Creating Pull Requests
     - You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
 - Merging Pull Requests:
@@ -58,6 +59,7 @@ var = "Hello"
 - Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
 - Keep PRs as small as possible.
 - Always make sure you're up to date with `master` when starting a new branch.
+- Continuously keep your branch up to date with master, to keep merge conflicts to a minimum.
 - **Making changes**
     - **All** changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
 - When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
