@@ -11,6 +11,7 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 | `drasil-printers` | document generation | `drasil-lang`|
 | `drasil-build` | building system languages and renderers | `drasil-printers` |
 | `drasil-database` | database aspects of information collection | `drasil-lang` |
+| `drasil-theory` | general requirements knowledge | `drasil-lang` |
 | `drasil-data` | fundamental knowledge that is shareable amongst many pieces of software | (present in old structure) |
 | `drasil-example` | examples of Drasil use | (present in old structure) |
 | `drasil-docLang` | document language routines | `drasil-example` |
@@ -21,7 +22,7 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 
 Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with arrows pointing towards what a package is dependent on.
 
-<img src="https://user-images.githubusercontent.com/35857611/57633452-9f8bbc00-7571-11e9-80fc-9e97e6502421.png" alt="dependency_tree" width="500">
+<img src="https://user-images.githubusercontent.com/35857611/57731106-eeb41880-7667-11e9-8ae1-7ea0ed808c01.png" alt="dependency_tree" width="500">
 
 <!-- Source code:
 digraph Drasil {
@@ -33,6 +34,7 @@ digraph Drasil {
   "printers" -> "lang"
   "build"    -> "lang"
   "database" -> "lang"
+  "theory"   -> "lang"
   "example"  -> "code"
   "gen"      -> "code"
   "docLang"  -> "data"
@@ -48,6 +50,10 @@ digraph Drasil {
   "docLang"  -> "database"
   "printers" -> "database"
   "example"  -> "database"
+  "data"     -> "theory"
+  "database" -> "theory"
+  "docLang"  -> "theory"
+  "example"  -> "theory"
 }
 -->
 
