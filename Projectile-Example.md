@@ -2,4 +2,4 @@ This wiki page is for keeping track of progress on the Projectile Example, as we
 
 # SRS
 
-_Sam:_ I managed to create a (mostly) blank SRS template (with some points of concern - #1391) that will be useful in the future for generating new documents/examples.
+_Sam:_ I managed to create a (mostly) blank SRS template (with some [points of concern](../issues/1391)) that will be useful in the future for generating new documents/examples.
