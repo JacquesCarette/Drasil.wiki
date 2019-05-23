@@ -19,7 +19,8 @@ If you have any requests or suggestions, please contact the maintainer at niazim
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
 - Branching
    - Creating a new branch: As you will be working with multiple branches, ensure that you are always on the master branch before you create a new branch. Execute the commands in sequence as shown below
-           ```    $git checkout master
+           ```    Haskell
+                  $git checkout master
                   $git pull
              ```  $ git checkout -b (your new branch name)
      
