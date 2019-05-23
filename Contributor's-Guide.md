@@ -18,7 +18,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
 - Branching
-   - Creating a new branch: As you will be working with multiple branches, ensure that you are always on the master branch before you create a new branch. Execute the following commands in sequence: `git checkout master`,                `git pull` and `git checkout -b (your new branch name)`. This ensure your new branch is created from an up-to-date master branch.            
+   - Creating a new branch: As you will be working with multiple branches, ensure you are on the master branch before creating a new branch. Execute the following commands in sequence: `git checkout master`, `git pull` and `git checkout -b (your new branch name)`. This ensures your new branch is created from an up-to-date master branch.            
     - For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request.
     - For changes that are likely to conflict, make small edits, update stable, commit, then merge master to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master, to minimize conflicts.
 - Creating Pull Requests
