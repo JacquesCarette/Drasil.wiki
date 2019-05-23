@@ -27,7 +27,6 @@ If you have any requests or suggestions, please contact the maintainer at niazim
     - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master`, do not create a new branch. Instead, work on the branch that has the pull request open, and add commits to the existing pull request. If you are planning on doing this, make a note in the pull request description that the branch will continue to be used. Independent changes should each get their own branch and pull request.
 - [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
-- Ensure that the version .tex and .html files in your local 'build' folder are in sync with the 'stable' folder files. This needs to be done manually(copy/paste) to avoid Travis build fail.
 - Deleting commits: 
     - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
 
@@ -70,6 +69,8 @@ var = "Hello"
     - Then slowly integrate your new function by replacing old instances with new ones.
     - Make a few replacements, and then check to make sure nothing is broken, make any necessary updates to stable (as long as they are correct.)
 - When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
+- **Updating stable folder**
+    - The 'build' folder contains subfolders(SRS and Website) which contains files for each Drasil example. After a successful build, the files in each example subfolder are updated to reflect the new changes. Ensure that the (.html and .tex) files are manually copied into the corresponding stable subfolders to replace the old files. This is to ensure that 'stable' has the latest version of the build files and are in sync. Commit and push these changes before a PR. This would help avoid Travis build fail or errors.
 
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
