@@ -1,4 +1,4 @@
-This wiki page is for keeping track of progress on the Projectile Example, as well as documenting the process of generating the artifacts.
+This wiki page is for keeping track of progress on the Projectile example (done on the `projectile` branch), as well as documenting the process of generating the artifacts.
 
 # SRS
 
