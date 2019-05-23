@@ -18,11 +18,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
     - Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch.
 - Branching
-   - Creating a new branch: As you will be working with multiple branches, ensure that you are always on the master branch before you create a new branch. Execute the commands in sequence as shown below
-           ```    git checkout master,
-                  git pull,
-             ```  git checkout -b (your new branch name)
-     
+   - Creating a new branch: As you will be working with multiple branches, ensure that you are always on the master branch before you create a new branch. Execute the following commands in sequence: `git checkout master`,                `git pull` and `git checkout -b (your new branch name)`. This ensure your new branch is created from an up-to-date master branch.            
     - For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request.
     - For changes that are likely to conflict, make small edits, update stable, commit, then merge master to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master, to minimize conflicts.
 - Creating Pull Requests
@@ -74,7 +70,7 @@ var = "Hello"
     - Then slowly integrate your new function by replacing old instances with new ones.
     - Make a few replacements, and then check to make sure nothing is broken, make any necessary updates to stable (as long as they are correct.)
 - When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
-- **Updating stable folder**
+- **Updating stable folder files**
     - The 'build' folder contains subfolders (SRS and Website) which contains files for each Drasil example. After a successful build, the files in each example subfolder are updated to reflect the new changes. Ensure that the (.html and .tex) files are manually copied into the corresponding stable subfolders to replace the old files. This is to ensure that 'stable' has the latest version of the build files and are in sync. Commit and push these changes before a PR. This would help avoid Travis build fail or errors.
 
 ### LaTeX
