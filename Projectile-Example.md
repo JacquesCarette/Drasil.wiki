@@ -4,6 +4,23 @@ This wiki page is for keeping track of progress on the Projectile example (done 
 
 _Sam:_ I managed to create a [blank SRS template](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/Drasil/Template/Body.hs) that will be useful in the future for generating new documents/examples. I started a rough copy of the SSD in [this PR](https://github.com/JacquesCarette/Drasil/pull/1405).
 
+The following four "chunks of information" can reference each other according to this graph:
+
+![chunkRefs](https://user-images.githubusercontent.com/35857611/58351831-e3b37200-7e37-11e9-88d2-64003f50f7c6.png)
+
+## Theoretical Models
+"[Theoretical models] are equations that are just true. They aren't derived from anything else, but are usually the starting points for derivations of other equations." (Brooks MacLachlan) Based on this, the definitions of velocity and acceleration are the TMs.
+
+## Instance Models
+"[Instance models] are the final equations that give you your outputs." (MacLachlan) The outputs of Projectile are a `boolean` for if the target was hit, a `boolean` for if the target was short, and the offset distance from the target.
+
+## General Definitions
+"[General definitions] are intermediate definitions between the TMs and IMs." (MacLachlan) With guidance from Brooks, the 
+equations for calculating displacement and the time are GDs. 
+
+## Data Definitions
+"[Data definitions] are definitions for things that can be immediately calculated from the inputs, but aren't outputs themselves. We typically say they "support" the TMs, GDs, and IMs." (MacLachlan) The DDs are the equations for the x and y components of velocity, since they are trivial to calculate, but important for later in the process.
+
 # Code
 
 _Sam:_ I used the generated source code for GlassBR as a guide and made (working?) code for Projectile (found in the [src/](https://github.com/JacquesCarette/Drasil/tree/master/code/drasil-example/Drasil/Projectile/src) folder in Projectile) with (manual) test cases.
