@@ -2,7 +2,7 @@ This wiki page is for keeping track of progress on the Projectile example (done 
 
 # SRS
 
-_Sam:_ I managed to create a [blank SRS template](https://github.com/JacquesCarette/Drasil/blob/template/code/drasil-example/Drasil/Template/Body.hs) (will be merged to master in [this PR](https://github.com/JacquesCarette/Drasil/pull/1402)) that will be useful in the future for generating new documents/examples. I started a rough copy of the SSD in [this PR](https://github.com/JacquesCarette/Drasil/pull/1405).
+_Sam:_ I managed to create a [blank SRS template](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/Drasil/Template/Body.hs) that will be useful in the future for generating new documents/examples. I started a rough copy of the SSD in [this PR](https://github.com/JacquesCarette/Drasil/pull/1405).
 
 # Code
 
