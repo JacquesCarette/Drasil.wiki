@@ -6,4 +6,4 @@ _Sam:_ I managed to create a [blank SRS template](https://github.com/JacquesCare
 
 # Code
 
-_Sam:_ I used the generated source code for GlassBR as a guide and made (working?) code for Projectile (found in the [src/](https://github.com/JacquesCarette/Drasil/tree/projectile/code/drasil-example/Drasil/Projectile/src) folder in Projectile) with (manual) test cases.
+_Sam:_ I used the generated source code for GlassBR as a guide and made (working?) code for Projectile (found in the [src/](https://github.com/JacquesCarette/Drasil/tree/master/code/drasil-example/Drasil/Projectile/src) folder in Projectile) with (manual) test cases.
