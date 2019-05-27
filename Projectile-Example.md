@@ -17,6 +17,12 @@ The following had to be added to the second argument of `symbMap` to generate an
 ```
 
 ## Theoretical Models
+The following had to be added to the second argument of `symbMap` to generate an empty theoretical model section (including what was added from the assumption section):
+```haskell
+(nw equation : nw general)
+```
+When adding the TMs, the list of concepts (ie. acceleration) for them had to be added to the first argument (with `qw`) and the second (with `nw`).
+
 "[Theoretical models] are equations that are just true. They aren't derived from anything else, but are usually the starting points for derivations of other equations." (Brooks MacLachlan) Based on this, the definitions of velocity and acceleration are the TMs.
 
 ## Instance Models
