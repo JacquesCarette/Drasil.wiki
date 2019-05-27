@@ -42,6 +42,14 @@ equations for calculating displacement and the time are GDs.
 ## Data Definitions
 "[Data definitions] are definitions for things that can be immediately calculated from the inputs, but aren't outputs themselves. We typically say they "support" the TMs, GDs, and IMs." (MacLachlan) The DDs are the equations for the x and y components of velocity, since they are trivial to calculate, but important for later in the process.
 
+The following had to be added to the second argument of `symbMap` to generate an empty data definitions section (including what's from A, GS, and TM sections):
+
+```haskell
+nw datum
+```
+
+When adding the DDs, the list of concepts (ie. angle of projectile) for them had to be added to the first argument (with `qw`) and the second (with `nw`).
+
 # Code
 
 _Sam:_ I used the generated source code for GlassBR as a guide and made (working?) code for Projectile (found in the [src/](https://github.com/JacquesCarette/Drasil/tree/master/code/drasil-example/Drasil/Projectile/src) folder in Projectile) with (manual) test cases.
