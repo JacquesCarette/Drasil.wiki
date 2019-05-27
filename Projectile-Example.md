@@ -8,6 +8,13 @@ The following four "chunks of information" can reference each other according to
 
 ![chunkRefs](https://user-images.githubusercontent.com/35857611/58351831-e3b37200-7e37-11e9-88d2-64003f50f7c6.png)
 
+## Goal Statements
+The following had to be added to the second argument of `symbMap` to generate an empty goal statements section (including what's from A and TM sections):
+
+```haskell
+nw program : nw goalStmt : map nw [input_, output_, system] 
+```
+
 ## Assumptions
 The following had to be added to the second argument of `symbMap` to generate an empty assumptions section:
 ```haskell
