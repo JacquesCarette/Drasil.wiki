@@ -8,6 +8,14 @@ The following four "chunks of information" can reference each other according to
 
 ![chunkRefs](https://user-images.githubusercontent.com/35857611/58351831-e3b37200-7e37-11e9-88d2-64003f50f7c6.png)
 
+## Assumptions
+The following had to be added to the second argument of `symbMap` to generate an empty assumptions section:
+```haskell
+(nw projectile : map nw [information, physicalSystem, problemDescription,
+    problem, section_, solutionCharacteristic, specification] ++
+  map nw [assumption, dataDefn, genDefn, inModel, thModel])
+```
+
 ## Theoretical Models
 "[Theoretical models] are equations that are just true. They aren't derived from anything else, but are usually the starting points for derivations of other equations." (Brooks MacLachlan) Based on this, the definitions of velocity and acceleration are the TMs.
 
