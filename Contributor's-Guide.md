@@ -29,9 +29,8 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
 - Deleting commits: 
-    - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
--Commonly used GitHub commands:
-Below are some of the github commands you will often use while working on your local branch)
+    - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed).
+-Commonly used GitHub commands:Below are some of the github commands you will often use while working on your local branch)
 - `git push --set-upstream origin <new branch name>` : This is used to push your local branch if a corresponding branch does not already exist on Drasil
 
 
