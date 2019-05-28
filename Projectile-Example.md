@@ -35,9 +35,17 @@ When adding the TMs, the list of concepts (ie. acceleration) for them had to be 
 ## Instance Models
 "[Instance models] are the final equations that give you your outputs." (MacLachlan) The outputs of Projectile are a `boolean` for if the target was hit, a `boolean` for if the target was short, and the offset distance from the target.
 
+The following had to be added to the second argument of `symbMap` to generate an empty instance models section (including what's from A, DD, GD, GS, and TM sections):
+
+```haskell
+map nw [model, symbol_]
+```
+
 ## General Definitions
 "[General definitions] are intermediate definitions between the TMs and IMs." (MacLachlan) With guidance from Brooks, the 
 equations for calculating displacement and the time are GDs. 
+
+Nothing had to be added to the second argument of `symbMap` to generate an empty general definitions section from what was already included for the A, DD, GS, and TM sections.
 
 ## Data Definitions
 "[Data definitions] are definitions for things that can be immediately calculated from the inputs, but aren't outputs themselves. We typically say they "support" the TMs, GDs, and IMs." (MacLachlan) The DDs are the equations for the x and y components of velocity, since they are trivial to calculate, but important for later in the process.
