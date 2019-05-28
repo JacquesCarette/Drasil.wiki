@@ -33,7 +33,8 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Commonly used GitHub commands: Below are some of the github commands you will often use while working on Drasil
   - `git push --set-upstream origin <new branch name>` : This is used to push your local branch if a corresponding branch does not already exist on the upstream repo.
   - `git reset --hard origin/master` : If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
-
+### Git bash
+ - If you are a Windows OS user working with Git bash, always run the command `chcp.com 65001` each time you open an instance of git bash
 ### Issue Tracking
 - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
     - Include excerpts of PDF/HTML documentation, especially annotated excerpts, when referring to output (desired or generated).
