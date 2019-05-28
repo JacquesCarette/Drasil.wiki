@@ -35,7 +35,6 @@ If you have any requests or suggestions, please contact the maintainer at niazim
   - `git reset --hard origin/master` : If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
 ### Git Bash App
  - If you are a Windows OS user working with Git Bash App, always run the command `chcp.com 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
-![]("C:\Users\owojaiyeo\Desktop\chcpdotcom65001.png")
 
 ### Issue Tracking
 - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
