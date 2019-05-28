@@ -31,6 +31,12 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Deleting commits: 
     - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed)
 
+##Commonly used GitHub commands
+
+-**(Below are some of the commonly used GitHub commands while working on your local branch)
+- `git push --set-upstream origin <new branch name>` : This is used to push your local branch if a corresponding branch does not already exist on Drasil
+
+
 ### Issue Tracking
 - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
     - Include excerpts of PDF/HTML documentation, especially annotated excerpts, when referring to output (desired or generated).
