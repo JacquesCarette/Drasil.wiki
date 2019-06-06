@@ -3,7 +3,7 @@ This wiki page consists of a breakdown of what changed after the split of Drasil
 # Packages Overview
 Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. The following splits were made for the smaller packages:
 
-| This package ... | ... which is responsible for ... | ... was split from this one. |
+| The package ... | ... which is responsible for ... | ... was split from this one. |
 |---|---|---|
 | `drasil-lang` | representation language for two levels (basic information and chunks) | (present in old structure) |
 | `drasil-code` | code generation | `drasil-lang` |
@@ -13,6 +13,7 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 | `drasil-database` | database aspects of information collection | `drasil-lang` |
 | `drasil-theory` | general requirements knowledge | `drasil-lang` |
 | `drasil-data` | fundamental knowledge that is shareable amongst many pieces of software | (present in old structure) |
+| `drasil-utils` | various utility functions | `drasil-lang` and `-data` |
 | `drasil-example` | examples of Drasil use | (present in old structure) |
 | `drasil-docLang` | document language routines | `drasil-example` |
 
@@ -22,7 +23,7 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 
 Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with arrows pointing towards what a package is dependent on.
 
-<img src="https://user-images.githubusercontent.com/35857611/57731106-eeb41880-7667-11e9-8ae1-7ea0ed808c01.png" alt="dependency_tree" width="500">
+<img style="padding: 0 15px; float: left;" src="https://user-images.githubusercontent.com/35857611/59066606-7236e300-887d-11e9-8b6c-cc5276701e89.png" alt="dependency_tree" width="500">
 
 <!-- Source code:
 digraph Drasil {
@@ -35,6 +36,7 @@ digraph Drasil {
   "build"    -> "lang"
   "database" -> "lang"
   "theory"   -> "lang"
+  "utils"    -> "lang"
   "example"  -> "code"
   "gen"      -> "code"
   "docLang"  -> "data"
@@ -54,6 +56,11 @@ digraph Drasil {
   "database" -> "theory"
   "docLang"  -> "theory"
   "example"  -> "theory"
+  "utils"    -> "theory"
+  "data"     -> "utils"
+  "docLang"  -> "utils"
+  "example"  -> "utils"
+  "printers" -> "utils"
 }
 -->
 
