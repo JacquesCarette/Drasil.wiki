@@ -82,12 +82,8 @@ var = "Hello"
 1. I made changes to a file on my local branch and built, the build was successful but when I checked to see my changes in the .html file, the changes I made were not visible.
      - Try the following:
        - Make sure that your code change is valid and correct
-       - run 'make stackArgs=-force-dirty
+       - run 'make stackArgs=-force-dirty, this command will your machine to recompile, using the packages on your local branch.
         
-         
-
- 
--
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
 - Like most technology, it is best learnt by using it, [these tutorials for using LaTeX are great for this](https://www.latex-tutorial.com/tutorials/)
