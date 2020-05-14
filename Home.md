@@ -10,3 +10,4 @@ At some point we should document the requirements for Drasil and its design.
 - Formatting options of lists: see side discussion in [#327](../issues/327)
 - When we get back to code generation, esp. for SSP and GamePhys, some features are missing [#372](../issues/372)
 - Add a Design Document [#417](../issues/417); should probably also use Grounded Theory do to it? [#430](../issues/430)
+- Adding the option to use other documentation-tools, besides Doxygen, such as Javadoc, in generated code [#1794](../issues/1794)
