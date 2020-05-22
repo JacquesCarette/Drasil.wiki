@@ -16,9 +16,12 @@ The organization of the code for Drasil has been refactored as patterns emerge. 
 
 Capturing scientific knowledge will require categorizing concepts and determining their properties and the relations between them.  As knowledge is gained errors and inconsistencies in SCS can be avoided at earlier and earlier stages.  For instance, as an ontology of physics knowledge takes form, Drasil will know the concept of the length of a beam makes sense, but the "length" of water, does not.  Similarly, Drasil will be able to generate warnings, or error messages, when a variable representing length is assigned a negative value, or when Poisson's ratio is outside of the admissible range [0, 0.5], or when a fluid mechanics theory is used outside the laminar flow range (Reynolds number less than 2010 for flow in a pipe).
 
-Some work on an ontology for engineering math is available at:
+Some sample ontologies that might be relevant include:
 
-[Eng Math Knowledge from Stanford](http://www-ksl.stanford.edu/knowledge-sharing/papers/engmath.html)
+- [Eng Math Knowledge from Stanford](http://www-ksl.stanford.edu/knowledge-sharing/papers/engmath.html)
+- [Physics related](https://physh.aps.org/browse?facetIds=Research%2520Areas)
+
+An overview of ontologies is given on [Wiki Page on Ontology Related Definitions](https://github.com/JacquesCarette/Drasil/wiki/Glossary,-Taxonomy,-Ontology)
 
 ## Scientific Project Related Knowledge Ontology
 
@@ -49,4 +52,14 @@ so that the generated code for the case studies is automatically tested with eac
 
 ## Add 3D Model of the Aorta to Drasil
 
-## Generate jupyter notebooks - probably starting with generating simple physics experiments
+Cardiovascular diseases are a leading cause of death globally.  Lives could potentially be saved if we had a means of early detection of different diseases.  Automatic construction of a 3D model of the aorta from CT scans would help researchers and clinicians.  Currently 3D aorta reconstruction is done with a mix of manual and automatic tools.  Improving the automation would save significant time, which could mean shorter visits to the doctor, and possibly fewer visits.
+
+A tool for automatic reconstruction does not currently exist.  An interesting case study of Drasil would be to build this tool, and the associated documetation, using Drasil facilities.  The existing Drasil examples were created a priori and translated into Drasil.
+
+## Generate Jupyter notebooks - probably starting with generating simple physics experiments
+
+[Jupyter](https://jupyter.org/) notebooks are commonly used to present "worksheets" that present the theory, code and computational results together.  This is just a different view of the same information that is already in Drasil.  Showing that we can generated Jupyter notebooks would highlight the flexibility of Drasil.  It would also highlight the kind of knowledge that we can manipulate.
+
+The examples for the Jupyter notebook could start with simple physics examples, possible borrowing ideas from [Learn You a Physics for Great Good](https://dslsofmath.github.io/BScProj2018/index.html)
+
+Many potential simple physics problems are given at: [My Physics Lab](https://www.myphysicslab.com/)
