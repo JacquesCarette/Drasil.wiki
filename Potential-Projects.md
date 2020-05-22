@@ -63,3 +63,55 @@ A tool for automatic reconstruction does not currently exist.  An interesting ca
 The examples for the Jupyter notebook could start with simple physics examples, possible borrowing ideas from [Learn You a Physics for Great Good](https://dslsofmath.github.io/BScProj2018/index.html)
 
 Many potential simple physics problems are given at: [My Physics Lab](https://www.myphysicslab.com/)
+
+## Automatic Check for Completeness
+
+If information is missing, Drasil should inform the user.  The following
+information can be checked:
+
+- Necessary information is provided, or explicitly indicated as not
+  applicable.  Necessary information could include properties of a correct
+  solution.  The properties of a correct solution are easy to pass neglect at
+  the early stages, but attention to this detail can definitely pay dividends
+  down the road.
+- The number of inputs is sufficient to find the output of a given
+  equation.  
+- Every "chunk" is used at least once.  If a theoretical model, for
+  instance, is never referenced elsewhere in the documentation, then it is
+  likely irrelevant for the given problem.  As another example, all assumptions
+  should be invoked somewhere, or they shouldn't be in the documentation.
+- It seems likely that every instance model should be invoked by at least
+  one requirement.  Automatic generation of the traceability between
+  requirements and instance models will help determine whether this is a
+  realistic check.
+
+It should be possible to turn the checks off, since there could be
+cases where the user wants to ignore the warnings.
+
+## Complete and Fix Incomplete Case Studies
+
+The following Drasil case studies do not generate code: Game Physics, SSP and
+SWHS.  These examples should be completed.  The SRS for Game Physics also needs
+to be carefully reviewed.  As it is right now, the inputs and outputs for the
+game physics library are not complete, or consistent.
+
+## Add New Case Studies to Drasil
+
+The following projects could be added to Drasil.  They are suggested for one or more of the following reasons: they would be of interest to potential students, they are in an area not covered by the current Drasil examples, they are more ambitious than the current Drasil examples:
+
+- machine learning
+- discrete probability density function
+- family of data fitting algorithms
+- family of finite element analysis programs
+- family of convex hull algorithms
+
+Drasil currently focuses on physics based examples.  Adding general purpose research software tools would be helpful, since they provide a bridge between the physics problems and how the problems are solved numerically.  For instance, the fitting used in GlassBR and in SFS (Software for Solidification (not in Drasil)) could be
+made much more generic.  We could have a family of fitting algorithms that could
+be used in any situation where fitting is required.  A proper commonality
+analysis of this domain could potentially show the potential design decisions
+that bridge between the requirements and the design.  In the SFS example many
+different fitting routines were tried.  If the experiments could have been done
+easily via a declarative specification, considerable time would have been saved.
+If the experiments are combined with automated testing and "properties of a
+correct solution" the human involvement could be reduced, so that we have
+partially automated algorithm selection. 
