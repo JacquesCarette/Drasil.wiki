@@ -12,27 +12,9 @@ The AST for the documentation representation should be compared to the Drasil re
 
 ## Scientific knowledge ontology.
 
-The organization of the code for Drasil has been refactored as patterns emerge.
-In particular, when opportunities for reuse are observed, the code is changed to
-facilitate this.  We are implicitly capturing scientific information and the
-relationship between different theories, definitions, etc.  If we could make
-this information explicit, it could facilitate future additions of knowledge to
-Drasil.  An ontology of scientific knowledge would be useful in its own right,
-especially one that is backed up by being (at least partially) formalized.  An
-informal ontology for scientific knowledge is currently implicitly available in
-the organization of books, papers, journals, curricula etc, but we are not aware of a
-formal model of scientific knowledge.
+The organization of the code for Drasil has been refactored as patterns emerge. In particular, when opportunities for reuse are observed, the code is changed to facilitate this.  We are implicitly capturing scientific information and the relationship between different theories, definitions, etc.  If we could make this information explicit, it could facilitate future additions of knowledge to Drasil.  An ontology of scientific knowledge would be useful in its own right, especially one that is backed up by being (at least partially) formalized.  An informal ontology for scientific knowledge is currently implicitly available in the organization of books, papers, journals, curricula etc, but we are not aware of a formal model of scientific knowledge.
 
-Capturing scientific knowledge will require categorizing concepts and
-determining their properties and the relations between them.  As knowledge is
-gained errors and inconsistencies in SCS can be avoided at earlier and earlier
-stages.  For instance, as an ontology of physics knowledge takes form, Drasil
-will know the concept of the length of a beam makes sense, but the "length" of
-water, does not.  Similarly, Drasil will be able to generate warnings, or error
-messages, when a variable representing length is assigned a negative value, or
-when Poisson's ratio is outside of the admissible range [0, 0.5], or when a
-fluid mechanics theory is used outside the laminar flow range (Reynolds number
-less than 2010 for flow in a pipe).
+Capturing scientific knowledge will require categorizing concepts and determining their properties and the relations between them.  As knowledge is gained errors and inconsistencies in SCS can be avoided at earlier and earlier stages.  For instance, as an ontology of physics knowledge takes form, Drasil will know the concept of the length of a beam makes sense, but the "length" of water, does not.  Similarly, Drasil will be able to generate warnings, or error messages, when a variable representing length is assigned a negative value, or when Poisson's ratio is outside of the admissible range [0, 0.5], or when a fluid mechanics theory is used outside the laminar flow range (Reynolds number less than 2010 for flow in a pipe).
 
 Some work on an ontology for engineering math is available at:
 
@@ -40,13 +22,13 @@ Some work on an ontology for engineering math is available at:
 
 ## Scientific Project Related Knowledge Ontology
 
-This ontology is based on scientific project knowledge that Drasil already
-captures.  It is not the scientific knowledge related to the domain knowledge (discussed in another potential project); it is the things like people, documents, expressions, references, etc.  The plan is to encode the knowledge using [OWL](https://en.wikipedia.org/wiki/Web_Ontology_Language), where OWL stands for the Web Ontology Language (OWL).  OWL languages have a formal semantics and are built on the Resource Description Framework (RDF).  
+This ontology is based on scientific project knowledge that Drasil already captures.  It is not the scientific knowledge related to the domain knowledge (discussed in another potential project); it is the things like people, documents, expressions, references, etc.  The plan is to encode the knowledge using [OWL](https://en.wikipedia.org/wiki/Web_Ontology_Language), where OWL stands for the Web Ontology Language (OWL).  OWL languages have a formal semantics and are built on the Resource Description Framework (RDF).  
 
 The initial steps are:
 1. collect all of the objects that Drasil directly can talk about [there are actually very few!]
 2. collect all the classes of objects that Drasil knows about [there are more]
 3. determine all the properties that Drasil can encode
+
 These are all in the Drasil code (in multiple packages).
 
 Some useful links include:
@@ -55,9 +37,15 @@ Some useful links include:
 - https://www.w3.org/wiki/Lists_of_ontologies
 - http://info.slis.indiana.edu/~dingying/Teaching/S604/OntologyList.html
 
-We will look for ontologies that are close to what we can already talk about, and point out the differences between the prior work and Drasil.
+We will look for ontologies that are close to what we can already talk about, and then point out the differences between the prior work and Drasil.
 
 ## Generation of test cases based on data constraints and properties of a correct solution
+
+Test cases can be generated from the typical inputs, data constraints, and the properties of a correct solution.  Generating test cases from the data constraints will involve improving the constraint representation, as partially
+introduced in [#1220](https://github.com/JacquesCarette/Drasil/issues/1220).
+
+The test case generation facility should also be incorporated into the Travis continuous integration system,
+so that the generated code for the case studies is automatically tested with each build.  Currently we test that the generated code compiles, but we do not test to see if it passes any test cases.
 
 ## Add 3D Model of the Aorta to Drasil
 
