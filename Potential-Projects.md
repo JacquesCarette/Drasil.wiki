@@ -1,13 +1,42 @@
-This page identifies potential projects to improve and expand Drasil.  The scope of these projects is larger than a single issue (https://github.com/JacquesCarette/Drasil/issues).  Where a good issues should generally be close-able with less than a week of effort, the  projects listed here will likely take longer.  Moreover, not all of the project details have been worked out, so the path to closure for each project still needs to be determined.  Each project will likely be completed by decomposing it into a series of issues.
+This page identifies potential projects to improve and expand Drasil.  The scope of these projects is larger than a single issue ([Drasil Issue Tracker](https://github.com/JacquesCarette/Drasil/issues)).  Where a good issues should generally be close-able with less than a week of effort, the  projects listed here will likely take longer.  Moreover, not all of the project details have been worked out, so the path to closure for each project still needs to be determined.  Each project will likely be completed by decomposing it into a series of issues.
 
 All of the projects are larger than a single issue, but beyond that characterization there is considerable variability in their scope. Some are suitable for a summer student research project, while others would be more appropriate for an MEng, Masters or PhD project. 
 
 The information given for each project is just a starting point.  All of the potential projects require further thought and refinement.
 
 ## Incorporate Pandoc into DocLang.
-Pandoc is a Haskell library for converting from one markup format to another.  Instructions on using Pandoc are available at https://pandoc.org/, while the code itself is maintained in the following repo: https://github.com/jgm/pandoc
+Pandoc is a Haskell library for converting from one markup format to another.  Instructions on using Pandoc are available at: [Pandoc Web-page for Users](https://pandoc.org/), while the code itself is maintained in the following repo: [Pandoc GitHub Repo](https://github.com/jgm/pandoc). From the Pandoc GitHub page:
+> Pandoc has a modular design: it consists of a set of readers, which parse text in a given format and produce a native representation of the document (an abstract syntax tree or AST), and a set of writers, which convert this native representation into a target format.
+
+The AST for the documentation representation should be compared to the Drasil representation of a document.  We could use the comparison to improve DocLang, or maybe even replace DocLang with Pandoc.  The readers and writers may also be helpful for conversion between different document formats.
 
 ## Scientific knowledge ontology.
+
+The organization of the code for Drasil has been refactored as patterns emerge.
+In particular, when opportunities for reuse are observed, the code is changed to
+facilitate this.  We are implicitly capturing scientific information and the
+relationship between different theories, definitions, etc.  If we could make
+this information explicit, it could facilitate future additions of knowledge to
+Drasil.  An ontology of scientific knowledge would be useful in its own right,
+especially one that is backed up by being (at least partially) formalized.  An
+informal ontology for scientific knowledge is currently implicitly available in
+the organization of books, papers, journals, curricula etc, but we are not aware of a
+formal model of scientific knowledge.
+
+Capturing scientific knowledge will require categorizing concepts and
+determining their properties and the relations between them.  As knowledge is
+gained errors and inconsistencies in SCS can be avoided at earlier and earlier
+stages.  For instance, as an ontology of physics knowledge takes form, Drasil
+will know the concept of the length of a beam makes sense, but the "length" of
+water, does not.  Similarly, Drasil will be able to generate warnings, or error
+messages, when a variable representing length is assigned a negative value, or
+when Poisson's ratio is outside of the admissible range [0, 0.5], or when a
+fluid mechanics theory is used outside the laminar flow range (Reynolds number
+less than 2010 for flow in a pipe).
+
+Some work on an ontology for engineering math is available at:
+
+[Eng Math Knowledge from Stanford](http://www-ksl.stanford.edu/knowledge-sharing/papers/engmath.html)
 
 ## Generation of test cases based on data constraints and properties of a correct solution
 
