@@ -38,6 +38,25 @@ Some work on an ontology for engineering math is available at:
 
 [Eng Math Knowledge from Stanford](http://www-ksl.stanford.edu/knowledge-sharing/papers/engmath.html)
 
+## Scientific Project Related Knowledge Ontology
+
+This ontology is based on scientific project knowledge that Drasil already
+captures.  It is not the scientific knowledge related to the domain knowledge (discussed in another potential project); it is the things like people, documents, expressions, references, etc.  The plan is to encode the knowledge using [OWL](https://en.wikipedia.org/wiki/Web_Ontology_Language), where OWL stands for the Web Ontology Language (OWL).  OWL languages have a formal semantics and are built on the Resource Description Framework (RDF).  
+
+The initial steps are:
+1. collect all of the objects that Drasil directly can talk about [there are actually very few!]
+2. collect all the classes of objects that Drasil knows about [there are more]
+3. determine all the properties that Drasil can encode
+These are all in the Drasil code (in multiple packages).
+
+Some useful links include:
+- https://en.wikipedia.org/wiki/Upper_ontology
+- http://dublincore.org/ and https://en.wikipedia.org/wiki/Dublin_Core
+- https://www.w3.org/wiki/Lists_of_ontologies
+- http://info.slis.indiana.edu/~dingying/Teaching/S604/OntologyList.html
+
+We will look for ontologies that are close to what we can already talk about, and point out the differences between the prior work and Drasil.
+
 ## Generation of test cases based on data constraints and properties of a correct solution
 
 ## Add 3D Model of the Aorta to Drasil
