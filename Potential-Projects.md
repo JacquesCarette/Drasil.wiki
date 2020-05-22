@@ -2,7 +2,7 @@ This page identifies potential projects to improve and expand Drasil.  The scope
 
 All of the projects are larger than a single issue, but beyond that characterization there is considerable variability in their scope. Some are suitable for a summer student research project, while others would be more appropriate for an MEng, Masters or PhD project. 
 
-The information given for each project is just a starting point.  All of the potential projects require further thought and refinement.
+The information given for each project is just a starting point.  All of the potential projects require further thought and refinement.  An initial version of several of the potential projects is given in the [SE4SC Repo](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/tree/git-svn/Planning/PotGradStdProj).  The SE4SC repo (not public) provides some additional brainstormed ideas.
 
 ## Incorporate Pandoc into DocLang.
 Pandoc is a Haskell library for converting from one markup format to another.  Instructions on using Pandoc are available at: [Pandoc Web-page for Users](https://pandoc.org/), while the code itself is maintained in the following repo: [Pandoc GitHub Repo](https://github.com/jgm/pandoc). From the Pandoc GitHub page:
