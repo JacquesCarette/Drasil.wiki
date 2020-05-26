@@ -95,6 +95,8 @@ SWHS.  These examples should be completed.  The SRS for Game Physics also needs
 to be carefully reviewed.  As it is right now, the inputs and outputs for the
 game physics library are not complete, or consistent.
 
+To get SSP working will mainly require hooking it into an external library for optimization.  The same pattern as for using external libraries with noPCM can be used with SSP, but with optimization libraries.
+
 ## Add New Case Studies to Drasil
 
 The following projects could be added to Drasil.  They are suggested for one or more of the following reasons: they would be of interest to potential students, they are in an area not covered by the current Drasil examples, they are more ambitious than the current Drasil examples:
