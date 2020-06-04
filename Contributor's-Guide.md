@@ -6,6 +6,31 @@ If you have any questions, feel free to reach out to either [Dan](https://github
 We're looking to expand this page to be a useful guide for all contributors.
 If you have any requests or suggestions, please contact us.
 
+### Table of Contents
+1. [Getting Started](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#getting-started)
+   - Haskell Installation/Setup Instructions + Tutorial
+2. [Haskell](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#haskell)
+   - GitHub Branching and Pull Requests Info
+3. [Important Notes (Windows Users read this!)](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#important-notes-windows-users-read-this)
+4. [GitHub](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#github)
+   - GitHub Branching and Pull Requests Info
+5. [Git Bash App](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#git-bash-app)
+   - note for Windows users
+6. [Issue Tracking](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issue-tracking)
+   - Issue Tracking Specifics
+7. [Coding Style](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#coding-style)
+   - Preferred Coding Style Specifics for Contributions
+8. [Make and Drasil Packages](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#make-and-drasil-packages)
+   - Make and Drasil Package Specifics
+9. [Desired Workflow](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#desired-workflow)
+   - Desired Workflow Specifics
+10. [Issue/Error Fixes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issueerror-fixes)
+    - see this for common error fixes
+11. [LaTeX](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#latex)
+    - Latex Installation/Setup Instructions + Tutorials 
+12. [Papers and Other Reads](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#papers-and-other-reads)
+    - texts related to the Drasil framework
+
 ### Getting started
 - follow the Quick Start instructions given in the [Readme.md file](https://github.com/JacquesCarette/Drasil/blob/master/README.md)
 
@@ -130,6 +155,7 @@ var = "Hello"
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
 - Like most technology, it is best learnt by using it, [these tutorials for using LaTeX are great for this](https://www.latex-tutorial.com/tutorials/)
+- Here is another [LaTeX tutorial (and online Editor)](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes) (Note: at least a free account is needed to use the online editor)
 - [Table Generator](https://www.tablesgenerator.com/#)
 
 ### Papers and Other Reads
