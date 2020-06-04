@@ -145,7 +145,7 @@ possible borrowing ideas from
 
 Many potential simple physics problems are given at: [My Physics Lab](https://www.myphysicslab.com/)
 
-## Automatic Check for Completeness
+## Automatic Check for Completeness, Correctness and Consistency
 
 If information is missing, Drasil should inform the user.  The following
 information can be checked:
@@ -165,6 +165,7 @@ information can be checked:
   one requirement.  Automatic generation of the traceability between
   requirements and instance models will help determine whether this is a
   realistic check.
+- Add "sanity checkers" to review the Drasil code. These checkers should prevent "silly" mistakes. For instance, if there is a min and a max specified for data constraints, the min should be less than (or equal to?) the max.
 
 It should be possible to turn the checks off, since there could be
 cases where the user wants to ignore the warnings.
