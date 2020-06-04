@@ -27,11 +27,11 @@ If you have any requests or suggestions, please contact us.
 10. [Issue/Error Fixes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issueerror-fixes)
     - see this for common error fixes
 11. [LaTeX](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#latex)
-    - Latex Installation/Setup Instructions + Tutorials 
+    - Latex Installation/Setup Instructions + Tutorials + Free Online Editor
 12. [Papers and Other Reads](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#papers-and-other-reads)
     - texts related to the Drasil framework
 
-### Getting started
+### Getting Started
 - follow the Quick Start instructions given in the [Readme.md file](https://github.com/JacquesCarette/Drasil/blob/master/README.md)
 
 ### Haskell
@@ -41,7 +41,7 @@ If you have any requests or suggestions, please contact us.
 
 ### Important Notes (Windows Users read this!)
 - if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash
-- see section Git Bash App (below) for further clarification
+- see section [Git Bash App](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#git-bash-app) (below) for further clarification
 
 ### GitHub
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
