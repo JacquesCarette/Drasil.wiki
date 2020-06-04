@@ -4,16 +4,19 @@ As a (grad/undergrad) student, it would be helpful if you please start by readin
 If you have any questions, feel free to reach out to either [Dan](https://github.com/szymczdm), [Dr. Carette](https://github.com/JacquesCarette) or [Dr. Smith](https://github.com/smiths), the supervisors.
 
 We're looking to expand this page to be a useful guide for all contributors.
-If you have any requests or suggestions, please contact the maintainer at niazim3@mcmaster.ca.
+If you have any requests or suggestions, please contact us.
 
 ### Getting started
 - follow the Quick Start instructions given in the [Readme.md file](https://github.com/JacquesCarette/Drasil/blob/master/README.md)
-- brief outline of what's available in this wiki
 
 ### Haskell
 - If you haven't already done so, you should install the latest version of the Haskell Platform from https://www.haskell.org/platform/.
 - An excellent introductory text for Haskell is available at http://learnyouahaskell.com/
 - Lensing is used throughout Drasil, and since it is a very new and complex, the following link provides a great summary of the subject: [Basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing)
+
+### Important Notes (Windows Users read this!)
+- if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash
+- see section Git Bash App (below) for further clarification
 
 ### GitHub
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
@@ -24,9 +27,14 @@ If you have any requests or suggestions, please contact the maintainer at niazim
     - For changes that are likely to conflict, make small edits, update stable, commit, then merge master to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master, to minimize conflicts.
 - Creating Pull Requests
     - You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
+    - Remember to also link related issues, so that others can know what is motivating the pull request
+    - However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
+      - "contributes to Issue #HASH" or "contributes to #HASH" -> links issue to PR, but doesn't close issue when PR is merged (required keywords: #HASH)
+      - "closes Issue #HASH" or "closes #HASH" -> links issue to PR, and closes issue when PR is merged (required keywords: closes, #HASH)
 - Merging Pull Requests:
     - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
-    - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master`, do not create a new branch. Instead, work on the branch that has the pull request open, and add commits to the existing pull request. If you are planning on doing this, make a note in the pull request description that the branch will continue to be used. Independent changes should each get their own branch and pull request.
+    - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master` (i.e. when creating multiple pull requests that are dependent on one another), refer to [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762) and [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637108852) for further clarification regarding how it should be done
+    - **(Independent changes)** Independent changes should each get their own branch and pull request.
 - [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
 - Deleting commits: 
@@ -34,6 +42,7 @@ If you have any requests or suggestions, please contact the maintainer at niazim
 - Commonly used GitHub commands: Below are some of the github commands you will often use while working on Drasil
   - `git push --set-upstream origin <new branch name>` : This is used to push your local branch if a corresponding branch does not already exist on the upstream repo.
   - `git reset --hard origin/master` : If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
+
 ### Git Bash App
  - If you are a Windows OS user working with Git Bash App, always run the command `chcp.com 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
 
@@ -78,12 +87,45 @@ var = "Hello"
 - When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
 - **Updating stable folder files**
     - The 'build' folder contains 'SRS' and 'Website' subfolders for each Drasil example, which contain the generated SRS in .tex and .html formats, respectively. Some examples also have a 'src' subfolder containing the generated source code for the example. After a successful build, the files in each example subfolder are updated to reflect the new changes. Ensure that any changed files are manually copied into the corresponding subfolders in the 'stable' folder to replace the old files. This is to ensure that 'stable' has the latest version of the build files. Commit and push these changes before a PR. This will help avoid Travis build failures or errors. 
+- **Important Tips:**
+    - Remember, you can do multiple ```git add``` (staging changed files) before doing a single commit
+    - This is especially good for pull requests involving changes to multiple files (e.g. Haskell scripts and stable folder files); this will help avoid Travis build failures or errors (see above Updating stable folder files section)
+
 ### Issue/Error Fixes
 -Below are some of the commonly encountered issues or errors while coding in Drasil
 1. I made changes to a file on my local branch and built, the build was successful but when I checked to see my changes in the .html file, the changes I made were not visible.
      - Try the following:
        - Make sure that your code change is valid and correct
        - run 'make stackArgs=-force-dirty, this command will your machine to recompile, using the packages on your local branch.
+2. I made changes to Haskell and stable folder files on my local branch and built, the build was successfully, staged and committed all changed files (in one pull request), but Travis build tests failed
+     - Try the following:
+       - run the following commands to push possible compilation errors/warnings to make.log file (in /code/ folder):
+        ```
+       make clean
+       make test >& make.log
+       ```
+       - check for errors/warnings in make.log file; remember that warnings are treated as errors in Travis builds, and must be corrected to pass the Travis build tests
+       - refer to [#2151 Comment](https://github.com/JacquesCarette/Drasil/pull/2151#issuecomment-635750650) for further clarification on the types of Travis build errors (and how to address them)
+3. I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue
+     - this can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762)
+4. I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
+     - Ensure that you are on your out-of-date branch:
+       - refer to Item 2 in [Quick Start (in Quick Start Guide)](https://github.com/JacquesCarette/Drasil/tree/Issue%232136#quick-start) to change your working directory to ./Drasil/
+       - run the command `git branch` to check that you are on the correct branch (current branch should be highlighted)
+       - run the command `git switch branchName` (replacing branchName with your out-of-date branch name) to switch onto the correct branch
+
+     - Has the out-of-date branch ever been pushed beforehand?
+       - If yes, run the following commands:
+       	```
+       git fetch
+       git merge master
+       ```
+       - If no, run the following commands:
+        ```
+       git fetch
+       git rebase origin/master
+       ```
+       - running these commands should make your current branch up-to-date with the master branch
         
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
@@ -94,3 +136,4 @@ var = "Hello"
 - Paper describing the Drasil framework: [Position Paper: A Knowledge-Based Approach to Scientific Software Development](https://github.com/JacquesCarette/Drasil/blob/master/Dan/ICSE%20Workshop%20-%20SE4Science/ICSE_LiterateFrameworkForSCSoftware_LSS.pdf)
 - [Overview of rational documentation for scientific software](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/Writing/SoftEngForScienceBook/SoftEngForScienceBook.pdf)
 - Cool ongoing project: [Learn You a Physics for Great Good!](https://dslsofmath.github.io/BScProj2018/index.html)
+- Paper describing GOOL: [GOOL: A Generic Object-Oriented Language (extended version)](https://arxiv.org/abs/1911.11824)
