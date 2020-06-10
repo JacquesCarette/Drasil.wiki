@@ -1,5 +1,8 @@
-This page identifies potential projects to improve and expand Drasil.  The scope
-of these projects is larger than a single issue
+For anyone getting started with developing for Drasil, the following thread discusses good candidate first/early issues:
+[Starting issues](https://github.com/JacquesCarette/Drasil/issues/2173).
+
+The projects listed below are intended to improve Drasil; the scope of these 
+projects is generally larger than a single issue 
 ([Drasil Issue Tracker](https://github.com/JacquesCarette/Drasil/issues)).
 Where a good issues should generally be close-able with less than a week of
 effort, the projects listed here will likely take longer.  Moreover, not all of
