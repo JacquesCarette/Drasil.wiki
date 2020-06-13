@@ -1,5 +1,5 @@
 For anyone getting started with developing for Drasil, the following thread discusses good candidate first/early issues:
-[Starting issues](https://github.com/JacquesCarette/Drasil/issues/2173).
+[Starting issues](https://github.com/JacquesCarette/Drasil/issues/2096).
 
 The projects listed below are intended to improve Drasil; the scope of these 
 projects is generally larger than a single issue 
