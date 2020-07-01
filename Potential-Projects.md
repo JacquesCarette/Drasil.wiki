@@ -146,7 +146,9 @@ The examples for the Jupyter notebook could start with simple physics examples,
 possible borrowing ideas from
 [Learn You a Physics for Great Good](https://dslsofmath.github.io/BScProj2018/index.html)
 
-Many potential simple physics problems are given at: [My Physics Lab](https://www.myphysicslab.com/)
+Many potential simple physics problems are given at: [My Physics Lab](https://www.myphysicslab.com/).
+Another great place for Physics is [Dyna-Kinematics](https://github.com/diegomacario/Dyna-Kinematics),
+which also has very pretty animations. Would make a good showcase.
 
 ## Automatic Check for Completeness, Correctness and Consistency
 
