@@ -50,6 +50,25 @@ DblPendulum package, will check tomorrow.
 
 3. For _sys = author, simple use the code in Body.hs, we will later move this to Concepts as we gradually build the project. 
 
-4. Finally, I was able to build the dblpendulum.
+4. Finally, I was able to build DblPendulum example
 
-5. 5. 
+5. The following files will be created for you in the location below: 
+
+- Log file e.g "C:\Drasil\code\logs\DblPendulum_log.log"
+----------------------------
+- "C:\Drasil\code\build\DblPendulum\SRS\DblPendulum_SRS.tex" – This is the latex file generated for you project SRS
+-----------------------------
+- New folder: C:\Drasil\code\build\DblPendulum
+   Subfolder 1: C:\Drasil\code\build\DblPendulum\SRS
+     Files: "C:\Drasil\code\build\DblPendulum\SRS\DblPendulum_SRS.tex"
+"C:\Drasil\code\build\DblPendulum\SRS\Makefile"
+   Subfolder 2: C:\Drasil\code\build\DblPendulum\Website
+      Files: 
+"C:\Drasil\code\build\DblPendulum\Website\DblPendulum_SRS.css"
+"C:\Drasil\code\build\DblPendulum\Website\DblPendulum_SRS.html"
+-----------------------------
+6. Copy the build folder for your example and add to C:\Drasil\code\stable e.g C:\Drasil\code\stable\dblpendulum
+I changed to all lower case i.e the folder name just to match the rest of the examples, content remains unchanged. Each time there is a build and there is a difference between build abd stable, then the files here need to be updated. Makefile is rarely updated except in the case of a change.
+
+When you build your project, and it says “- GENERATED OUTPUT MATCHES STABLE VERSION ”, then stable is up to date, no need to update.
+
