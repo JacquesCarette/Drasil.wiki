@@ -7,19 +7,37 @@ you are ready to create your own project in Drasil
 1. Navigate to \code\drasil-example\Drasil
 2. Copy and paste the template folder into thesame folder (Drasil) and rename to your project name
    e.g DblPendulum
-3. Open Body.hs file, modify the files to reflect your project name, replace all instances
+3. Open Body.hs file("C:\Drasil\code\drasil-example\Drasil\DblPendulum\Body.hs"), modify the files to reflect your project name, replace all instances
    of the word 'Template' with your project name, 
          - Populate SystemInformation section
 		 - This means user's name needs to be in the system first - This should be one of the 
 		  first steps
-		 - sys = your project name
-		 - author = update to the name logged in Drasil
-		 - How are the rest of the sys information set??
+		       - sys = your project name
+		       - author = update to the name logged in Drasil
+		       - How are the rest of the sys information set??
 4. Open Main.hs file in the current folder, and replace all instances of 'template'
    with your project name, save and close. 
    
-
-3. Navigate to C:\Drasil\code\build
-4. Copy 'Template' folder and paste in the current folder and rename to your project name
-5. Modify 'Makefile' in your SRS folder to reflect the output file name of your SRS documenting
+----------------------------------------------------
+1. Navigate to C:\Drasil\code\build
+2. Copy 'Template' folder and paste in the current folder and rename to your project name
+3. Modify 'Makefile' in your SRS folder to reflect the output file name of your SRS documenting
    and corresponding .tex file. These would be the file names generated for your SRS
+   
+-----------------------------------------------------
+1. Navigate to "C:\Drasil\code\Makefile" and update with your project executable
+   file names and location 
+   
+---------------------------------------------------------
+1. "C:\Drasil\code\drasil-example\drasil-example.cabal" - update script with new example
+with only file. How or when does user add other file. The only file i currently have is body.hs
+   
+     
+   Notes:
+  1.  C:\Drasil\code\drasil-theory\Theory\Drasil:  contains theory for Drasil language,
+   instance model, Gen def etc generic
+  2. C:\Drasil\code\drasil-printers - ontains printers for Drasil language
+  
+  
+  ------Current status July 22: Running make, getting errors for author and sys, looks like it needs to be added to
+DblPendulum package, will check tomorrow.  
