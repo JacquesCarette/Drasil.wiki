@@ -212,3 +212,15 @@ could have been done easily via a declarative specification, considerable time
 would have been saved.  If the experiments are combined with automated testing
 and "properties of a correct solution" the human involvement could be reduced,
 so that we have partially automated algorithm selection.
+
+## Add A Recipe to Drasil for Generating Papers
+
+Drasil can currently generate requirements documentation and code.  We should
+be able to write recipes for writing physics based papers.  Since we have 
+started examples on projectile motion, we should be able to generate a
+physics based paper like the following:
+
+[Projectile Trajectory of Penguin's Faeces and Rectal Pressure Revisited](https://arxiv.org/abs/2007.00926)
+
+(The paper title might sound like a joke, but it is actually a real world
+application of the use of physics.)  :smile:
