@@ -1,6 +1,6 @@
 ### Introduction
 This wiki lays out guidelines and advice for contributing to Drasil. 
-As a (grad/undergrad) student, it would be helpful if you please start by reading these pages to get a feel for how Drasil's contributions should work. If you are going to skim this wiki, **please** read the [Important Notes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#important-noteswindows-users-read-this) section (a **must** for Windows users) and/or the [Issue/Error Fixes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issueerror-fixes) section at the very least.
+As a (grad/undergrad) student, it would be helpful if you please start by reading these pages to get a feel for how Drasil's contributions should work. If you are going to skim this wiki, **please** read the [Getting Started](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#getting-started) section, [Important Notes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#important-noteswindows-users-read-this) section (a **must** for Windows users) and/or the [Issue/Error Fixes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issueerror-fixes) section at the very least.
 If you have any questions, feel free to reach out to either [Dr. Carette](https://github.com/JacquesCarette) or [Dr. Smith](https://github.com/smiths), the supervisors.
 
 We're looking to expand this page to be a useful guide for all contributors.
@@ -33,6 +33,8 @@ If you have any requests or suggestions, please contact us.
 
 ### Getting Started
 - follow the Quick Start instructions given in the [Readme.md file](https://github.com/JacquesCarette/Drasil/blob/master/README.md)
+- take this [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to gauge your understanding of git and other Drasil-related topics (**highly recommended** for future contributors)
+   - use this to help determine your potential areas of improvement in the skills and knowledge needed for working with the software development infrastructure around Drasil
 
 ### Haskell
 - If you haven't already done so, you should install the latest version of the Haskell Platform from https://www.haskell.org/platform/.
