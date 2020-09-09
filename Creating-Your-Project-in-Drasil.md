@@ -7,7 +7,7 @@ Follow the steps below:
 
 1. Go to "C:\Drasil\code\drasil-data\Data\Drasil\People.hs". Create a new row and follow the same format to add your name.
 
-2. Navigate to \code\drasil-example\Drasil on your local.
+2. Navigate to \code\drasil-example\Drasil on your local.Your project will have a dedicated folder like the rest of the other projects in this folder.
 
 3. Copy and paste the template folder into the same location as pt 1 above and rename to your project name e.g DblPendulum. Make sure you give your project a name related to what it is e.g. Double Pendulum can use DblPendulum, Projectile = Projectile, solar Water Heating System = SWHS etc. (note – project name should be one word.
 
@@ -17,39 +17,69 @@ Follow the steps below:
 
 6. In your project folder, open Body.hs file("C:\Drasil\code\drasil-example\Drasil\”Your Project folder”\Body.hs"), modify the files to reflect your project name, replace all instances of the word 'Template' with your project name.(You can do a find and replace)
 
-7. Go to the si(system information)constructor and populate the following: 
-- sys = your project name – 
-Create a constructor for it in body
+7. Go to the si(system information, this data structure holds all of the requisite information about a system to be used in artefact generation. Populate the following fields: 
+- sys = your project name e.g dblpebdulum
+_authors     = [XXXX]<Add your name provided you have completed step 1>.
+
+
+8. Create a constructor for your _sys name in body.hs e.g
 dblpendulum :: CI
 dblpendulum = commonIdeaWithDict "dblpendulum" (pn "Double Pendulum System") "Double Pendulum" []
-		       - author = update to the name logged in Drasil
-		      **How are the rest of the sys information set??
-4. Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close. 
-5. Add to SymbMap, the program name i.e _sys value e.g nw dblpendulum
-6. For new Drasil users, add author name in body
-7. Define project tiltle here as well to be moved to Concepts.hs later.
-   
-----------------------------------------------------
+**This constructor defines your system. Use common idea type to define your system
+		       
+9. Update your Main.hs: Your main module will load all the other modules in your project to generate your SRS.
+Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close. 
+Import list required to build your project SRS
+SRS Some of these imports are not required at the start, but you will need them to add the various sections to your SRS. If any component of the module imported is not in use, you will get warning when you build your project. Ignore those warnings, you can remove them later after you are able to decide you do not need them. Add import list below.
+import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivation),
+  DocSection(AuxConstntSec, Bibliography, IntroSec, RefSec, ReqrmntSec, SSDSec,       TraceabilitySec),Emphasis(Bold), Field(..), Fields, InclUnits(IncludeUnits),
+  IntroSec(..), IntroSub(IScope), ProblemDescription(PDProg), PDSub(..),
+  RefSec(..), RefTab(..), ReqrmntSec(..), ReqsSub(..), SCSSub(..), SRSDecl,
+  SSDSec(..), SSDSub(SSDProblem, SSDSolChSpec), SolChSpec(SCSProg),
+  TConvention(..), TSIntro(..), TraceabilitySec(TraceabilityProg),
+  Verbosity(Verbose), intro, mkDoc, traceMatStandard, tsymb, purpDoc)
+
+
+
+Creating sections in your SRS template
+
+1. Build SymbMap function – Add ‘nw program’ in the second argument of SymbMap.While you add program to SymbMap, import the module where program is defined i.e import Data.Drasil.Concepts.Software (program)
+
+ Prepare Makefile  
 1. Navigate to C:\Drasil\code\build
-2. Copy 'Template' folder and paste in the current folder and rename to your project name
-3. Modify 'Makefile' in your SRS folder to reflect the output file name of your SRS documenting
-   and corresponding .tex file. These would be the file names generated for your SRS
-   
------------------------------------------------------
-1. Navigate to "C:\Drasil\code\Makefile" and update with your project executable
-   file names and location 
+2. Create a folder for your project: Name of the folder must match the name in point 3 above.
+3. Create 2 sub-folders in your new folder named: SRS and Website
+4. In SRS, create a file Makefile.hs and paste the code below.
+
+srs: Example_SRS.pdf
+
+Example_SRS.pdf: Example_SRS.tex
+	lualatex $(TEXFLAGS) Example_SRS
+	-bibtex $(BIBTEXFLAGS) Example_SRS
+	lualatex $(TEXFLAGS) Example_SRS
+	lualatex $(TEXFLAGS) Example_SRS
+
+.PHONY: srs
+
+5. Replace all instances of the word Example with your project title in section 3. 
+6. When you build your project, a .tex version of your SRS document will be auto-generated in your SRS folder and the .html format will be auto-generated on the Website folder.
+7. Each time you build your project, you can check the output of your SRS on the .html format. A cascading style sheet is also autogenerated in the same folder as your .html. 
+
+Updating Stable folder
+1. Make a copy of your project folder in C:\Drasil\code\build and paste in 
+C:\Drasil\code\stable
+2. Rename you folder with your _sys from SI constructor in Body.hs  
    
 ---------------------------------------------------------
-1. "C:\Drasil\code\drasil-example\drasil-example.cabal" - update script with new example
-with only file. How or when does user add other file. The only file i currently have is body.hs
-   
+Update cabal
+The .cabal file contains some information about your project, including all the modules used in your project. The information in .cabal is needed to actually build your project and connect all the packages included.
+
+1. Navigate to …\code\drasil-example\drasil-example.cabal"
+2. Add all the modules you currently have in your project folder (use existing projects in the file as a guideline). As you add more modules in you project folder, you will need to update .cabal.
+
+ 
      
-   Notes:
-  1.  C:\Drasil\code\drasil-theory\Theory\Drasil:  contains theory for Drasil language,
-   instance model, Gen def etc generic
-  2. C:\Drasil\code\drasil-printers - contains printers for Drasil language
-  
-  
+     
   ------Current status July 22: Running make, getting errors for author and sys, looks like it needs to be added to
 DblPendulum package, will check tomorrow.  
 
