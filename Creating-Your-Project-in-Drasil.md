@@ -104,18 +104,23 @@ scope = foldlSent [S "dblpendulum is the subject" +:+. S "dblpendulum is the foc
 (nw dblpendulum : [nw program] ++ map nw doccon)
 
 
-## Adding more sections - ‘Specific System Description’ Section
+## Adding more sections – Add ‘Specific System Description’(SSD)Section
   
+1. To add the SSD section, you will need to define the following constructors in body.hs:
+a) prob: to define the problem to be solved by the system
+b) terms: This is used to define the terms to be defined in the terminology section
+c) physSystParts
+d) Create a module figures.hs of your physical system and define a function for your figure. 
+- Add a folder for your project in ..\Drasil\code\datafiles
+- Save your image in your project folder
+- Add your image to your function defined in Figures.hs
+e) Add Figures.hs to your import list in Body.hs
+2. Add SSD section and subsections to Body.hs – see excerpt from a sample project below
+![image](https://user-images.githubusercontent.com/43192745/92657507-f66ae800-f2c2-11ea-8e51-916451be0e62.png)
 
-7. Before you proceed, 
-C:\Drasil\code\datafiles\DblPendulum
-![image](https://user-images.githubusercontent.com/43192745/92034710-9f519a00-ed3b-11ea-8e7f-d549d8115ef6.png)
 
-SSDSec $ SSDProg
-    [ SSDProblem $ PDProg prob []
-      [ TermsAndDefs Nothing terms
-      , PhySysDesc dblpendulum physSystParts figMotion []
-8.       , Goals goalsInputs]I am creating an introduction section but it has other sub-sections that are dependencies. So I have to add the following dummy info to body.hs hold those terms in the above screen
+
+7. 
 
 ![image](https://user-images.githubusercontent.com/43192745/92035320-85648700-ed3c-11ea-9907-d03b77266e80.png)
 
