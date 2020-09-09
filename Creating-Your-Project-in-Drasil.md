@@ -118,6 +118,7 @@ d) Create a module figures.hs of your physical system and define a function for 
 - Add a folder for your project in ..\Drasil\code\datafiles
 - Save your image in your project folder
 - Add your image to your function defined in Figures.hs
+
 e) Add Figures.hs to your import list in Body.hs
 
 2. Add SSD section and subsections to Body.hs – see excerpt from a sample project below
