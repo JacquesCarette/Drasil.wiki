@@ -29,15 +29,6 @@ dblpendulum = commonIdeaWithDict "dblpendulum" (pn "Double Pendulum System") "Do
 		       
 9. Update your Main.hs: Your main module will load all the other modules in your project to generate your SRS.
 Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close. 
-Import list required to build your project SRS
-SRS Some of these imports are not required at the start, but you will need them to add the various sections to your SRS. If any component of the module imported is not in use, you will get warning when you build your project. Ignore those warnings, you can remove them later after you are able to decide you do not need them. Add import list below.
-import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivation),
-  DocSection(AuxConstntSec, Bibliography, IntroSec, RefSec, ReqrmntSec, SSDSec,       TraceabilitySec),Emphasis(Bold), Field(..), Fields, InclUnits(IncludeUnits),
-  IntroSec(..), IntroSub(IScope), ProblemDescription(PDProg), PDSub(..),
-  RefSec(..), RefTab(..), ReqrmntSec(..), ReqsSub(..), SCSSub(..), SRSDecl,
-  SSDSec(..), SSDSub(SSDProblem, SSDSolChSpec), SolChSpec(SCSProg),
-  TConvention(..), TSIntro(..), TraceabilitySec(TraceabilityProg),
-  Verbosity(Verbose), intro, mkDoc, traceMatStandard, tsymb, purpDoc)
 
 
 
@@ -77,47 +68,54 @@ A log file will be auto-generated for your project:
 - Log file e.g "C:\Drasil\code\logs\Example.log"
 
 Adding Sections to SRS Body
+The sections will be displayed in sequence based on the code in Body.hs
 
-1. After viewing your new blank SRS, you will be able to add sections to it.
-2. Add sections to your SRS template in Body.hs
-2. Use 
-mkSRS :: SRSDecl
-mkSRS = [RefSec $     #Adds the reference material section
-    RefProg intro     #Add the introduction blob
-      [ TUnits        #Adds table of units
+1. After creating a blank SRS, you will be able to add sections to it.
+2. Add sections to your SRS template from Body.hs module of your project.
+3. Use the function mkSRS :: SRSDecl to create sections for your SRS
+4. You will find all the sections that exist in ..\code\drasil-docLang\Drasil\DocLang\SRS
+5. Begin adding sections e.g
+6. mkSRS = [RefSec $     #Adds the reference material section
+              RefProg intro #Add the introduction blob
+             [ TUnits       #Adds table of units subsection
       , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits] – #Adds table of symbols with contents and specified      		    rules e.g ordering content of table, bolden vectors   	          symbols, adds purpose 
-      , TAandA – #Adds table of abbreviation and acronym
-      ]]
+      , TAandA – #Adds table of abbreviation and acronym subsection
+],
+7. Check to ensure that your import list contains the section in mkSRS constructor in pt #6 above.
+8. Potential imports required for adding sections:
 
-The above script add the following sections to your SRS document:
-1. Reference Material
-2. 
-Section 3
-1. Create a new file in "C:\Drasil\code\drasil-example\Drasil\DblPendulum\Goals.hs" to add goal statement for your project
-2. Add the following to Symb map to generate the Goals Statement Section.
+import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivation),
+   DocSection(AuxConstntSec, Bibliography, IntroSec, RefSec, ReqrmntSec,    SSDSec, TraceabilitySec),Emphasis(Bold), Field(..), Fields, InclUnits(IncludeUnits),IntroSec(..), IntroSub(IScope), ProblemDescription(PDProg), PDSub(..),RefSec(..), RefTab(..), ReqrmntSec(..), ReqsSub(..), SCSSub(..), SRSDecl, SSDSec(..), SSDSub(SSDProblem, SSDSolChSpec), SolChSpec(SCSProg), TConvention(..), TSIntro(..), TraceabilitySec(TraceabilityProg), Verbosity(Verbose), intro, mkDoc, traceMatStandard, tsymb, purpDoc)
 
-August 24, 2020. Picking up from where I left
-Still on body.hs. Trying to create all the sections with the none or minimal amount of information in each section.
+9. At this point build your code and see what you got. You should see the sections above displayed.
 
-Introduction has some dependencies i.e. scope and justification, so they need to be defined in body.hs
-----------------------------------------
-Still here on Sept 2. I am getting errors that scope in not in term map while I try to add introduction section
-Create constructors:
-
-Wait a minute: define IntroProg and Iscope in import list for DocLang.
-
-Run make, still getting error:
-
-Added import Data.Drasil.Concepts.Software (errMsg, program)
-And changed [nw dblpendulum to (nw dblpendulum : [nw errMsg, nw program])
+Adding more sections in SRS Body - Introduction
+The next sections to be added is the ‘Introduction’ section and related sub-sections.
+1. Start a new section after the block in pt 6. SRS sections are defined in ...\code\drasil-docLang\Drasil\DocLang\SRS
+2. Add introduction section to your project e.g 
+IntroSec $
+    IntroProg #justification (phrase dblpendulum) – This introduces the system you want to build. justification is a variable that needs to be defined in body.hs to hold the content of introduction preamble.
+      [IScope scope], # This line adds the ‘scope of requirements’ section to SRS. You will need to define a function for scope in Body.hs with type ‘Sentence’. See next point below for mock up sample.
+3. scope :: Sentence
+scope = foldlSent [S "dblpendulum is the subject" +:+. S "dblpendulum is the focus", phrase dblpendulum]
+4. Other sub sections like pt 3 can also be included e.g ‘Purpose’, just make sure that you add to import and SymbMap as required.
+5. Since we added a scope section, you will need to include its function in symbMap constructor. ‘scope’ is defined in ‘doccon’ constructor in …\drasil-data\Data\Drasil\Concepts\Documentation. So:
+6. In the 3rd argument of symbMap add ‘doccon’ e.g 
+(nw dblpendulum : [nw program] ++ map nw doccon)
 
 
-I am proceeding with other changes since I am still getting the scope error, I will try and create other sections in the document and see
+Adding more sections - ‘Specific System Description’ Section
+  
 
+7. Before you proceed, 
 C:\Drasil\code\datafiles\DblPendulum
 ![image](https://user-images.githubusercontent.com/43192745/92034710-9f519a00-ed3b-11ea-8e7f-d549d8115ef6.png)
 
-I am creating an introduction section but it has other sub-sections that are dependencies. So I have to add the following dummy info to body.hs hold those terms in the above screen
+SSDSec $ SSDProg
+    [ SSDProblem $ PDProg prob []
+      [ TermsAndDefs Nothing terms
+      , PhySysDesc dblpendulum physSystParts figMotion []
+8.       , Goals goalsInputs]I am creating an introduction section but it has other sub-sections that are dependencies. So I have to add the following dummy info to body.hs hold those terms in the above screen
 
 ![image](https://user-images.githubusercontent.com/43192745/92035320-85648700-ed3c-11ea-9907-d03b77266e80.png)
 
