@@ -18,6 +18,9 @@ After all installation task is completed and you are able to run existing exampl
 		       - author = update to the name logged in Drasil
 		      **How are the rest of the sys information set??
 4. Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close. 
+5. Add to SymbMap, the program name i.e _sys value e.g nw dblpendulum
+6. For new Drasil users, add author name in body
+7. Define project tiltle here as well to be moved to Concepts.hs later.
    
 ----------------------------------------------------
 1. Navigate to C:\Drasil\code\build
@@ -48,11 +51,13 @@ DblPendulum package, will check tomorrow.
 1. From the error yesterday, I thought I could create a concept file for my project and define the value of sys “dblpendulum” in there, but too many errors, I just defined it in dblpendulum for now
 2. author was fixed by adding my name in \drasil-data >> people
 
-3. For _sys = author, simple use the code in Body.hs, we will later move this to Concepts as we gradually build the project. 
+3. For _sys = author, simple use the code in Body.hs, we will later move this to Concepts as we gradually build the project.
 
-4. Finally, I was able to build DblPendulum example
+4. I plugged in dblpendulum in cdb if not it will throw an error that dblpendulum is not found in Term database. 
 
-5. The following files will be created for you in the location below: 
+5. Finally, I was able to build DblPendulum example
+
+6. The following files will be created for you in the location below: 
 
 - Log file e.g "C:\Drasil\code\logs\DblPendulum_log.log"
 ----------------------------
@@ -67,8 +72,58 @@ DblPendulum package, will check tomorrow.
 "C:\Drasil\code\build\DblPendulum\Website\DblPendulum_SRS.css"
 "C:\Drasil\code\build\DblPendulum\Website\DblPendulum_SRS.html"
 -----------------------------
-6. Copy the build folder for your example and add to C:\Drasil\code\stable e.g C:\Drasil\code\stable\dblpendulum
+7. Copy the build folder for your example and add to C:\Drasil\code\stable e.g C:\Drasil\code\stable\dblpendulum
 I changed to all lower case i.e the folder name just to match the rest of the examples, content remains unchanged. Each time there is a build and there is a difference between build abd stable, then the files here need to be updated. Makefile is rarely updated except in the case of a change.
 
 When you build your project, and it says “- GENERATED OUTPUT MATCHES STABLE VERSION ”, then stable is up to date, no need to update.
+
+
+New blank Project has been created.
+Part 2:
+1. Add sections to your SRS template via Body.hs
+2. Use 
+mkSRS :: SRSDecl
+mkSRS = [RefSec $     #Adds the reference material section
+    RefProg intro     #Add the introduction blob
+      [ TUnits        #Adds table of units
+      , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits] – #Adds table of symbols with contents and specified      		    rules e.g ordering content of table, bolden vectors   	          symbols, adds purpose 
+      , TAandA – #Adds table of abbreviation and acronym
+      ]]
+
+The above script add the following sections to your SRS document:
+1. Reference Material
+2. 
+Section 3
+1. Create a new file in "C:\Drasil\code\drasil-example\Drasil\DblPendulum\Goals.hs" to add goal statement for your project
+2. Add the following to Symb map to generate the Goals Statement Section.
+
+August 24, 2020. Picking up from where I left
+Still on body.hs. Trying to create all the sections with the none or minimal amount of information in each section.
+
+Introduction has some dependencies i.e. scope and justification, so they need to be defined in body.hs
+----------------------------------------
+Still here on Sept 2. I am getting errors that scope in not in term map while I try to add introduction section
+Create constructors:
+
+Wait a minute: define IntroProg and Iscope in import list for DocLang.
+
+Run make, still getting error:
+
+Added import Data.Drasil.Concepts.Software (errMsg, program)
+And changed [nw dblpendulum to (nw dblpendulum : [nw errMsg, nw program])
+
+
+I am proceeding with other changes since I am still getting the scope error, I will try and create other sections in the document and see
+
+C:\Drasil\code\datafiles\DblPendulum
+![image](https://user-images.githubusercontent.com/43192745/92034710-9f519a00-ed3b-11ea-8e7f-d549d8115ef6.png)
+
+I am creating an introduction section but it has other sub-sections that are dependencies. So I have to add the following dummy info to body.hs hold those terms in the above screen
+
+![image](https://user-images.githubusercontent.com/43192745/92035320-85648700-ed3c-11ea-9907-d03b77266e80.png)
+
+
+Create a new module called Figures.hs for your images
+Add import to body.hs
+
 
