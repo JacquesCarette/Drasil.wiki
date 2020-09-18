@@ -1,11 +1,11 @@
-### Tips to get started
+# Tips to get started
 
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests in the course of your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
 
-# Sub-packages in Drasil:
+## Sub-packages in Drasil:
 -drasil-lang contains language primitives focused on mathematical
 knowledge capture. drasil-lang includes a language for symbols (Symbol) and a language for mathematical expressions embedding symbols (Expr),it describes the layout of a document and many more.
 
@@ -28,7 +28,7 @@ structure (ChunkDB)
 
 -drasil-example contains a set of examples maintained in Drasil to demonstrate the capabilities of the language. For consistency, you can create a sub-folder for your project here. You will be working mostly in your new subfolder.
 
-# Creating your project in Drasil
+## Creating your project in Drasil
 
 After all installation task is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use visual studio code or sublime or any other editor that you are familiar with.
 **visual studio makes it easier to search folders and sub-folders
