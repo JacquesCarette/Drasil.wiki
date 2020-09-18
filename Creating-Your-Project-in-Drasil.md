@@ -61,9 +61,9 @@ _sys = (name of your software system e.g dblpendulum)
 ## Modifying Main.hs for your software
 		       
 1. Update your Main.hs: Your main module will load all the other modules in your project to generate your SRS.
-2. Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close. 
-
-
+2. Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close.
+3. At this point run “make” to build your project.
+4. Fix any errors.
 
 ## Creating sections in your SRS template
 
