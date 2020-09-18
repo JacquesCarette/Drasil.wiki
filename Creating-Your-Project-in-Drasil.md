@@ -1,4 +1,4 @@
-### Information for Drasil users:
+### Tips to get started
 
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
@@ -6,18 +6,18 @@
 4. You will be using branches and pull requests in the course of your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
 
 # Sub-packages in Drasil:
-drasil-lang contains language primitives focused on mathematical
+-drasil-lang contains language primitives focused on mathematical
 knowledge capture. drasil-lang includes a language for symbols (Symbol) and a language for mathematical expressions embedding symbols (Expr),it describes the layout of a document and many more.
-drasil-data contains common (reusable) knowledge such as mathematical constants and documentation concepts. You can add new concepts here
-drasil-utils contains common utilities used by non-drasil-lang sub-packages.
-drasil-database contains SystemInformation and a chunk database
+-drasil-data contains common (reusable) knowledge such as mathematical constants and documentation concepts. You can add new concepts here
+-drasil-utils contains common utilities used by non-drasil-lang sub-packages.
+-drasil-database contains SystemInformation and a chunk database
 structure (ChunkDB)
-drasil-docLang contains a DSL describing the Software Requirement Specification(SRS) template. It includes a translation routine for converting to a Document DSL from drasil-lang
-drasil-Theory contains chunk types for describing refinements of mathematical theories and instantiation of definitions.
-drasil-code contains a DSL for describing (and generating) object-oriented code. 
-Drasil-printers contains set of routines to translate drasil-lang Documents to a common markup language such as HTML or LATEX.
-drasil-gen defines the entry point for artefact generation.
-drasil-example contains a set of examples maintained in Drasil to demonstrate the capabilities of the language. For consistency, you can create a sub-folder for your project here. You will be working mostly in your new subfolder.
+-drasil-docLang contains a DSL describing the Software Requirement Specification(SRS) template. It includes a translation routine for converting to a Document DSL from drasil-lang
+-drasil-Theory contains chunk types for describing refinements of mathematical theories and instantiation of definitions.
+-drasil-code contains a DSL for describing (and generating) object-oriented code. 
+-drasil-printers contains set of routines to translate drasil-lang Documents to a common markup language such as HTML or LATEX.
+-drasil-gen defines the entry point for artefact generation.
+-drasil-example contains a set of examples maintained in Drasil to demonstrate the capabilities of the language. For consistency, you can create a sub-folder for your project here. You will be working mostly in your new subfolder.
 
 # Creating your project in Drasil
 
