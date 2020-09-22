@@ -224,3 +224,21 @@ physics based paper like the following:
 
 (The paper title might sound like a joke, but it is actually a real world
 application of the use of physics.)  :smile:
+
+## Add Support for External Libraries to Drasil
+
+Drasil currently supports one task as implemented by an external library: solving 
+an initial value problem (IVP) ordinary differential equation (ODE) for a linear ODE.
+Adding external library support could start with improving ODEs. From a conversation 
+with Brooks: "All of the ODE variations (coupled, BVPs, higher order) are not yet working, 
+but are close. ... Any of these would require encoding the 
+appropriate library as data, as well as some minor infrastructure changes to have the 
+right data structures in the right places (for example, the `ODEInfo` we currently use 
+is tailored specifically to IVPs, so we would need a new data structure for BVPs, 
+or re-work `ODEInfo` to be general enough to work for both cases). Notably, when I 
+designed `ODEInfo` I had ODE systems in mind, so for example `ODEInfo` supports a list 
+of ODE equations instead of just one, though all of the example library encodings I 
+created were for single ODEs. Thus, coupled ODEs are likely even closer than the 
+other variations you mentioned."  After the ODE variations, support for solving a linear
+system of equations (Ax = b) seems like a good candidate, since linear systems
+come up often.
