@@ -21,7 +21,7 @@ of several of the potential projects is given in the
 [SE4SC Repo](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/tree/git-svn/Planning/PotGradStdProj).
 The SE4SC repo (not public) provides some additional brainstormed ideas.
 
-## Incorporate Pandoc into DocLang.
+## Incorporate Pandoc into DocLang
 
 Pandoc is a Haskell library for converting from one markup format to another.
 Instructions on using Pandoc are available at:
@@ -38,7 +38,7 @@ representation of a document.  We could use the comparison to improve DocLang,
 or maybe even replace DocLang with Pandoc.  The readers and writers may also be
 helpful for conversion between different document formats.
 
-## Scientific knowledge ontology.
+## Scientific Knowledge Ontology
 
 The organization of the code for Drasil has been refactored as patterns
 emerge. In particular, when opportunities for reuse are observed, the code is
