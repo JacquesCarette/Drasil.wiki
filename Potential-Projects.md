@@ -21,7 +21,7 @@ of several of the potential projects is given in the
 [SE4SC Repo](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/tree/git-svn/Planning/PotGradStdProj).
 The SE4SC repo (not public) provides some additional brainstormed ideas.
 
-## Incorporate Pandoc into DocLang.
+## Incorporate Pandoc into DocLang
 
 Pandoc is a Haskell library for converting from one markup format to another.
 Instructions on using Pandoc are available at:
@@ -38,7 +38,7 @@ representation of a document.  We could use the comparison to improve DocLang,
 or maybe even replace DocLang with Pandoc.  The readers and writers may also be
 helpful for conversion between different document formats.
 
-## Scientific knowledge ontology.
+## Scientific Knowledge Ontology
 
 The organization of the code for Drasil has been refactored as patterns
 emerge. In particular, when opportunities for reuse are observed, the code is
@@ -224,3 +224,21 @@ physics based paper like the following:
 
 (The paper title might sound like a joke, but it is actually a real world
 application of the use of physics.)  :smile:
+
+## Add Support for External Libraries to Drasil
+
+Drasil currently supports one task as implemented by an external library: solving 
+an initial value problem (IVP) ordinary differential equation (ODE) for a linear ODE.
+Adding external library support could start with improving ODEs. From a conversation 
+with Brooks: "All of the ODE variations (coupled, BVPs, higher order) are not yet working, 
+but are close. ... Any of these would require encoding the 
+appropriate library as data, as well as some minor infrastructure changes to have the 
+right data structures in the right places (for example, the `ODEInfo` we currently use 
+is tailored specifically to IVPs, so we would need a new data structure for BVPs, 
+or re-work `ODEInfo` to be general enough to work for both cases). Notably, when I 
+designed `ODEInfo` I had ODE systems in mind, so for example `ODEInfo` supports a list 
+of ODE equations instead of just one, though all of the example library encodings I 
+created were for single ODEs. Thus, coupled ODEs are likely even closer than the 
+other variations you mentioned."  After the ODE variations, support for solving a linear
+system of equations (Ax = b) seems like a good candidate, since linear systems
+come up often.
