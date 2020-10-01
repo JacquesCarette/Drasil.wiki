@@ -123,31 +123,36 @@ A log file will be auto-generated for your project after every build:
       , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits] – #Adds table of symbols with contents and specified      		    rules e.g ordering content of table, bolden vectors   	          symbols, adds purpose 
       , TAandA – #Adds table of abbreviation and acronym subsection
 ],
-7. Check to ensure that your import list contains the functions used in mkSRS constructor in pt #6 above.
-8. Potential imports required for adding sections, this is not an exhaustive list
-
+7. Check to ensure that your import list contains the functions used in mkSRS constructor in pt. #6 above.
+8. Potential imports required for adding sections, this is not an exhaustive list, but you will need pretty much all on this list and probably more depending on the sections on your SRS. Please note, if you add a module to the import list without using the import, you will get a warning while building your project.
+Example:
 import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivation),
    DocSection(AuxConstntSec, Bibliography, IntroSec, RefSec, ReqrmntSec,    SSDSec, TraceabilitySec),Emphasis(Bold), Field(..), Fields, InclUnits(IncludeUnits),IntroSec(..), IntroSub(IScope), ProblemDescription(PDProg), PDSub(..),RefSec(..), RefTab(..), ReqrmntSec(..), ReqsSub(..), SCSSub(..), SRSDecl, SSDSec(..), SSDSub(SSDProblem, SSDSolChSpec), SolChSpec(SCSProg), TConvention(..), TSIntro(..), TraceabilitySec(TraceabilityProg), Verbosity(Verbose), intro, mkDoc, traceMatStandard, tsymb, purpDoc)
 
-9. At this point build your code and see what you got. You should see the sections above displayed in point 6.
+9. At this point build your code and see what you got. You should see the sections in point 6 above displayed in your SRS.
 
 ## Adding more sections in SRS Body - Introduction
-The next sections to be added is the ‘Introduction’ section and related sub-sections.
-Not ready for review
+You can add the ‘Introduction’ section and related sub-sections into Body.hs. The SRS section builder is defined in this module: 
 
-1. Start a new section after the block in pt 6. SRS sections are defined in ...\code\drasil-docLang\Drasil\DocLang\SRS
-2. Add introduction section to your project e.g 
+\code\drasil-docLang\Drasil\DocLang\SRS.hs"
+
+1. Start a new section after the block in pt 6. 
+2. Add introduction section to your project e.g for Introduction section add:
 IntroSec $
-    IntroProg #justification (phrase dblpendulum) – This introduces the system you want to build. justification is a variable that needs to be defined in body.hs to hold the content of introduction preamble.
-      [IScope scope], # This line adds the ‘scope of requirements’ section to SRS. You will need to define a function for scope in Body.hs with type ‘Sentence’. See next point below for mock up sample.
+    IntroProg #justification (phrase dblpendulum) – This line introduces the system you want to build. ‘justification’ is a constructor that needs to be defined in body.hs to hold the content of introduction preamble.
+      [IScope scope], # This line adds the ‘scope of requirements’ section to SRS. You will need to define a constructor for scope in Body.hs with type ‘Sentence’. 
 3. scope :: Sentence
 scope = foldlSent [S "dblpendulum is the subject" +:+. S "dblpendulum is the focus", phrase dblpendulum]
-4. Other sub sections like pt 3 can also be included e.g ‘Purpose’, just make sure that you add to import and SymbMap as required.
-5. Since we added a scope section, you will need to include its function in symbMap constructor. ‘scope’ is defined in ‘doccon’ constructor in …\drasil-data\Data\Drasil\Concepts\Documentation. So:
-6. In the 3rd argument of symbMap add ‘doccon’ e.g 
-(nw dblpendulum : [nw program] ++ map nw doccon)
+4. Other sub-sections similar to scope in pt 3 can also be included e.g ‘Purpose’, just make sure that you add to import and SymbMap as required.
+Sample section added for Projectile project:
+![image](https://user-images.githubusercontent.com/43192745/94777309-45bbaa00-0391-11eb-8db4-7783dc95cc92.png)
+5. Since we added a scope section, you will need to include the constructor name in symbMap. ‘scope’ is defined in ‘doccon’ constructor in …\drasil-data\Data\Drasil\Concepts\Documentation. 
 
+![image](https://user-images.githubusercontent.com/43192745/94777925-4acd2900-0392-11eb-8dbe-85caf641fd05.png)
+6. In the 3rd argument of symbMap add ‘doccon’ 
+(nw “your software package name” : [nw program] ++ map nw doccon)
 
+Pick up from here next time
 ## Adding more sections – Add ‘Specific System Description’(SSD)Section
   
 1. To add the SSD section, you will need to define the following constructors in body.hs:
@@ -268,4 +273,18 @@ makeRC rID rTerm rDefn = RC (dccWDS rID rTerm rDefn)
 helper function to build unitals is found here:
 Drasil-lang/language/Drasil/chunk/unitals.hs
 
-I defined pendulum in Drasil-data concepts/physics.hs
+I defined pendulum in Drasil-data concepts/physics.hs\\\
+
+
+Sept 22
+Add instance model and other subsections
+
+Add required import i.e iMods
+Add info to symbMap – iMods
+
+
+Defining your constraints
+Add inputConstraints to systeminformation(si) in body
+Add input constraints and outputConstraints to unitals and define them in unitals
+
+
