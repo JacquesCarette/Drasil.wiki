@@ -30,14 +30,16 @@ structure (ChunkDB)
 
 ## Creating your project in Drasil
 
-After all installation task is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use visual studio code or sublime or any other editor that you are familiar with.
-**visual studio makes it easier to search folders and sub-folders
-** sublime creates links to multiple occurrences of information when you point with your cursor.
+After all installation task is completed and you can run existing example projects in Drasil, you are ready to create your own. You can use visual studio code or sublime or any other editor that you are familiar with.
+
+**visual studio makes it easier to search folders and sub-folders.
+
+** sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
 
 ## Let’s get started
 
 
-## Adding new user and creating project sub-folder from template folder
+## Adding a new user and creating project sub-folder from template folder
 
 1. If you are a new user, add your information Peoples.hs in \code\drasil-data\Data\Drasil\People.hs". Create a new row and follow the same format to add your name.
 
@@ -116,13 +118,21 @@ A log file will be auto-generated for your project after every build:
 2. Body.hs module of your project will be used to add sections to your SRS.
 3. Use the function mkSRS :: SRSDecl, the value of mkSRS will include all the sections required in your SRS document.
 4. You will find all the sections that can be created in  ..\code\drasil-docLang\Drasil\DocLang\SRS
-5. Begin adding sections e.g
-6. mkSRS = [RefSec $     #Adds the reference material section
+5. Begin adding sections using the excerpt in pt. 6 below:
+
+6. mkSRS = [RefSec $        #Adds the reference material section
+
               RefProg intro #Add the introduction blob
+
              [ TUnits       #Adds table of units subsection
+
       , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits] – #Adds table of symbols with contents and specified      		    rules e.g ordering content of table, bolden vectors   	          symbols, adds purpose 
+
       , TAandA – #Adds table of abbreviation and acronym subsection
 ],
+The sample screenshoot to add the above section
+![image](https://user-images.githubusercontent.com/43192745/95074164-13d17d00-06dc-11eb-959b-69b092ef2e94.png)
+
 7. Check to ensure that your import list contains the functions used in mkSRS constructor in pt. #6 above.
 8. Potential imports required for adding sections, this is not an exhaustive list, but you will need pretty much all on this list and probably more depending on the sections on your SRS. Please note, if you add a module to the import list without using the import, you will get a warning while building your project.
 Example:
@@ -152,7 +162,7 @@ Sample section added for Projectile project:
 6. In the 3rd argument of symbMap add ‘doccon’ 
 (nw “your software package name” : [nw program] ++ map nw doccon)
 
-Pick up from here next time
+
 ## Adding more sections – Add ‘Specific System Description’(SSD)Section
   
 1. To add the SSD section, you will need to define the following constructors in body.hs:
@@ -161,7 +171,7 @@ a) prob: to define the problem to be solved by the system
 
 b) terms: This is used to define the terms to be defined in the terminology section
 
-c) physSystParts
+c) physSystParts: This is used to describe the physical pats of the system you intend to build.
 
 d) goalsInput: Tentative, to be moved later
 
