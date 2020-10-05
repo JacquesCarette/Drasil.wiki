@@ -120,7 +120,9 @@ A log file will be auto-generated for your project after every build:
 4. You will find all the sections that can be created in  ..\code\drasil-docLang\Drasil\DocLang\SRS
 5. Begin adding sections using the excerpt in pt. 6 below:
 
-6. mkSRS = [RefSec $        #Adds the reference material section
+6. mkSRS = SRSDecl           #This is used to declare he SRS document
+
+             [RefSec $        #Adds the reference material section
 
               RefProg intro #Add the introduction blob
 
