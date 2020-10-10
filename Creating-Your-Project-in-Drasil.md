@@ -4,6 +4,7 @@
 2. There are several sub-packages that you will require to create your software in drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests during your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
+5. ## We want to improve this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you use this guide. You can assign issues to @oluowoj
 
 
 ## Instructions on how to: 
