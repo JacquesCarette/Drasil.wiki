@@ -3,7 +3,13 @@
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
-4. You will be using branches and pull requests in the course of your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
+4. You will be using branches and pull requests during your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
+
+
+## Instructions on how to: 
+
+- build a virtual machine (optional)
+- fork the Drasil repo and enable continuous integration, can be in this link: https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions - This is required to create your project in Drasil.
 
 ## Sub-packages in Drasil:
 -drasil-lang contains language primitives focused on mathematical
@@ -30,7 +36,7 @@ structure (ChunkDB)
 
 ## Creating your project in Drasil
 
-After all installation task is completed and you can run existing example projects in Drasil, you are ready to create your own. You can use visual studio code or sublime or any other editor that you are familiar with.
+After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use visual studio code or sublime or any other editor that you are familiar with.
 
 **visual studio makes it easier to search folders and sub-folders.
 
@@ -166,17 +172,17 @@ Sample section added for Projectile project:
 
 ## Adding more sections – Add ‘Specific System Description’(SSD)Section
   
-1. To add the SSD section, you will need to define the following constructors in body.hs:
+1. Before you add the SSD section, you will need to define the following parameters in body.hs using ‘Sentence’ types:
 
 a) prob: to define the problem to be solved by the system
 
 b) terms: This is used to define the terms to be defined in the terminology section
 
-c) physSystParts: This is used to describe the physical pats of the system you intend to build.
+c) physSystParts: This is used to describe the physical parts of the system you intend to build.
 
-d) goalsInput: Tentative, to be moved later
+d) goalsInput: Define this intro. Sentence for the goals statement section
 
-2. Create a module figures.hs of your physical system and define a function for your figure. 
+2. Create a module figures.hs of your physical system diagram and define a function for your figure. 
 - Add a folder for your project in ..\Drasil\code\datafiles
 
 - Save your image in your project folder
@@ -189,17 +195,27 @@ d) goalsInput: Tentative, to be moved later
 ![image](https://user-images.githubusercontent.com/43192745/92657507-f66ae800-f2c2-11ea-8e51-916451be0e62.png)
 
 
-## More notes from 10th Sept 2020 eod
+## Adding Assumptions Section
 
-After unveiling the assumption section in body, 
+1. Declare assumption section – Add “Assumption” to makeSRS function in Body.hs.
+2. Create a new module “Assumptions.hs” and define the functions for your assumptions.
+3. Determine and define your assumption functions in your assumption module e.g.
+
+![image](https://user-images.githubusercontent.com/43192745/95663720-7d53f000-0b0f-11eb-9709-f2fa50be0341.png)
+4. Use assumpDom keyword and the definition of your assumptions.
+5. ‘assumpDom’ gives a UID to all the assumptions defined.
+6. Plug your module into code\drasil-example\drasil-example.cabal
+7. Remember to import the required modules into Assumptions.hs including:
+  ** import Data.Drasil.Concepts.Documentation (assumpDom)
+8. Import Assumption module into Body.hs.
+9. Run “make” to build your program.
+
+
+## Adding Theoretical Models section.
+
+1. Declare the TM section in SRS
 --I needed to define stdfields in body.hs, now symbmap is shouting
 
-I displayed assumptions by adding assumptions to the section list
-
-Create 2 new files Assumptions.hs and Concepts.hs
-Ignore dblpendulum.concepts.hs at the moment
-
-No sorry we need concepts.hs too for dblpendulum
 
 Plug both files into cabal
 After creating Assumptions.hs for your project, add it to the imports list in Body.hs
@@ -297,5 +313,8 @@ Add info to symbMap – iMods
 Defining your constraints
 Add inputConstraints to systeminformation(si) in body
 Add input constraints and outputConstraints to unitals and define them in unitals
+----------------------
 
+---earlier: I added srsDomains to SymbMap of Body.hs
 
+------- I added this to concepChunk of SymbMap of Body.hs
