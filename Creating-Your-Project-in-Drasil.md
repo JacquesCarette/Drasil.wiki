@@ -203,6 +203,7 @@ d) goalsInput: Define this intro. Sentence for the goals statement section
 3. Determine and define your assumption functions in your assumption module e.g.
 
 ![image](https://user-images.githubusercontent.com/43192745/95663720-7d53f000-0b0f-11eb-9709-f2fa50be0341.png)
+
 4. Use assumpDom keyword and the definition of your assumptions.
 5. ‘assumpDom’ gives a UID to all the assumptions defined.
 6. Plug your module into code\drasil-example\drasil-example.cabal
