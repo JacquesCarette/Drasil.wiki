@@ -209,8 +209,9 @@ d) goalsInput: Define this intro. Sentence for the goals statement section
 
 6. Define your goal statement using ‘ConceptInstance’ type
 7. Add your module to the import list in Body.hs to display your Goal statement section and update SymbMap as required.
-8. Add all other required parameters to your import list.
-9. Add your module to example.cabal
+8. Add goals to your symbMap or to ConcInc in point # 10 of the next section (Assumptions section)
+9. Add all other required parameters to your import list.
+10. Add your module to example.cabal
 
 ## Adding Assumptions Section
 
@@ -227,7 +228,7 @@ d) goalsInput: Define this intro. Sentence for the goals statement section
 8. Remember to import the required modules into Assumptions.hs including:
   ** import Data.Drasil.Concepts.Documentation (assumpDom)
 9. Import Assumption module into Body.hs. 
-10. To create a section for assumption in body.hs, add assumption to SymbMap. (An efficient way to do this is to create a function that will hold the assumption and other sections of the SRS).Add conIns to SymbMap ‘section’ constructor in Body.hs
+10. To create a section for assumption in body.hs, add assumption to SymbMap. (An efficient way to do this is to create a function that will hold the assumption and other sections of the SRS).Add concIns to SymbMap ‘section’ constructor in Body.hs
 
 ![image](https://user-images.githubusercontent.com/43192745/95671244-74403e80-0b62-11eb-9c03-168497ec0bfb.png)
 
@@ -252,7 +253,7 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 7. Import the necessary modules
 8. Plug your file into example.cabal
 
-
+## Adding General Definitions.
 
 Added conc Inc to display assumptions
 
