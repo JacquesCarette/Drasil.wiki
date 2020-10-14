@@ -198,41 +198,57 @@ d) goalsInput: Define this intro. Sentence for the goals statement section
 
 ## Adding Assumptions Section
 
-1. Declare assumption section – Add “Assumption” to makeSRS function in Body.hs.
+1. Declare assumption section – Add “Assumption” section to makeSRS function in Body.hs.
 2. Create a new module “Assumptions.hs” and define the functions for your assumptions.
 3. Determine and define your assumption functions in your assumption module e.g.
 
 ![image](https://user-images.githubusercontent.com/43192745/95663720-7d53f000-0b0f-11eb-9709-f2fa50be0341.png)
 
-4. Use assumpDom keyword and the definition of your assumptions.
-5. ‘assumpDom’ gives a UID to all the assumptions defined.
-6. Plug your module into code\drasil-example\drasil-example.cabal
-7. Remember to import the required modules into Assumptions.hs including:
+4. Define ‘Assumption’ with ConceptInstance type.
+5. Use assumpDom keyword and the definition of your assumptions.
+6. ‘assumpDom’ gives a UID to all the assumptions defined.
+7. Plug your module into code\drasil-example\drasil-example.cabal
+8. Remember to import the required modules into Assumptions.hs including:
   ** import Data.Drasil.Concepts.Documentation (assumpDom)
-8. Import Assumption module into Body.hs.
-9. Run “make” to build your program.
+9. Import Assumption module into Body.hs. 
+10. To create a section for assumption in body.hs, add assumption to SymbMap. (An efficient way to do this is to create a function that will hold the assumption and other sections of the SRS).Add conIns to SymbMap ‘section’ constructor in Body.hs
+
+![image](https://user-images.githubusercontent.com/43192745/95671244-74403e80-0b62-11eb-9c03-168497ec0bfb.png)
+
+Note: As you continue to build your srs, you will add more arguements to concIns
+11. Run “make” to build your program.
+
+## Adding Goal Statements section.
+
+1. Create a new module Goals.hs in your working folder.
+2. You will require ‘goalStmtDom’ concept from Data.Drasil.Concepts.Documentation to be added to your import list in your Goals.hs module. You will use this function in defining your actual goal statement. E.g. 
+
+![image](https://user-images.githubusercontent.com/43192745/96008019-1e42f380-0e0d-11eb-8e1a-000bdd3d077e.png)
+
+3. Define your goal statement using ‘ConceptInstance’ type
+4. Add your module to the import list in Body.hs to display your Goal statement section and update SymbMap as required.
+5. Add all other required parameters to your import list.
+6. Add your module to example.cabal
 
 
 ## Adding Theoretical Models section.
 
-1. Declare the TM section in SRS
---I needed to define stdfields in body.hs, now symbmap is shouting
+1. Declare the TM section in SRSDecl 
+2. Define the components to be used in construction of TM (e.g Symbol, Units, DefiningEquation) by adding an argument to define these variables. See screen shot below. Use Type ‘Fields’
+
+![image](https://user-images.githubusercontent.com/43192745/95670996-f8dd8d80-0b5f-11eb-8a36-9961e48e0376.png)
+
+3. Define the stdFields function in Body.hs as shown below. These functions will be used in building your Theoretical model and other models.
+
+![image](https://user-images.githubusercontent.com/43192745/96004090-f782be00-0e08-11eb-9543-2711d61fae18.png)
+
+4. Create a new TMods.hs in your project folder. 
+5. Where applicable, reuse theories from module Data.Drasil.Theories.
+6. You can also define your ‘Theories’ specific to your project following the same format in \code\drasil-data\Data\Drasil\Theories\Physics.hs" 
+7. Import the necessary modules
+8. Plug your file into example.cabal
 
 
-Plug both files into cabal
-After creating Assumptions.hs for your project, add it to the imports list in Body.hs
-
-Create a file called concept. Should be one of the first few steps
-Add dblPendulum to concept.
-
----Add this to concepts.hs
-Create pendulumTitle constructor in concepts and use it in body and assumption.
-
-Now I added import Drasil.Projectile.Goals (goals) to body.hs but 1st I need to create goals file.
-
-I added initial angle to math.hs cos I need it in 
-Plug goals into cabal
-I added nw mass to term map
 
 Added conc Inc to display assumptions
 
