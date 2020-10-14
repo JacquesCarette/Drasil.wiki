@@ -196,6 +196,22 @@ d) goalsInput: Define this intro. Sentence for the goals statement section
 ![image](https://user-images.githubusercontent.com/43192745/92657507-f66ae800-f2c2-11ea-8e51-916451be0e62.png)
 
 
+## Adding Goal Statements section.
+
+1. Add a new subsection to mkSRS:
+![image](https://user-images.githubusercontent.com/43192745/96009587-d2914980-0e0e-11eb-8efa-58ce51a10dda.png)
+2. The goalsInput function defines the preamble of your goal statement.
+3. You can define goalsInput function in body.hs or in your Goals module.
+4. Create a new module Goals.hs in your working folder.
+5. You will require ‘goalStmtDom’ concept from Data.Drasil.Concepts.Documentation to be added to your import list in your Goals.hs module. You will use this function in defining your actual goal statement. E.g. 
+
+![image](https://user-images.githubusercontent.com/43192745/96008019-1e42f380-0e0d-11eb-8e1a-000bdd3d077e.png)
+
+6. Define your goal statement using ‘ConceptInstance’ type
+7. Add your module to the import list in Body.hs to display your Goal statement section and update SymbMap as required.
+8. Add all other required parameters to your import list.
+9. Add your module to example.cabal
+
 ## Adding Assumptions Section
 
 1. Declare assumption section – Add “Assumption” section to makeSRS function in Body.hs.
@@ -217,18 +233,6 @@ d) goalsInput: Define this intro. Sentence for the goals statement section
 
 Note: As you continue to build your srs, you will add more arguements to concIns
 11. Run “make” to build your program.
-
-## Adding Goal Statements section.
-
-1. Create a new module Goals.hs in your working folder.
-2. You will require ‘goalStmtDom’ concept from Data.Drasil.Concepts.Documentation to be added to your import list in your Goals.hs module. You will use this function in defining your actual goal statement. E.g. 
-
-![image](https://user-images.githubusercontent.com/43192745/96008019-1e42f380-0e0d-11eb-8e1a-000bdd3d077e.png)
-
-3. Define your goal statement using ‘ConceptInstance’ type
-4. Add your module to the import list in Body.hs to display your Goal statement section and update SymbMap as required.
-5. Add all other required parameters to your import list.
-6. Add your module to example.cabal
 
 
 ## Adding Theoretical Models section.
