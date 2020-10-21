@@ -186,6 +186,11 @@ To get SSP working will mainly require hooking it into an external library for
 optimization.  The same pattern as for using external libraries with noPCM can
 be used with SSP, but with optimization libraries.
 
+When revising the game physics example, the following issues are worth considering:
+
+- [Boundary case of collision where velocity and surface normal are pependicular](https://github.com/JacquesCarette/Drasil/issues/2256)
+- [TM:NewtonSecLawRotMot should reference DD:torque](https://github.com/JacquesCarette/Drasil/issues/2258)
+
 ## Add New Case Studies to Drasil
 
 The following projects could be added to Drasil.  They are suggested for one or
