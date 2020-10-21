@@ -4,17 +4,18 @@
 2. There are several sub-packages that you will require to create your software in drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests during your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
-5. ### We want to improve this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you use this guide. You can assign issues to @oluowoj
+5.In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
+5. ### This is the first user manual in Drasil to create a new project. We want to keep improving this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you follow this guide. You can assign issues to @oluowoj
 
 
 ## Instructions on how to: 
 
 - build a virtual machine (optional)
-- fork the Drasil repo and enable continuous integration, can be in this link: https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions - This is required to create your project in Drasil.
+- fork the Drasil repo and enable continuous integration, can be found in this link: https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions - This is required to create your project in Drasil.
 
 ## Sub-packages in Drasil:
 -drasil-lang contains language primitives focused on mathematical
-knowledge capture. drasil-lang includes a language for symbols (Symbol) and a language for mathematical expressions embedding symbols (Expr),it describes the layout of a document and many more.
+knowledge capture. drasil-lang includes a language for symbols (Symbol) and a language for mathematical expressions embedding symbols (Expr). It describes the layout of a document and many more.
 
 -drasil-data contains common (reusable) knowledge such as mathematical constants and documentation concepts. You can add new concepts here
 
@@ -181,8 +182,6 @@ b) terms: This is used to define the terms to be defined in the terminology sect
 
 c) physSystParts: This is used to describe the physical parts of the system you intend to build.
 
-d) goalsInput: Define this intro. Sentence for the goals statement section
-
 2. Create a module figures.hs of your physical system diagram and define a function for your figure. 
 - Add a folder for your project in ..\Drasil\code\datafiles
 
@@ -250,46 +249,62 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 4. Create a new TMods.hs in your project folder. 
 5. Where applicable, reuse theories from module Data.Drasil.Theories.
 6. You can also define your ‘Theories’ specific to your project following the same format in \code\drasil-data\Data\Drasil\Theories\Physics.hs" 
-7. Import the necessary modules
-8. Plug your file into example.cabal
+7. Add tMods to symbMap
+8. If you have any references for your theoretical models, add a References.hs file to your working folder. See example projects for sample reference module.
+9. Import the necessary modules
+10. Plug your file into example.cabal
+11. Build your project.
 
-## Adding General Definitions.
+## Adding General Definition section
+**General Definitions would usually have derivatives of the equations
+** \drasil-theory\Theory\Drasil contains the constructors that will be used for constructing your General Definitions.
+** gd and gdNoRefs (No references) are the 2 constructors used for defining General definitions
+1. Add General definition section to srsDecl constructor in body.hs as shown
+![image](https://user-images.githubusercontent.com/43192745/96713509-b6d9f600-136e-11eb-9969-0788e46783a7.png)
+2. Add GenDefs to SymbMap in Body.hs
+![image](https://user-images.githubusercontent.com/43192745/96713793-264fe580-136f-11eb-8f88-8d598436d193.png)
+3. Create Gendefs.hs module in your working folder, this module will hold all your general definitions and derivations.
+4. Connect Gendefs.hs in example.cabal
+5. Define the functions to hold your general definitions with type GenDefn: genDefns :: [GenDefn]
+6. Add your new module to body.hs to display the components of this module in the corresponding section.
+7. You might need to add another module Unitals.hs. You will need to define some concepts, parameters, functions or variables locally in Unitals.hs to be used specifically for your projects. These in GenDefs module and other modules.(see example projects unital files. Unitals.hs will also be used to define 
+8. If you have used parameters from Unitals in your GenDefs module, remember to add to import list as required.
+9. Populate the following parameter with values and define the values as functions in your Unitals module.
+e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f1880-1392-11eb-99d7-bb78d7d4b951.png)
 
-Added conc Inc to display assumptions
+**E.g symbols in the above example is used to define all the symbols for concepts used throughout your project
+**Inputs: is used to define all the input variable parameters and similarly outputs. Symbols will then be added to your symbMap in body.hs. See sample below:
 
-
-Add data definition section from mkSRS
-You need to add a new data defn file
-Add to plug to cabal
-Import to body
-Add to symbMap in body 
-Add datadefs = datadefs in SI in body
-
-In adding data definition, you need unitals in place
-Add ixPos to symbMap in body because you used it in Datadefs
-Add this because of ixpos
-
-Add symbols to unital cos u r using it in your data definition and then add to body.
-Add stdfields when you open up TM and co
-Add all the stuff in unitals file and link to body
-Connect to Cabal
-Add nw symbol to SynmbMap
-
-This was added to (map unitWrapper [metre]) due to metre not found unitMap error
-
-If you have used acronyms then you need to add it to your symbMap and unitals
-
-Add inputs and outputs to SI information in body.hs
-Define inputs and outputs in unitals
+![image](https://user-images.githubusercontent.com/43192745/96745203-de8f8500-1393-11eb-9290-0b191ecab950.png)
+10. Add ‘map nw symbols’ to useDB and symbMap functions in body.hs to display all unit symbols.
+11. Import all the required modules
+12. Build your project with make or the executable name in cabal e.g make diff_dblpendulum for DblPendulum project
 
 
-Now I added theoretical modelfrom body
-I need a theorticalmodel.hs file
-Add tMods to symbMap – 
-Connect the file in cabal
-Add TMods import to body
-I used reference from projectiles, so I had to add it to import list
-I am getting this error:
+
+## Adding Data Definitions and Acronymn section
+
+1. Add data definition section to mkSRS in Body.hs
+2. Add a new new module to your project folder named DataDefs.hs
+3. The constructors for Data definitions can be found here:
+"C:\Drasil\code\drasil-theory\Theory\Drasil\DataDefinition.hs"
+4. Add the constructors to the list of imports.
+5. In your new module, define a list of all your general definition functions using [DataDefinition] type. E.g
+![image](https://user-images.githubusercontent.com/43192745/96758236-84e38680-13a4-11eb-97b4-20f3df89af46.png)
+6. Add the list function in pt 6 above to si in Body.hs e.g datadefs = dataDefs
+7. Add all parameters, symbols and units used in DataDefs to symbMap accordingly. See Body.hs modules for example projects for more help
+8. Remember to add all symbols used in this module to symbols function in Unitsls.hs and add to import list as applicable.
+9. Add (map unitWrapper [here add the units used e.g metre]). This should replace ([] :: [UnitDefn]) in symbMap
+10. If you have used acronyms (which you must have if you have created any of the above modules), crate a function for the list of acronyms used  e.g
+
+![image](https://user-images.githubusercontent.com/43192745/96764819-eeb15f80-13a7-11eb-8d44-05f81d93cb27.png)
+
+11. Add acronymns to symbMap in Body.hs and add appropriate imports
+12. Add module to example.cabal
+13. Build your project
+
+----------------------------STOP
+
 ![image](https://user-images.githubusercontent.com/43192745/93262907-fe1f0680-f772-11ea-902c-10c40269cd8a.png)
 
 This is in body symbMap field
@@ -298,18 +313,6 @@ I added second here
 Check Drasil\Theories to see if any of your theorirs can be imported
 
 -------------------------------------Sept 16 work
-GDs,
-Add GDs to si: in body
-Then add GenDefs to SymbMAp
-Add to import list
-Create Gendefs.hs file
-Connect to Cabal
-Define genDefn List all the imports
-Add genDefn import to body
-You can define and empty gendefns for now populate your general definition file later
-Actually, you need to define all your gendefs first.
-
-Run your project with the executable name in cabal e.g make diff_dblpendulum
 ------------Sept 17-18
 Add instance model section to body
 Create instance model file and add to cabal
@@ -341,3 +344,22 @@ Add input constraints and outputConstraints to unitals and define them in unital
 ---earlier: I added srsDomains to SymbMap of Body.hs
 
 ------- I added this to concepChunk of SymbMap of Body.hs
+
+Constraints section
+
+Added the 2 subsections into body 
+
+Create these functions in unitals to define your input and output constraints
+
+Add to your unitals import file in Body.hs
+
+Define your input and output constraints in unitals
+
+-----------------------------------------------------
+Add your requirement section in SRSDecl
+Add to import list the requirement sections and subsections
+Create a new module for defining your requirements: requirements.hs
+Define a function for defining your frequirements
+Input values are displayed automatically
+Add funcreqt to consInc in body.hs
+Add import to body.hs
