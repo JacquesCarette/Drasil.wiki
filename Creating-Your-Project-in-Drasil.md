@@ -62,7 +62,7 @@ After all installation tasks and forking is completed and you are able to run ex
 6. Create a new file in your project folder Concepts.hs and define your software system. E.g.
 ![image](https://user-images.githubusercontent.com/43192745/93569122-23706800-f95f-11ea-971b-6dde1d76fadc.png)
 
-7. In body.hs add any terms used into SymbMap
+7. In body.hs, construct your chunk data base in SymbMap function.
 
 8. Now you are ready to start constructing your SRS
 
