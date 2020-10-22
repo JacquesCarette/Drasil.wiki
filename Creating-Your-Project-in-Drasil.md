@@ -62,7 +62,7 @@ After all installation tasks and forking is completed and you are able to run ex
 6. Create a new file in your project folder Concepts.hs and define your software system. E.g.
 ![image](https://user-images.githubusercontent.com/43192745/93569122-23706800-f95f-11ea-971b-6dde1d76fadc.png)
 
-7. In body.hs, construct your chunk data base in SymbMap function.
+7. In body.hs, start constructing your chunk data base in SymbMap function by adding your program name e.g  (nw  “your software name”)
 
 8. Now you are ready to start constructing your SRS
 
@@ -85,7 +85,7 @@ _sys = (name of your software system e.g dblpendulum)
 
 ## Creating sections in your SRS template within Body.hs
 
-1. Build SymbMap function – As you build sections of your SRS, you will be required to build the symbMap constructor. 
+1. Start constructing your chunk database i.e SymbMap function – As you build sections of your SRS, you will be required to build the symbMap constructor. 
 2. Add ‘nw program’ in the second argument of SymbMap, and import the module where the combinator ‘program’ is defined i.e Data.Drasil.Concepts.Software (program)
 
    
