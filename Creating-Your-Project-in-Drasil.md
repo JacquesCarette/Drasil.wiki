@@ -98,7 +98,7 @@ The. cabal file contains some information about your project, including all the 
 
 ## Build your Project – run ‘make’
 1. Navigate to the code folder
-2. Type ‘run make’ to build your project.
+2. Type ‘make’ to build your project.
 3. Navigate to your project folder in ‘build’ to view your output files
 4. By now your .html SRS file should show a blank SRS document.
 5. When you build your project, a .tex version of your SRS document will be auto-generated in your SRS folder and the .html format will be auto-generated in the website folder.
