@@ -95,9 +95,16 @@ The. cabal file contains some information about your project, including all the 
 1. Navigate to …\code\drasil-example\drasil-example.cabal"
 2. Add Concept.hs file (use the same format as existing records as a guideline). 
 
+## Create your project folder in build folder.
+1. Navigate to code\build
+2. Make a copy of the template folder and rename to your project name
+3. In your project folder, delete Template_SRS
+4. Open the make file and modify the file to your project name
+5. Navigate to the website folder and delete the .html and .css files
+6. Now you are ready to build your own project.
 
 ## Build your Project – run ‘make’
-1. Navigate to the code folder
+1. Navigate to the code folder to build your project
 2. Type ‘make’ to build your project.
 3. Navigate to your project folder in ‘build’ to view your output files
 4. By now your .html SRS file should show a blank SRS document.
