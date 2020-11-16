@@ -165,11 +165,12 @@ scope = foldlSent [S "dblpendulum is the subject" +:+. S "dblpendulum is the foc
 4. Other sub-sections similar to scope in pt 3 can also be included e.g ‘Purpose’, just make sure that you add to import and SymbMap as required.
 Sample section added for Projectile project:
 ![image](https://user-images.githubusercontent.com/43192745/94777309-45bbaa00-0391-11eb-8db4-7783dc95cc92.png)
-5. Since we added a scope section, you will need to include the constructor name in symbMap. ‘scope’ is defined in ‘doccon’ constructor in …\drasil-data\Data\Drasil\Concepts\Documentation. 
+5. Since we added a scope section, you will need to include the constructor name in the chunk database. ‘scope’ is defined in ‘doccon’ constructor in …\drasil-data\Data\Drasil\Concepts\Documentation. 
 
 ![image](https://user-images.githubusercontent.com/43192745/94777925-4acd2900-0392-11eb-8dbe-85caf641fd05.png)
-6. In the 3rd argument of symbMap add ‘doccon’ 
-(nw “your software package name” : [nw program] ++ map nw doccon)
+6. In the 3rd argument of symbMap add doccon and doccon’
+(nw “your software package name” : [nw program] ++ map nw doccon ++ map nw doccon’)
+7. You may choose to build your program every so often so as to keep track of errors easily
 
 
 ## Adding more sections – Add ‘Specific System Description’(SSD)Section
@@ -256,7 +257,8 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 11. Build your project.
 
 ## Adding General Definition section
-**General Definitions would usually have derivatives of the equations
+**General Definitions would usually include derivations of the equations. This is already included in the general definition’s constructor.
+** You will be able to build your derivation equation and sentences and weave then together.
 ** \drasil-theory\Theory\Drasil contains the constructors that will be used for constructing your General Definitions.
 ** gd and gdNoRefs (No references) are the 2 constructors used for defining General definitions
 1. Add General definition section to srsDecl constructor in body.hs as shown
@@ -267,9 +269,12 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 4. Connect Gendefs.hs in example.cabal
 5. Define the functions to hold your general definitions with type GenDefn: genDefns :: [GenDefn]
 6. Add your new module to body.hs to display the components of this module in the corresponding section.
-7. You might need to add another module Unitals.hs. You will need to define some concepts, parameters, functions or variables locally in Unitals.hs to be used specifically for your projects. These in GenDefs module and other modules.(see example projects unital files. Unitals.hs will also be used to define 
-8. If you have used parameters from Unitals in your GenDefs module, remember to add to import list as required.
-9. Populate the following parameter with values and define the values as functions in your Unitals module.
+7. You might need to add another module Unitals.hs. You will need to define some concepts, parameters, functions or variables locally in Unitals.hs to be used specifically for your projects. These in GenDefs module and other modules.(see example projects unital files. Unitals.hs will also be used to define.
+8. Define functions for your derivations sentences and equations.
+9. Add descriptions to your derivation functions and equations
+10. Weave the functions together to generate your derivation 
+11. If you have used parameters from Unitals in your GenDefs module, Remember to add to import list as required.
+12. Populate the following parameter with values and define the values as functions in your Unitals module.
 e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f1880-1392-11eb-99d7-bb78d7d4b951.png)
 
 **E.g symbols in the above example is used to define all the symbols for concepts used throughout your project
@@ -295,7 +300,8 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 7. Add all parameters, symbols and units used in DataDefs to symbMap accordingly. See Body.hs modules for example projects for more help
 8. Remember to add all symbols used in this module to symbols function in Unitsls.hs and add to import list as applicable.
 9. Add (map unitWrapper [here add the units used e.g metre]). This should replace ([] :: [UnitDefn]) in symbMap
-10. If you have used acronyms (which you must have if you have created any of the above modules), crate a function for the list of acronyms used  e.g
+
+10. If you have used acronyms (which you must have if you have created any of the above modules), crate a function for the list of acronyms used e.g
 
 ![image](https://user-images.githubusercontent.com/43192745/96764819-eeb15f80-13a7-11eb-8d44-05f81d93cb27.png)
 
@@ -303,6 +309,12 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 12. Add module to example.cabal
 13. Build your project
 
+## Adding Instance Model Section
+1. Create a new module IMods.hs
+2. Add Instance Model section to mkSRS function in Body.hs. e.g. 
+
+3. Include module in example.cabal
+4. In SymbMap, replace ([] :: [InstanceModel]) with iMods
 ----------------------------STOP
 
 ![image](https://user-images.githubusercontent.com/43192745/93262907-fe1f0680-f772-11ea-902c-10c40269cd8a.png)
@@ -363,3 +375,20 @@ Define a function for defining your frequirements
 Input values are displayed automatically
 Add funcreqt to consInc in body.hs
 Add import to body.hs
+
+Add acronym into unitals
+Define function for acronym
+Add to import
+Add to symbmap
+-------------------------------------------
+When you add reference file, add import to body
+Add this code : refDB :: ReferenceDB
+refDB = rdb citations concIns
+This is done around theoretical modelsection and concIns
+
+Adding Acronymns:
+
+Add acronymns to usedb chunk database
+usedDB :: ChunkDB
+usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [ConceptChunk])
+  ([] :: [UnitDefn]) [] [] [] [] [] [] []
