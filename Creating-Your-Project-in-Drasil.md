@@ -307,6 +307,9 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 ![image](https://user-images.githubusercontent.com/43192745/96764819-eeb15f80-13a7-11eb-8d44-05f81d93cb27.png)
 
 11. Add acronymns to symbMap in Body.hs and add appropriate imports
+12. add acronymns to usedDb chunk database, add symbols also if you have not already done so.
+![image](https://user-images.githubusercontent.com/43192745/99419150-c7c44b80-28c9-11eb-92f1-b9019c2bd97d.png)
+
 12. Add module to example.cabal
 13. Build your project
 
@@ -340,17 +343,48 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 
 18. Add all the required imports
 19. Update symbols function in unitals where applicable.
-20. Update chunk database as applicable
-21. Build your project
+20. Update chunk database as applicable.
 
-## Adding Constraints and Properties of a correct solution Section
-1. Add the section to mkSRS (Body.hs) as below:
+## Adding Constraints and Properties of a Correct Solution Section
+
+1. Declare the below sections in mkSRS (Body.hs) as shown below:
 ![image](https://user-images.githubusercontent.com/43192745/99361695-80659d00-2880-11eb-8565-4d3e30fc6c10.png)
 
 2. Update _constraints = inConstraints in Body.hs
-3. Define the functions inConstraints and outConstraints in Unnitals.hs. These  functions represent the input and output constraints.
+3. Define the functions inConstraints and outConstraints in Unitals.hs. These functions represent constraints of your input and output parameters.
+**Declare constraints using ConstrConcept type
+** You can use constructors like constrained’, constrainedNRV, etc. to construct your table of constraints. See example projects for reference.
+4. Add all the required imports
+5. Add all the required parameter to your chunk database in body.hs
 
 
+
+## Adding Requirements section
+
+1. Declare the requirements section in mkSRS function in Body.hs
+![image](https://user-images.githubusercontent.com/43192745/99489800-88801400-2936-11eb-8100-33552260863b.png)
+2. Add to the doc.Lang import list the requirement sections and subsections
+https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-963d-f87d060f5711.png
+3. Create a Requirements.hs module and add to example.cabal
+4. Define a list function to declare all your functional requirements name. See example in image below.
+5. Define your requirement functions. You will need the UID funcReqDom to define every functional requirement. See image
+
+![image](https://user-images.githubusercontent.com/43192745/99496122-aef77c80-2941-11eb-85c1-7e6f6ea6d781.png)
+
+6. Define the sentence functions for your functional requirements.
+7. Add funcreqt to concIns in body.hs
+
+https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-93b6-c71a898f69c2.png
+8. Add all necessary modules and parameters to import list
+
+
+## Adding Non- Functional Requirements section
+
+
+
+
+
+Add stuff to unitmap in unitals
 ----------------------------STOP
 
 ![image](https://user-images.githubusercontent.com/43192745/93262907-fe1f0680-f772-11ea-902c-10c40269cd8a.png)
@@ -360,19 +394,12 @@ I added second here
 ![image](https://user-images.githubusercontent.com/43192745/93263171-6372f780-f773-11ea-9e1c-d4321f50faab.png) and to import list
 Check Drasil\Theories to see if any of your theorirs can be imported
 
--------------------------------------Sept 16 work
-------------Sept 17-18
 
 helper function to build unitals is found here:
 Drasil-lang/language/Drasil/chunk/unitals.hs
 
 
 
-IM
-
-Defining your constraints
-Add inputConstraints to systeminformation(si) in body
-Add input constraints and outputConstraints to unitals and define them in unitals
 ----------------------
 
 ---earlier: I added srsDomains to SymbMap of Body.hs
@@ -390,13 +417,7 @@ Add to your unitals import file in Body.hs
 Define your input and output constraints in unitals
 
 -----------------------------------------------------
-Add your requirement section in SRSDecl
-Add to import list the requirement sections and subsections
-Create a new module for defining your requirements: requirements.hs
-Define a function for defining your frequirements
 Input values are displayed automatically
-Add funcreqt to consInc in body.hs
-Add import to body.hs
 
 Add acronym into unitals
 Define function for acronym
