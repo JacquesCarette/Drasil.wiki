@@ -363,8 +363,10 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 
 1. Declare the requirements section in mkSRS function in Body.hs
 ![image](https://user-images.githubusercontent.com/43192745/99489800-88801400-2936-11eb-8100-33552260863b.png)
+
 2. Add to the doc.Lang import list the requirement sections and subsections
 https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-963d-f87d060f5711.png
+
 3. Create a Requirements.hs module and add to example.cabal
 4. Define a list function to declare all your functional requirements name. See example in image below.
 5. Define your requirement functions. You will need the UID funcReqDom to define every functional requirement. See image
@@ -372,13 +374,34 @@ https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-9
 ![image](https://user-images.githubusercontent.com/43192745/99496122-aef77c80-2941-11eb-85c1-7e6f6ea6d781.png)
 
 6. Define the sentence functions for your functional requirements.
-7. Add funcreqt to concIns in body.hs
+7. Add funcReqt to concIns in body.hs
 
 https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-93b6-c71a898f69c2.png
 8. Add all necessary modules and parameters to import list
 
 
-## Adding Non- Functional Requirements section
+## Adding Non-Functional Requirements section
+
+1. Declare the non-functional requirements section in mkSRS function in Body.hs
+![image](https://user-images.githubusercontent.com/43192745/99736144-e8400180-2a93-11eb-8ce9-355882816d7f.png)
+
+2. Add non-functional requirements to Requirements.hs 
+3. Define a list function with type ConceptInstance to declare all your non- functional requirements. See example in image below.
+
+![image](https://user-images.githubusercontent.com/43192745/99736500-7a480a00-2a94-11eb-9188-8feb00435764.png)
+
+4. Define each non-functional requirement function (as ConceptInstance type) in the list. You will need the UID nonfuncReqDom to define every non-functional requirement. See above image
+5. Use concept instance constructor - cic to define your non-functional requirements. See ![image](https://user-images.githubusercontent.com/43192745/99737037-82547980-2a95-11eb-8bd7-220a9d7d57e3.png) for constructor info.
+
+6. Add nonfuncReqt to concIns in body.hs
+
+7. Add all required parameters to import list
+
+8. If you have not already done so, add srsDomain to your TermMap (3rd arguement) in  ChunkDB in Body.hs. e.g 
+
+
+
+9. 
 
 
 
