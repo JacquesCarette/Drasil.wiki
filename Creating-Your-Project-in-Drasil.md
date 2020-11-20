@@ -401,60 +401,31 @@ https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-9
 
 
 
-9. 
+## Adding Likely and Unlikely Changes
+
+1. Follow above similar steps to add likely and unlikely changes sections where applicable. See sample below.
+2. Add all the required imports
+3. Update concIns function in Body.hs to reflect likely and unlikely changes
+
+![image](https://user-images.githubusercontent.com/43192745/99795665-23751b80-2afa-11eb-87b7-223338c7a444.png)
 
 
 
+## Things to note:
 
-
-Add stuff to unitmap in unitals
-----------------------------STOP
-
-![image](https://user-images.githubusercontent.com/43192745/93262907-fe1f0680-f772-11ea-902c-10c40269cd8a.png)
-
-This is in body symbMap field
-I added second here 
-![image](https://user-images.githubusercontent.com/43192745/93263171-6372f780-f773-11ea-9e1c-d4321f50faab.png) and to import list
-Check Drasil\Theories to see if any of your theorirs can be imported
-
-
-helper function to build unitals is found here:
+1. Ensure that all the units used in your project are added to unit map in SymbMap function i.e chunk database
+2. helper function to build unitals is found here:
 Drasil-lang/language/Drasil/chunk/unitals.hs
+3. Remember to create functions in unitals.hs to store your input and output parameters.
+4. If you have used any references, remember to add the below code into body, to display your references:
 
-
-
-----------------------
-
----earlier: I added srsDomains to SymbMap of Body.hs
-
-------- I added this to concepChunk of SymbMap of Body.hs
-
-Constraints section
-
-Added the 2 subsections into body 
-
-Create these functions in unitals to define your input and output constraints
-
-Add to your unitals import file in Body.hs
-
-Define your input and output constraints in unitals
-
------------------------------------------------------
-Input values are displayed automatically
-
-Add acronym into unitals
-Define function for acronym
-Add to import
-Add to symbmap
--------------------------------------------
-When you add reference file, add import to body
-Add this code : refDB :: ReferenceDB
+refDB :: ReferenceDB
 refDB = rdb citations concIns
-This is done around theoretical modelsection and concIns
 
-Adding Acronymns:
-
-Add acronymns to usedb chunk database
+5. Add acronymns and symbols to useDB chunk database to display your acronymns and symbols tables
 usedDB :: ChunkDB
-usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [ConceptChunk])
-  ([] :: [UnitDefn]) [] [] [] [] [] [] []
+usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [ConceptChunk])([] :: [UnitDefn]) [] [] [] [] [] [] []
+
+
+
+## Common Errors
