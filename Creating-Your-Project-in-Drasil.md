@@ -236,7 +236,7 @@ c) physSystParts: This is used to describe the physical parts of the system you 
 Note: As you continue to build your srs, you will add more arguements to concIns
 11. Run “make” to build your program.
 
-
+**Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your refby field where applicable. It will also be use for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use ‘makeRef2S’ to refer to elements in your project
 ## Adding Theoretical Models section.
 
 1. Declare the TM section in SRSDecl 
@@ -273,7 +273,10 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 7. You might need to add another module Unitals.hs. You will need to define some concepts, parameters, functions or variables locally in Unitals.hs to be used specifically for your projects. These in GenDefs module and other modules.(see example projects unital files. Unitals.hs will also be used to define.
 8. Define functions for your derivations sentences and equations.
 9. Add descriptions to your derivation functions and equations
-10. Weave the functions together to generate your derivation 
+10. You can use the ‘weave’ function to connect your derivation sentences and equations to generate your derivation section for each item.
+
+![image](https://user-images.githubusercontent.com/43192745/99892032-6f30dd80-2c3e-11eb-8dc6-d05aaa8be2a1.png)
+ 
 11. If you have used parameters from Unitals in your GenDefs module, Remember to add to import list as required.
 12. Populate the following parameter with values and define the values as functions in your Unitals module.
 e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f1880-1392-11eb-99d7-bb78d7d4b951.png)
@@ -409,7 +412,17 @@ https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-9
 
 ![image](https://user-images.githubusercontent.com/43192745/99795665-23751b80-2afa-11eb-87b7-223338c7a444.png)
 
+## Adding other sections
+1. You can add other sections not included explicitly in this manual into your SRS body. E.g to add Off the shelf solution section use:
+![image](https://user-images.githubusercontent.com/43192745/99891880-9edee600-2c3c-11eb-8c52-3afae5a36551.png)
 
+
+## Adding traceability section
+1. Plug in the traceability section in mkSRS function
+![image](https://user-images.githubusercontent.com/43192745/99891918-1e6cb500-2c3d-11eb-8cd4-faad951b5cf3.png)
+2. Update doc.Lang import list 
+![image](https://user-images.githubusercontent.com/43192745/99891950-8cb17780-2c3d-11eb-800b-cd17662bd4a3.png)
+3. Build you code, you should see your traceability graphs generated.
 
 ## Things to note:
 
