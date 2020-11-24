@@ -441,4 +441,15 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [
 
 
 
-## Common Errors
+## Code generation:
+
+1. Please refer to noPCM, or GlassBR to generate code or your project from Drasil
+2. NoPCM example can be referred to, if your project requires an ODE, otherwise, you can refer to GlassBR example.
+3. Navigate to C:\Drasil\code\drasil-example\<project example you want to mirror either GlassBR or NoPCM>\Main.hs
+4. Copy the content of Main.hs file and paste in your Main.hs project file. Keep in mind there are some elements in the file that is already in your main.hs file, so carefully delete duplicated or unwanted texts and modify other texts to suit your project. 
+5.  Open Main.hs and modify the file to suit your project.
+6. Modify your design choices
+7. Update MakeFile.hs in code folder
+8. Run ‘make’
+9. Your build folder should contain a src folder
+
