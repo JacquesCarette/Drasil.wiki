@@ -3,9 +3,10 @@
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
-4. You will be using branches and pull requests during your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
+4. You will be using branches and pull requests for your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
 5.In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
-5. ### This is the first user manual in Drasil to create a new project. We want to keep improving this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you follow this guide. You can assign issues to @oluowoj
+6. Haddock documentation for Drasil can be found here: https://jacquescarette.github.io/Drasil/#haskDoc
+5. We would like to keep improving this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you follow this guide. You can assign issues to @oluowoj
 
 
 ## Instructions on how to: 
@@ -445,11 +446,17 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [
 
 1. Please refer to noPCM, or GlassBR to generate code for your project from Drasil
 2. NoPCM example can be referred to, if your project requires an ODE, otherwise, you can refer to GlassBR example.
-3. Navigate to C:\Drasil\code\drasil-example\<project example you want to mirror either GlassBR or NoPCM>\Main.hs
-4. Copy the content of Main.hs file and paste in your Main.hs project file. Keep in mind there are some elements in the file that is already in your main.hs file, so carefully delete duplicated or unwanted texts and modify other texts to suit your project. 
-5.  Open Main.hs and modify the file to suit your project.
-6. Modify your design choices
-7. Update import list
+3. Before you generate your code, ensure your SystemInformation structure is correct, particularly the inputs and outputs, relations, and constraints should be filled in and correct.
+4. Drasil code generator requires that you set design variabilities for your code. An overview of design variabilities can be found in chapter 6 of this document. https://macsphere.mcmaster.ca/handle/11375/25542
+
+5. 
+
+
+##Modify Main.hs
+1. Navigate to \code\drasil-example\<project example, you want to mirror either GlassBR or NoPCM’s Main.hs
+2. Copy the content of Main.hs file and paste in your Main.hs project file. Keep in mind there are some elements in the file that you already have in you your main.hs file, so carefully delete duplicated or unwanted texts and modify other texts to suit your project.
+3. Begin by modifying your design choices: see https://macsphere.mcmaster.ca/handle/11375/25542 (chapter 6) for information
+4. Update your import list as required e.g
 ![image](https://user-images.githubusercontent.com/43192745/100123145-32d0cd80-2e48-11eb-9dcb-c3b3586867b5.png)
 8. Update MakeFile.hs in code folder
 9. Use import list below as applicable in Body.hs
