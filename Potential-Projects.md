@@ -247,3 +247,11 @@ created were for single ODEs. Thus, coupled ODEs are likely even closer than the
 other variations you mentioned."  After the ODE variations, support for solving a linear
 system of equations (Ax = b) seems like a good candidate, since linear systems
 come up often.
+
+## A Sound Type System for Physical  Quantities, Units, and Measurements
+
+To prevent Drasil users from building expressions that have inconsistent units, a
+proper type system could be added for the units.  An [example](https://www.isa-afp.org/entries/Physical_Quantities.html) 
+is available for Isabelle.  Since scientists and engineers are not always as careful
+as they should be with units, an option should be available to issue warnings rather than
+type errors. 
