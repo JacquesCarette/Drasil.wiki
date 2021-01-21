@@ -255,3 +255,8 @@ proper type system could be added for the units.  An [example](https://www.isa-a
 is available for Isabelle.  Since scientists and engineers are not always as careful
 as they should be with units, an option should be available to issue warnings rather than
 type errors. 
+
+## A domain knowledge and recipes for verifying a cruise control system using Simulink
+
+We should be able to add knowledge and recipes to Drasil so that we can reproduce an existing
+case study on [Verifying a Cruise Control System using Simulink and SpaceEx](https://arxiv.org/abs/2101.00102).
