@@ -269,3 +269,28 @@ type errors.
 
 We should be able to add knowledge and recipes to Drasil so that we can reproduce an existing
 case study on [Verifying a Cruise Control System using Simulink and SpaceEx](https://arxiv.org/abs/2101.00102).
+
+## Drasil in Drasil
+
+We should do what we preach (also known as [eating your own dog food](https://en.wikipedia.org/wiki/Eating_your_own_dog_food)).
+So we should be able to write down the requirements, specification, design, etc, of Drasil inside Drasil. Right now, the
+biggest first impediment to that is that our only backend is GOOL, which specifically targets OO languages. We'd have to have a
+Haskell backend as well. A Haskell backend is not really all that difficult, at least if it is done in parallel with GOOL.
+Having it as part of GOOL seems infeasible, as GOOL is on-purpose OO-specific. There are of course parts of the expression
+language which could be re-used, but it's not clear if that's worth it.
+
+It is, of course, not that simple. The next, even larger, problem is that our specification language really does not
+let us talk about representations (i.e. what would eventually become data-structures). So that would be needed too.
+
+Luckily, the whole project could be done incrementally, meaning that various pieces of Drasil could be generated, and plugged in
+to the hand-written code.  drasil-lang is probably "best understood", for example.  drasil-docLang is kind of at the opposite end. 
+drasil-data is close to drasil-lang in being understood.
+
+Such a task would most likely entail de-embedding drasil-example (and drasil-data). Meaning that we'd need to have an external syntax for describing the examples. That would definitely be a good thing. Same with the fundamental knowledge in drasil-data, it should get an external
+syntax.
+
+Most importantly, this would require an analysis of all of our own softifacts, classification of what knowledge is in them,
+how to capture that knowledge, and what recipes to reproduce those softifacts would look like. That would be some of the most interesting
+parts of the work. Some of the meta-structure of the code in drasil-lang, i.e. what's a data-structure, what is a class, would
+require some very careful thinking. The wonderful thing about that is that all that information is **design information**, something
+that we don't have enough of right now.
