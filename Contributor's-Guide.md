@@ -137,7 +137,7 @@ var = "Hello"
      - this can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762)
 4. I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
      - Ensure that you are on your out-of-date branch:
-       - refer to Item 2 in [Quick Start (in Quick Start Guide)](https://github.com/JacquesCarette/Drasil/tree/Issue%232136#quick-start) to change your working directory to ./Drasil/
+       - refer to Item 2 in [Quick Start (in Quick Start Guide)](https://github.com/JacquesCarette/Drasil#quick-start) to change your working directory to ./Drasil/
        - run the command `git branch` to check that you are on the correct branch (current branch should be highlighted)
        - run the command `git switch branchName` (replacing branchName with your out-of-date branch name) to switch onto the correct branch
 
