@@ -71,7 +71,11 @@ If you have any requests or suggestions, please contact us.
   - `git reset --hard origin/master` : If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
 
 #### GitHub Actions / Builds & Tests
-We use GitHub Actions as a means of testing PRs to ensure that changes do not break our stable `master` branch. When you create a PR, GitHub Actions will automatically create a build for your branch at time of PR creation, and will also create a build/test for each commit you created on your source branch after PR creation. Alternatively, you may include `[workflow-trigger]` anywhere in a commit message to your source branch to have the GitHub Actions build & test script run on your source branch without having a PR around to automatically test it. Additionally, if you would like to manually run or re-run a workflow script, please visit the "Actions" tab's workflow dispatch area.
+We use GitHub Actions as a means of testing PRs to ensure that changes do not break our stable `master` branch.
+
+- When you create a PR, GitHub Actions will automatically create a build for your branch at time of PR creation, and will also create a build/test for each commit you created on your source branch after PR creation.
+- Alternatively, you may include `[workflow-trigger]` anywhere in a commit message to your source branch to have the GitHub Actions build & test script run on your source branch without having a PR around to automatically test it. 
+- If you would like to manually run or re-run a workflow script, please visit the "Actions" tab's workflow dispatch area.
 
 ### Git Bash App
  - If you are a Windows OS user working with Git Bash App, always run the command `chcp.com 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
