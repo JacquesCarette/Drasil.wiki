@@ -7,32 +7,32 @@ We're looking to expand this page to be a useful guide for all contributors.
 If you have any requests or suggestions, please contact us.
 
 ### Table of Contents
-1. [Getting Started](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#getting-started)
+1. [Getting Started](#getting-started)
    - Haskell Installation/Setup Instructions + Tutorial
-2. [Haskell](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#haskell)
+2. [Haskell](#haskell)
    - GitHub Branching and Pull Requests Info
-3. [Important Notes (Windows Users read this!)](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#important-notes-windows-users-read-this)
-4. [GitHub](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#github)
+3. [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
+4. [GitHub](#github)
    - GitHub Branching and Pull Requests Info
-5. [Git Bash App](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#git-bash-app)
+5. [Git Bash App](#git-bash-app)
    - note for Windows users
-6. [Issue Tracking](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issue-tracking)
+6. [Issue Tracking](#issue-tracking)
    - Issue Tracking Specifics
-7. [Coding Style](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#coding-style)
+7. [Coding Style](#coding-style)
    - Preferred Coding Style Specifics for Contributions
-8. [Make and Drasil Packages](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#make-and-drasil-packages)
+8. [Make and Drasil Packages](#make-and-drasil-packages)
    - Make and Drasil Package Specifics
-9. [Desired Workflow](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#desired-workflow)
+9. [Desired Workflow](#desired-workflow)
    - Desired Workflow Specifics
-10. [Issue/Error Fixes](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#issueerror-fixes)
+10. [Issue/Error Fixes](#issueerror-fixes)
     - see this for common error fixes
-11. [LaTeX](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#latex)
+11. [LaTeX](#latex)
     - Latex Installation/Setup Instructions + Tutorials + Free Online Editor
-12. [Papers and Other Reads](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#papers-and-other-reads)
+12. [Papers and Other Reads](#papers-and-other-reads)
     - texts related to the Drasil framework
 
 ### Getting Started
-- follow the Quick Start instructions given in the [Readme.md file](https://github.com/JacquesCarette/Drasil/blob/master/README.md)
+- follow the README's [Quick Start](https://github.com/JacquesCarette/Drasil#quick-start) instructions
 - take this [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to gauge your understanding of git and other Drasil-related topics (**highly recommended** for future contributors)
    - use this to help determine your potential areas of improvement in the skills and knowledge needed for working with the software development infrastructure around Drasil
 
@@ -69,6 +69,9 @@ If you have any requests or suggestions, please contact us.
 - Commonly used GitHub commands: Below are some of the github commands you will often use while working on Drasil
   - `git push --set-upstream origin <new branch name>` : This is used to push your local branch if a corresponding branch does not already exist on the upstream repo.
   - `git reset --hard origin/master` : If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
+
+#### GitHub Actions / Builds & Tests
+We use GitHub Actions as a means of testing PRs to ensure that changes do not break our stable `master` branch. When you create a PR, GitHub Actions will automatically create a build for your branch at time of PR creation, and will also create a build/test for each commit you created on your source branch after PR creation. Alternatively, you may include `[workflow-trigger]` anywhere in a commit message to your source branch to have the GitHub Actions build & test script run on your source branch without having a PR around to automatically test it. Additionally, if you would like to manually run or re-run a workflow script, please visit the "Actions" tab's workflow dispatch area.
 
 ### Git Bash App
  - If you are a Windows OS user working with Git Bash App, always run the command `chcp.com 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
