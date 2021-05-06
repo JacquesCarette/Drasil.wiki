@@ -2,7 +2,7 @@
 
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
-3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newtonís law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
+3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton‚Äôs law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests for your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
 5.In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
 6. Haddock documentation for Drasil can be found here: https://jacquescarette.github.io/Drasil/#haskDoc
@@ -45,7 +45,7 @@ After all installation tasks and forking is completed and you are able to run ex
 
 ** sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
 
-## Letís get started
+## Let‚Äôs get started
 
 
 ## Adding a new user and creating project sub-folder from template folder
@@ -54,7 +54,7 @@ After all installation tasks and forking is completed and you are able to run ex
 
 2. Create a new sub-folder for your project - Navigate to \code\drasil-example\Drasil.
 
-3. Make a copy of template folder in the same folder and rename to your project name. Make sure you give your project an intuitive name. Double Pendulum can use DblPendulum, Projectile = Projectile, solar Water Heating System = SWHS etc. (note ñ project name should be one word, no spaces).
+3. Make a copy of template folder in the same folder and rename to your project name. Make sure you give your project an intuitive name. Double Pendulum can use DblPendulum, Projectile = Projectile, solar Water Heating System = SWHS etc. (note ‚Äì project name should be one word, no spaces).
 
 4. Import module Data.Drasil.People into Body.hs. This is the file where you added your name. This will be used to include your name as an author on your generated SRS document. E.g import Data.Drasil.People (Brenda)
 
@@ -63,7 +63,7 @@ After all installation tasks and forking is completed and you are able to run ex
 6. Create a new file in your project folder Concepts.hs and define your software system. E.g.
 ![image](https://user-images.githubusercontent.com/43192745/93569122-23706800-f95f-11ea-971b-6dde1d76fadc.png)
 
-7. In body.hs, start constructing your chunk data base in SymbMap (TermMap)function by adding your program name e.g  (nw  ìyour software nameî). Make sure the parameter you are adding here tallies with the value of _sys in SystemInformation in body.hs
+7. In body.hs, start constructing your chunk data base in SymbMap (TermMap)function by adding your program name e.g  (nw  ‚Äúyour software name‚Äù). Make sure the parameter you are adding here tallies with the value of _sys in SystemInformation in body.hs
 
 8. Now you are ready to start constructing your SRS
 
@@ -86,36 +86,41 @@ _sys = (name of your software system e.g dblpendulum)
 
 ## Creating sections in your SRS template within Body.hs
 
-1. Start constructing your chunk database i.e SymbMap function ñ As you build sections of your SRS, you will be required to build the symbMap constructor. 
-2. Add ënw programí in the second argument of SymbMap, and import the module where the combinator ëprogramí is defined i.e Data.Drasil.Concepts.Software (program)
+1. Start constructing your chunk database i.e SymbMap function ‚Äì As you build sections of your SRS, you will be required to build the symbMap constructor. 
+2. Add ‚Äònw program‚Äô in the second argument of SymbMap, and import the module where the combinator ‚Äòprogram‚Äô is defined i.e Data.Drasil.Concepts.Software (program)
 
    
 ## Update cabal
 The. cabal file contains some information about your project, including all the modules used in your project. The information in. cabal is needed to actually build your project and connect all the packages included. As you add more modules to you project folder, you will need to update .cabal.
 
-1. Navigate to Ö\code\drasil-example\drasil-example.cabal"
+1. Navigate to ‚Ä¶\code\drasil-example\drasil-example.cabal"
 2. Add Concept.hs file (use the same format as existing records as a guideline). 
 
 
-## Build your Project ñ run ëmakeí
+## Build your Project ‚Äì run ‚Äòmake‚Äô
 1. Navigate to code\MakeFile, add your project to the list of other example projects and modify as applicable.
 2. Navigate to the code folder from git bash or your command prompt to build your project
-3. Run ëmakeí to build your project.
-4. Navigate to your project folder in ëbuildí to view your output files
+3. Run ‚Äòmake‚Äô to build your project.
+4. Navigate to your project folder in ‚Äòbuild‚Äô to view your output files
 5. When you build your project, a .tex version of your SRS document will be auto-generated in your SRS folder and the .html format will be auto-generated in the website folder.
 6. By now your .html SRS file should show a blank SRS document.
 7. After the build operation is completed, check the output of your SRS in the .html file. A cascading style sheet is also autogenerated in the same folder. 
 
 ## Updating Stable folder in \code\Stable\
 ** You might have to update stable for all the other examples if you get an error differences between generated output and stable for other example. Subsequently, you need to update stable for your own project only.
-1. Make a copy of your project folder from \Drasil\code\build\îxxxxî
+1. Make a copy of your project folder from \Drasil\code\build\‚Äùxxxx‚Äù
  Paste in Drasil\code\stable to create a folder for your project. Ensure that the versions in stable matches build when pushing your project to your remote repository.
 
 2. Rename you folder with your _sys information from SI constructor in Body.hs  
 3. Update .html and .tex files (copy and replace) only.
-4. When you build your project, and it says ì- GENERATED OUTPUT MATCHES STABLE VERSION î, then stable is up to date, no need to update. 
+4. When you build your project, and it says ‚Äú- GENERATED OUTPUT MATCHES STABLE VERSION ‚Äù, then stable is up to date, no need to update. 
 ![image](https://user-images.githubusercontent.com/43192745/93874822-f0e9a680-fca1-11ea-88ca-3e723d652634.png)
-  
+
+### GitHub Actions / Builds & Tests
+If you'd like to test your new project against the existing build scripts, please feel free to include `[workflow-trigger]` in a commit message when pushing your work to automatically trigger the GitHub Actions Drasil workflow to run on your branch. Alternatively, if you are working in a branch that already has a PR attached to it, it will automatically build and test without the `[workflow-trigger]` in your commit message.
+
+For more information about our usage of GitHub Actions, please see our [Contributer's Guide documentation](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#github-actions--builds--tests).
+
 ## Logging
 
 A log file will be auto-generated for your project after every build:
@@ -137,9 +142,9 @@ A log file will be auto-generated for your project after every build:
 
              [ TUnits       #Adds table of units subsection
 
-      , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits] ñ #Adds table of symbols with contents and specified      		    rules e.g ordering content of table, bolden vectors   	          symbols, adds purpose 
+      , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits] ‚Äì #Adds table of symbols with contents and specified      		    rules e.g ordering content of table, bolden vectors   	          symbols, adds purpose 
 
-      , TAandA ñ #Adds table of abbreviation and acronym subsection
+      , TAandA ‚Äì #Adds table of abbreviation and acronym subsection
 ],
 The sample screenshoot to add the above section
 ![image](https://user-images.githubusercontent.com/43192745/95074164-13d17d00-06dc-11eb-959b-69b092ef2e94.png)
@@ -153,31 +158,31 @@ import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivati
 9. At this point build your code and see what you got. You should see the sections in point 6 above displayed in your SRS.
 
 ## Adding more sections in SRS Body - Introduction
-You can add the ëIntroductioní section and related sub-sections into Body.hs. The SRS section builder is defined in this module: 
+You can add the ‚ÄòIntroduction‚Äô section and related sub-sections into Body.hs. The SRS section builder is defined in this module: 
 
 \code\drasil-docLang\Drasil\DocLang\SRS.hs"
 
 1. Start a new section after the block in pt 6. 
 2. Add introduction section to your project e.g for Introduction section add:
 IntroSec $
-    IntroProg #justification (phrase dblpendulum) ñ This line introduces the system you want to build. ëjustificationí is a constructor that needs to be defined in body.hs to hold the content of introduction preamble.
-      [IScope scope], # This line adds the ëscope of requirementsí section to SRS. You will need to define a constructor for scope in Body.hs with type ëSentenceí. 
+    IntroProg #justification (phrase dblpendulum) ‚Äì This line introduces the system you want to build. ‚Äòjustification‚Äô is a constructor that needs to be defined in body.hs to hold the content of introduction preamble.
+      [IScope scope], # This line adds the ‚Äòscope of requirements‚Äô section to SRS. You will need to define a constructor for scope in Body.hs with type ‚ÄòSentence‚Äô. 
 3. scope :: Sentence
 scope = foldlSent [S "dblpendulum is the subject" +:+. S "dblpendulum is the focus", phrase dblpendulum]
-4. Other sub-sections similar to scope in pt 3 can also be included e.g ëPurposeí, just make sure that you add to import and SymbMap as required.
+4. Other sub-sections similar to scope in pt 3 can also be included e.g ‚ÄòPurpose‚Äô, just make sure that you add to import and SymbMap as required.
 Sample section added for Projectile project:
 ![image](https://user-images.githubusercontent.com/43192745/94777309-45bbaa00-0391-11eb-8db4-7783dc95cc92.png)
-5. Since we added a scope section, you will need to include the constructor name in the chunk database. ëscopeí is defined in ëdocconí constructor in Ö\drasil-data\Data\Drasil\Concepts\Documentation. 
+5. Since we added a scope section, you will need to include the constructor name in the chunk database. ‚Äòscope‚Äô is defined in ‚Äòdoccon‚Äô constructor in ‚Ä¶\drasil-data\Data\Drasil\Concepts\Documentation. 
 
 ![image](https://user-images.githubusercontent.com/43192745/94777925-4acd2900-0392-11eb-8dbe-85caf641fd05.png)
-6. In the 3rd argument of symbMap add doccon and docconí
-(nw ìyour software package nameî : [nw program] ++ map nw doccon ++ map nw docconí)
+6. In the 3rd argument of symbMap add doccon and doccon‚Äô
+(nw ‚Äúyour software package name‚Äù : [nw program] ++ map nw doccon ++ map nw doccon‚Äô)
 7. You may choose to build your program every so often so as to keep track of errors easily
 
 
-## Adding more sections ñ Add ëSpecific System Descriptioní(SSD)Section
+## Adding more sections ‚Äì Add ‚ÄòSpecific System Description‚Äô(SSD)Section
   
-1. Before you add the SSD section, you will need to define the following parameters in body.hs using ëSentenceí types:
+1. Before you add the SSD section, you will need to define the following parameters in body.hs using ‚ÄòSentence‚Äô types:
 
 a) prob: to define the problem to be solved by the system
 
@@ -194,7 +199,7 @@ c) physSystParts: This is used to describe the physical parts of the system you 
 
 - Add Figures.hs to your import list in Body.hs
 
-3. Add SSD section and subsections to Body.hs ñ see excerpt from a sample project below
+3. Add SSD section and subsections to Body.hs ‚Äì see excerpt from a sample project below
 ![image](https://user-images.githubusercontent.com/43192745/92657507-f66ae800-f2c2-11ea-8e51-916451be0e62.png)
 
 
@@ -205,11 +210,11 @@ c) physSystParts: This is used to describe the physical parts of the system you 
 2. The goalsInput function defines the preamble of your goal statement.
 3. You can define goalsInput function in body.hs or in your Goals module.
 4. Create a new module Goals.hs in your working folder.
-5. You will require ëgoalStmtDomí concept from Data.Drasil.Concepts.Documentation to be added to your import list in your Goals.hs module. You will use this function in defining your actual goal statement. E.g. 
+5. You will require ‚ÄògoalStmtDom‚Äô concept from Data.Drasil.Concepts.Documentation to be added to your import list in your Goals.hs module. You will use this function in defining your actual goal statement. E.g. 
 
 ![image](https://user-images.githubusercontent.com/43192745/96008019-1e42f380-0e0d-11eb-8e1a-000bdd3d077e.png)
 
-6. Define your goal statement using ëConceptInstanceí type
+6. Define your goal statement using ‚ÄòConceptInstance‚Äô type
 7. Add your module to the import list in Body.hs to display your Goal statement section and update SymbMap as required.
 8. Add goals to your symbMap or to ConcInc in point # 10 of the next section (Assumptions section)
 9. Add all other required parameters to your import list.
@@ -217,31 +222,31 @@ c) physSystParts: This is used to describe the physical parts of the system you 
 
 ## Adding Assumptions Section
 
-1. Declare assumption section ñ Add ìAssumptionî section to makeSRS function in Body.hs.
-2. Create a new module ìAssumptions.hsî and define the functions for your assumptions.
+1. Declare assumption section ‚Äì Add ‚ÄúAssumption‚Äù section to makeSRS function in Body.hs.
+2. Create a new module ‚ÄúAssumptions.hs‚Äù and define the functions for your assumptions.
 3. Determine and define your assumption functions in your assumption module e.g.
 
 ![image](https://user-images.githubusercontent.com/43192745/95663720-7d53f000-0b0f-11eb-9709-f2fa50be0341.png)
 
-4. Define ëAssumptioní with ConceptInstance type.
+4. Define ‚ÄòAssumption‚Äô with ConceptInstance type.
 5. Use assumpDom keyword and the definition of your assumptions.
-6. ëassumpDomí gives a UID to all the assumptions defined.
+6. ‚ÄòassumpDom‚Äô gives a UID to all the assumptions defined.
 7. Plug your module into code\drasil-example\drasil-example.cabal
 8. Remember to import the required modules into Assumptions.hs including:
   ** import Data.Drasil.Concepts.Documentation (assumpDom)
 9. Import Assumption module into Body.hs. 
-10. To create a section for assumption in body.hs, add assumption to SymbMap. (An efficient way to do this is to create a function that will hold the assumption and other sections of the SRS).Add concIns to SymbMap ësectioní constructor in Body.hs
+10. To create a section for assumption in body.hs, add assumption to SymbMap. (An efficient way to do this is to create a function that will hold the assumption and other sections of the SRS).Add concIns to SymbMap ‚Äòsection‚Äô constructor in Body.hs
 
 ![image](https://user-images.githubusercontent.com/43192745/95671244-74403e80-0b62-11eb-9c03-168497ec0bfb.png)
 
 Note: As you continue to build your srs, you will add more arguements to concIns
-11. Run ìmakeî to build your program.
+11. Run ‚Äúmake‚Äù to build your program.
 
-**Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your refby field where applicable. It will also be use for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use ëmakeRef2Sí to refer to elements in your project
+**Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your refby field where applicable. It will also be use for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use ‚ÄòmakeRef2S‚Äô to refer to elements in your project
 ## Adding Theoretical Models section.
 
 1. Declare the TM section in SRSDecl 
-2. Define the components to be used in construction of TM (e.g Symbol, Units, DefiningEquation) by adding an argument to define these variables. See screen shot below. Use Type ëFieldsí
+2. Define the components to be used in construction of TM (e.g Symbol, Units, DefiningEquation) by adding an argument to define these variables. See screen shot below. Use Type ‚ÄòFields‚Äô
 
 ![image](https://user-images.githubusercontent.com/43192745/95670996-f8dd8d80-0b5f-11eb-8a36-9961e48e0376.png)
 
@@ -251,7 +256,7 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 
 4. Create a new TMods.hs in your project folder. 
 5. Where applicable, reuse theories from module Data.Drasil.Theories.
-6. You can also define your ëTheoriesí specific to your project following the same format in \code\drasil-data\Data\Drasil\Theories\Physics.hs" 
+6. You can also define your ‚ÄòTheories‚Äô specific to your project following the same format in \code\drasil-data\Data\Drasil\Theories\Physics.hs" 
 7. Add tMods to symbMap
 8. If you have any references for your theoretical models, add a References.hs file to your working folder. See example projects for sample reference module.
 9. Import the necessary modules
@@ -259,7 +264,7 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 11. Build your project.
 
 ## Adding General Definition section
-**General Definitions would usually include derivations of the equations. This is already included in the general definitionís constructor.
+**General Definitions would usually include derivations of the equations. This is already included in the general definition‚Äôs constructor.
 ** You will be able to build your derivation equation and sentences and weave then together.
 ** \drasil-theory\Theory\Drasil contains the constructors that will be used for constructing your General Definitions.
 ** gd and gdNoRefs (No references) are the 2 constructors used for defining General definitions
@@ -274,7 +279,7 @@ Note: As you continue to build your srs, you will add more arguements to concIns
 7. You might need to add another module Unitals.hs. You will need to define some concepts, parameters, functions or variables locally in Unitals.hs to be used specifically for your projects. These in GenDefs module and other modules.(see example projects unital files. Unitals.hs will also be used to define.
 8. Define functions for your derivations sentences and equations.
 9. Add descriptions to your derivation functions and equations
-10. You can use the ëweaveí function to connect your derivation sentences and equations to generate your derivation section for each item.
+10. You can use the ‚Äòweave‚Äô function to connect your derivation sentences and equations to generate your derivation section for each item.
 
 ![image](https://user-images.githubusercontent.com/43192745/99892032-6f30dd80-2c3e-11eb-8dc6-d05aaa8be2a1.png)
  
@@ -286,7 +291,7 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 **Inputs: is used to define all the input variable parameters and similarly outputs. Symbols will then be added to your symbMap in body.hs. See sample below:
 
 ![image](https://user-images.githubusercontent.com/43192745/96745203-de8f8500-1393-11eb-9290-0b191ecab950.png)
-10. Add ëmap nw symbolsí to useDB and symbMap functions in body.hs to display all unit symbols.
+10. Add ‚Äòmap nw symbols‚Äô to useDB and symbMap functions in body.hs to display all unit symbols.
 11. Import all the required modules
 12. Build your project with make or the executable name in cabal e.g make diff_dblpendulum for DblPendulum project
 
@@ -331,13 +336,13 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 ![image](https://user-images.githubusercontent.com/43192745/99345924-6ff1fa00-2861-11eb-8e35-d2e593ba4a03.png)
 
 9. Declare your IM constructor and the IM relational concept see blue arrow.
-10. Define your input and output constraints ñ see red arrow above ñ Ensure that your input and output constraints are already declared or defined in your Unitals.hs
-11. Your IMs should have derivations, declare the derivation function name ñ see white arrow
-12. Declare a reference name for your IM function ñ see yellow arrow
-13. You can declare a list of functions for adding notes to your IM where applicable ñ see green arrow.
+10. Define your input and output constraints ‚Äì see red arrow above ‚Äì Ensure that your input and output constraints are already declared or defined in your Unitals.hs
+11. Your IMs should have derivations, declare the derivation function name ‚Äì see white arrow
+12. Declare a reference name for your IM function ‚Äì see yellow arrow
+13. You can declare a list of functions for adding notes to your IM where applicable ‚Äì see green arrow.
 14. Define your RelationalConcept by defining the equation of your IM and define a label for your IM (blue arrow below) E.g 
 ![image](https://user-images.githubusercontent.com/43192745/99355236-ec8ed380-2875-11eb-89fd-717e547a9f65.png)
-15. Define functions for your derivation, declared in pt. 11 above (you will need the ëweaveí function to combine derivation sentences and equations)- see example projects.
+15. Define functions for your derivation, declared in pt. 11 above (you will need the ‚Äòweave‚Äô function to combine derivation sentences and equations)- see example projects.
 **sample
 ![image](https://user-images.githubusercontent.com/43192745/99359127-8f4a5080-287c-11eb-8ff6-5a818f1bc8a0.png)
 
@@ -357,7 +362,7 @@ e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f188
 2. Update _constraints = inConstraints in Body.hs
 3. Define the functions inConstraints and outConstraints in Unitals.hs. These functions represent constraints of your input and output parameters.
 **Declare constraints using ConstrConcept type
-** You can use constructors like constrainedí, constrainedNRV, etc. to construct your table of constraints. See example projects for reference.
+** You can use constructors like constrained‚Äô, constrainedNRV, etc. to construct your table of constraints. See example projects for reference.
 4. Add all the required imports
 5. Add all the required parameter to your chunk database in body.hs
 
@@ -453,7 +458,7 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [
 
 
 ##Modify Main.hs
-1. Navigate to \code\drasil-example\<project example, you want to mirror either GlassBR or NoPCMís Main.hs
+1. Navigate to \code\drasil-example\<project example, you want to mirror either GlassBR or NoPCM‚Äôs Main.hs
 2. Copy the content of Main.hs file and paste in your Main.hs project file. Keep in mind there are some elements in the file that you already have in you your main.hs file, so carefully delete duplicated or unwanted texts and modify other texts to suit your project.
 3. Begin by modifying your design choices: see https://macsphere.mcmaster.ca/handle/11375/25542 (chapter 6) for information
 4. Update your import list as required e.g
@@ -464,6 +469,6 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [
 
 ![image](https://user-images.githubusercontent.com/43192745/100122877-edac9b80-2e47-11eb-9d97-452ab990f641.png)
 
-10. Run ëmakeí
+10. Run ‚Äòmake‚Äô
 11. Your build folder should contain a src folder
 
