@@ -10,25 +10,23 @@ If you have any requests or suggestions, please contact us.
 1. [Getting Started](#getting-started)
    - Haskell Installation/Setup Instructions + Tutorial
 2. [Haskell](#haskell)
-   - GitHub Branching and Pull Requests Info
 3. [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
+   - Information on Git Bash App
 4. [GitHub](#github)
    - GitHub Branching and Pull Requests Info
-5. [Git Bash App](#git-bash-app)
-   - note for Windows users
-6. [Issue Tracking](#issue-tracking)
+5. [Issue Tracking](#issue-tracking)
    - Issue Tracking Specifics
-7. [Coding Style](#coding-style)
+6. [Coding Style](#coding-style)
    - Preferred Coding Style Specifics for Contributions
-8. [Make and Drasil Packages](#make-and-drasil-packages)
+7. [Make and Drasil Packages](#make-and-drasil-packages)
    - Make and Drasil Package Specifics
-9. [Desired Workflow](#desired-workflow)
+8. [Desired Workflow](#desired-workflow)
    - Desired Workflow Specifics
-10. [Issue/Error Fixes](#issueerror-fixes)
+9. [Issue/Error Fixes](#issueerror-fixes)
     - see this for common error fixes
-11. [LaTeX](#latex)
+10. [LaTeX](#latex)
     - Latex Installation/Setup Instructions + Tutorials + Free Online Editor
-12. [Papers and Other Reads](#papers-and-other-reads)
+11. [Papers and Other Reads](#papers-and-other-reads)
     - texts related to the Drasil framework
 
 ### Getting Started
@@ -42,8 +40,7 @@ If you have any requests or suggestions, please contact us.
 - Lensing is used throughout Drasil, and since it is a very new and complex, the following link provides a great summary of the subject: [Basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing)
 
 ### Important Notes (Windows Users read this!)
-- if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash
-- see section [Git Bash App](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#git-bash-app) (below) for further clarification
+- if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
 
 ### GitHub
 - [Cherry-picking](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit)
@@ -77,9 +74,6 @@ We use GitHub Actions as a means of testing PRs to ensure that changes do not br
 - Alternatively, you may include `[workflow-trigger]` anywhere in a commit message to your source branch to have the GitHub Actions build & test script run on your source branch without having a PR around to automatically test it. 
 - If you would like to manually run or re-run a workflow script, please visit the "Actions" tab's workflow dispatch area.
 - Workflow runs are logged under the "Actions" tab. You may view your workflow run logs there for information about why your build succeeded/failed. These workflow runs will also be noted next to your commits in commit histories on GitHub and on related PRs.
-
-### Git Bash App
- - If you are a Windows OS user working with Git Bash App, always run the command `chcp.com 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
 
 ### Issue Tracking
 - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
