@@ -1,8 +1,15 @@
+# Drasil
 Welcome to the Drasil wiki!
+
+## Getting Started with Drasil
+If you're looking to contribute to Drasil, please have a look at the [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
+
+## Building with Drasil
+If you're looking to build your project with Drasil, please have a look at the [Creating Your Project in Drasil Guide](https://github.com/JacquesCarette/Drasil/wiki/Creating-Your-Project-in-Drasil).
 
 At some point we should document the requirements for Drasil and its design.
 
-# Issues we would like to return to #
+## Issues we would like to return to #
 
 - Emphasis in text, likely for definitions: [#12](../issues/12) (and comments therein)
 - Generation code for integration/summation [#72](../issues/72).
