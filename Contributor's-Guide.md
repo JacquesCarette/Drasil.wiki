@@ -156,24 +156,6 @@ var = "Hello"
        ```
        - running these commands should make your current branch up-to-date with the master branch
 
-### Updating "stable"
-Stable files should not be tampered with, and so normally pull requests should not break stable logs unless the Issue it resolves requires you to. (stable logs should not change unless specifically intended to do so). This discusses how to go about fixing broken stable logs.
-
-* How to find problems in the logs: ***
-
-       1. Run `make` in your terminal.
-
-       2. Look for; `diff --strip-trailing-cr -r -X ../.gitignore -x '*.txt' stable/<FileName> build/<FileName>/ > "logs/FileName"`
-
-       3. Click on the log files and non-empty files will show you were there are any discrepancies between the stable & build files.
-
-* When edits are made in the generated documented the "stable" folder must also be updated to match the build files, this can be done in a number of ways: ***
-
-       - Copy and paste a specific build file (the one the logs showed there was a problem in) into the stable folder to replace the file. 
-        (Recommended).
-
-       - Copy and paste the entire build folder to create a new stable folder.
-
         
 ### LaTeX
 - [Install LaTex](https://www.latex-project.org/get/)
