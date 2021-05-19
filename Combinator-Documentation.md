@@ -3,7 +3,7 @@ The purpose of this page is to help users and contributors easily see the combin
 * [Level 1: `Sentence` level](#sentence-level-Combinators). These combinators can only be used to join two `Sentences`, and they do not hold any semantic meaning usable by Drasil. In other words, they are only surface level combinators and are unable to produce a sophisticated idea from two simpler ideas. When joining concepts, these should only be used when the relationship between the phrases is unable to be expressed with any higher-level combinators.
 * [Level 2: `NounPhrase` level](#nounPhrase-level-Combinators). The combinators listed here are better than `Sentence`-level combinators as they can hold information about pluralization and capitalization rules. As a result, Drasil can utilize these combinators in more powerful ways because it can know the rules that govern how an applied `Sentence` should look. Because of the nature of the `NP` type (having the ability to hold knowledge of singular, plural, capital, and title cases), these combinators can easily replace many `Sentence`-level combinators and give Drasil more knowledge when recording information.
 * [Level 3: `NamedIdea` or conceptual level](#concept-level-Combinators). These combinators are similar to the `NounPhrase` combinators, except they are able to hold the semantic meaning of the combinator. These represent a new idea that is built upon multiple simpler ideas, allowing Drasil to grow its knowledge of such ideas. The combinators at this level are ideal and practical for use in Drasil, but they are more difficult to implement. One must be able to see the underlying patterns that are within English, and then apply them using these combinators. For example, something like the `ofThe` combinator will allow us to contain the knowledge that the first idea is a unique attribute of the second idea.
-* Level 4: Things above `NamedIdeas` that are amenable to joining. This is ideal and something to aim for, but a little too early to start incorporating consistently.
+* [Level 4: Things above `NamedIdeas` that are amenable to joining](#higher-level-Combinators). This is ideal and something to aim for, but a little too early to start incorporating consistently.
 
 ## Sentence-level Combinators
 Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator. (Subject to change: prepending `s` to combinator names)
@@ -73,4 +73,41 @@ Unusual combinators:
 - `andNP` (has a `'''` case that takes two functions for singular case and two for plural case)
 
 ## Concept-level Combinators
+These combinators take `NamedIdeas` and make a `NP` from them. Because of the variety of pluralization and capitalization, there are many variants of each combinator. Please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:and_) for more details and the specifics of each combinator. (Subject to change: Naming scheme with `'` and `_`)
+
+Common combinators:
+- `and_`
+- `and_'`
+- `andRT`
+- `for`
+- `for'`
+- `of_`
+- `of_'`
+- `of_''`
+- `of__`
+- `ofN_`
+- `ofA`
+- `ofA'`
+- `the`
+- `the'`
+- `the''`
+- `inThe'`
+- `with`
+- `ofThe'`
+- `the_ofThe''`
+
+## Higher-level combinators
+Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:compoundNC) for more information.
+
+`NamedIdea` and `NamedChunk` combinators (does not preserve abbreviations):
+- `compoundNC`
+- `compoundNC'`
+- `compoundNC''`
+- `compoundNC'''`
+- `compoundNCPl`
+- `compoundNCPlPh`
+
+## Notes
+Likely changes include: Removing `s`,`NP` naming convention.
+Future changes: Since we are revamping the current naming convention, perhaps we should give `'` and `_` a shorthand meaning and record that somewhere here for easy reference.
 
