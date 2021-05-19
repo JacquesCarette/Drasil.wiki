@@ -6,7 +6,7 @@ The purpose of this page is to help users and contributors easily see the combin
 * Level 4: Things above `NamedIdeas` that are amenable to joining. This is ideal and something to aim for, but a little too early to start incorporating consistently.
 
 ## Sentence-level Combinators
-Many of these combinators almost act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more detail.
+Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator.
 
 Combinators with "the":
 - `andThe`
