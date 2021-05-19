@@ -109,5 +109,6 @@ Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/
 
 ## Notes
 Likely changes include: Removing `s`,`NP` naming convention.
+
 Future changes: Since we are revamping the current naming convention, perhaps we should give `'` and `_` a shorthand meaning and record that somewhere here for easy reference.
 
