@@ -108,7 +108,15 @@ Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/
 - `compoundNCPlPh`
 
 ## Notes
-Likely changes include: Removing `s`,`NP` naming convention.
+Future changes include: 
+- Removing `s`,`NP` naming convention and allowing qualified imports to determine the different levels of combinators.
+- Change method for naming different Singular and Plural operators as follows: 
+    - `_` used for combinators that would otherwise clash with Haskell syntax
+    - Base combinators will default plural case to `singular t1, plural t2`
+    - append `S` and `P` to specify the plural case
+    - append `T` to specify title case
+    - append `Gen` for general case (no specified plural case)
 
-Future changes: Since we are revamping the current naming convention, perhaps we should give `'` and `_` a shorthand meaning and record that somewhere here for easy reference.
+
+
 
