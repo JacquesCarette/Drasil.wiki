@@ -5,6 +5,16 @@ The purpose of this page is to help users and contributors easily see the combin
 * [Level 3: `NamedIdea` or conceptual level](#concept-level-Combinators). These combinators are similar to the `NounPhrase` combinators, except they are able to hold the semantic meaning of the combinator. These represent a new idea that is built upon multiple simpler ideas, allowing Drasil to grow its knowledge of such ideas. The combinators at this level are ideal and practical for use in Drasil, but they are more difficult to implement. One must be able to see the underlying patterns that are within English, and then apply them using these combinators. For example, something like the `ofThe` combinator will allow us to contain the knowledge that the first idea is a unique attribute of the second idea.
 * [Level 4: Things above `NamedIdeas` that are amenable to joining](#higher-level-Combinators). This is ideal and something to aim for, but a little too early to start incorporating consistently.
 
+## Naming
+The setup for naming combinators is as follows:
+- An underscore (`_`) is used when a combinator name would otherwise clash with either Haskell's syntax or any other similarly named functions. Common uses include `of_`, `a_`, `and_`, etc. The only exceptions to this rule are the following combinators - `the_ofThe`, `the_ofGive`, and `the_isExpctToHvC`, which are named so because they append the word "the" in front of the first term.
+- An appended `C` denotes that the first word is capitalized (for `Sentence` types).
+- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases.
+- An appended `T` denotes combinators that are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition (for `NP` and `NamedIdea` types).
+- An appended `TT` denotes that the combinator is meant for use in titles (commonly used in making titles for `Sentence` types).
+- Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types).
+- Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types).
+
 ## Sentence-level Combinators
 Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator. (Subject to change: prepending `s` to combinator names)
 
