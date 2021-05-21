@@ -9,7 +9,7 @@ The purpose of this page is to help users and contributors easily see the combin
 The setup for naming combinators is as follows:
 - An underscore (`_`) is used when a combinator name would otherwise clash with either Haskell's syntax or any other similarly named functions. Common uses include `of_`, `a_`, `and_`, etc. The only exceptions to this rule are the following combinators - `the_ofThe`, `the_ofGive`, and `the_isExpctToHvC`, which are named so because they append the word "the" in front of the first term.
 - An appended `C` denotes that the first word is capitalized (for `Sentence` types). For example, the only difference between `the_ofThe` and `the_ofTheC` is that the first word will be capitalized (in this case, the first "The").
-- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
+- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. An appended `GenGen` takes functions for both singular and plural cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
 - An appended `T` denotes combinators that are meant for use in titles. All words are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition that determine the title case (for `NP` and `NamedIdea` types). For example, `forT` will capitalize both terms and insert the word "for" between them.
 - Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types). For example, the plural case of `forPS` makes the first word plural and the second word singular.
 - Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types). For example, the singular case of `forPSPP` makes the first term plural and the second term singular while the plural case becomes the plural of both terms.
@@ -36,101 +36,89 @@ Combinators with "the":
 - `toThe`
 - `ofThe`
 - `the_ofThe` (combines two `Sentences` with "of the" and prepends "the" to them)
-- `the_ofThe'` (combines two `Sentences` with "of the" and prepends capitalized "The" to them)
 
 Common combinators (without "the"):
-- `sOf`
-- `sOfA`
-- `sOr`
-- `sAnd`
-- `sAre`
-- `sIn`
-- `sIs`
-- `sFor`
+- `of_`
+- `ofA`
+- `or_`
+- `and_`
+- `are`
+- `in_`
+- `is`
+- `for`
 - `andIts`
 
 Uncommon combinators:
-- `isExpctToHv` (prepends "the" before combining with "is expected to have")
-- `ofGiv` (prepends "the" before combining with "of a given")
-- `ofGiv'` (prepends capitalized "The" before combining with "of a given")
-- `sVersus`
+- `the_isExpctToHvC` (prepends "The" before combining with "is expected to have")
+- `the_ofGiv` (prepends "the" before combining with "of a given")
+- `versus`
 - `denotes` (inserts "denotes the")
 - `wrt` (inserts "with respect to")
 - `defnAs` (inserts "defined as")
 
 Unusual combinators:
-- `sFor'` (titleizes and combines two `NamedIdeas` into a `Sentence` using "for")
-- `sFor''` (titleizes and takes two functions to apply to `NamedIdeas` before combining into a `Sentence` using "for")
-- `forTT` (titleizes and pluralizes first `NamedIdea` before combining into a `Sentence` using "for")
-- `forTT'` (titleizes and pluralizes both `NamedIdeas` before combining into a `Sentence` using "for")
+- `forT` (titleizes and combines two `NamedIdeas` into a `Sentence` using "for")
+- `forGen` (titleizes and takes two functions to apply to `NamedIdeas` before combining into a `Sentence` using "for")
+- `forTPS` (titleizes and pluralizes first `NamedIdea` before combining into a `Sentence` using "for")
+- `forTPP` (titleizes and pluralizes both `NamedIdeas` before combining into a `Sentence` using "for")
 
 ## NounPhrase-level Combinators
 These combinators have many variations, as pluralization and capitalization rules may vary greatly between different use cases. Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:insertStringNP) for more details and the specifics of each combinator. (Subject to change: Naming convention appending NP to the end of the combinator name)
 
 Generalized combinators (mostly used as helpers for other combinators but can still be used for a custom combinator):
-- `insertStringNP` (inserts a given `String` into two `NPs`. Plural case pluralizes second term.)
-- `insertSentNP` (inserts a given `Sentence` into two `NPs`. Plural case pluralizes second term.)
-- `prependStringNP` (prepends a given `String` to a `NP`)
-- `prependSentNP (prepends a given `Sentence` to a `NP`)
+- `insertString` (inserts a given `String` into two `NPs`. Plural case pluralizes second term.)
+- `insertSent` (inserts a given `Sentence` into two `NPs`. Plural case pluralizes second term.)
+- `prependString` (prepends a given `String` to a `NP`)
+- `prependSent` (prepends a given `Sentence` to a `NP`)
 
 Article combinators (the, a):
-- `theNP`
-- `theNP'` (accepts a function to determine plural case)
-- `aNP`
-- `aNP'` (accepts a function to determine plural case)
+- `the`
+- `theGen` (accepts a function to determine plural case)
+- `a_`
+- `a_Gen` (accepts a function to determine plural case)
 
 Common combinators (appending a `'` means plural case pluralizes first term. Appending `''` means plural case accepts two functions.):
-- `ofTheNP`
-- `inTheNP`
-- `the_ofTheNP`
-- `forNP`
-- `ofNP`
-- `andNP`
+- `ofThe`
+- `inThe`
+- `the_ofThe`
+- `for`
+- `of_`
+- `and_`
 
 Unusual combinators:
-- `withNP` (no `'` or `''` case)
-- `ofNP` (has a `'''` case that takes two functions for singular case and two for plural case)
-- `andNP` (has a `'''` case that takes two functions for singular case and two for plural case)
+- `with` (no special plural or general case)
+- `of_GenGen` (accepts functions for both singular and plural cases)
+- `and_GenGen` (accepts functions for both singular and plural cases)
 
 ## Concept-level Combinators
 These combinators take `NamedIdeas` and make a `NP` from them. Because of the variety of pluralization and capitalization, there are many variants of each combinator. Please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:and_) for more details and the specifics of each combinator. (Subject to change: Naming scheme with `'` and `_`)
 
 Common combinators:
 - `and_`
-- `and_'`
-- `andRT`
 - `for`
-- `for'`
 - `of_`
-- `of_'`
-- `of_''`
-- `of__`
-- `ofN_`
 - `ofA`
-- `ofA'`
 - `the`
-- `the'`
-- `the''`
-- `inThe'`
+- `inThe`
 - `with`
-- `ofThe'`
-- `the_ofThe''`
+- `ofThe`
+- `the_ofThe`
 
 ## Higher-level combinators
 Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:compoundNC) for more information.
 
 `NamedIdea` and `NamedChunk` combinators (does not preserve abbreviations):
 - `compoundNC`
-- `compoundNC'`
-- `compoundNC''`
-- `compoundNC'''`
-- `compoundNCPl`
-- `compoundNCPlPh`
+- `compoundNCPP`
+- `compoundNCGen`
+- `compoundNCPS`
+- `compoundNCGenP` (takes only one function for the first term)
+- `compoundNCPSPP`
 
 ## Notes
 Future changes include: 
-- Removing `s`,`NP` naming convention and allowing qualified imports to determine the different levels of combinators.
-- Change method for naming different Singular and Plural operators as follows: 
+- [ ] Removing `s`,`NP` naming convention and allowing qualified imports to determine the different levels of combinators.
+- [ ] Change method for naming different Singular and Plural operators as follows: 
     - `_` used for combinators that would otherwise clash with Haskell syntax
     - Base combinators will default plural case to `singular t1, plural t2`
     - append `S` and `P` to specify the plural case
