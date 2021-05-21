@@ -8,9 +8,9 @@ The purpose of this page is to help users and contributors easily see the combin
 ## Naming
 The setup for naming combinators is as follows:
 - An underscore (`_`) is used when a combinator name would otherwise clash with either Haskell's syntax or any other similarly named functions. Common uses include `of_`, `a_`, `and_`, etc. The only exceptions to this rule are the following combinators - `the_ofThe`, `the_ofGive`, and `the_isExpctToHvC`, which are named so because they append the word "the" in front of the first term.
-- An appended `C` denotes that the first word is capitalized (for `Sentence` types).
-- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases.
-- An appended `T` denotes combinators that are meant for use in titles. They are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition (for `NP` and `NamedIdea` types).
+- An appended `C` denotes that the first word is capitalized (for `Sentence` types). For example, the only difference between `the_ofThe` and `the_ofTheC` is that the first word will be capitalized (in this case, the first "The").
+- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
+- An appended `T` denotes combinators that are meant for use in titles. They are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition (for `NP` and `NamedIdea` types). For example, `theT` will capitalize 
 - An appended `TT` denotes that the combinator is meant for use in titles and specifies that both the first and second terms will be capitalized (commonly used in making titles for `Sentence` types).
 - Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types).
 - Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types).
