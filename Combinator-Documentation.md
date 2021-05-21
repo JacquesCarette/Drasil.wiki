@@ -10,10 +10,20 @@ The setup for naming combinators is as follows:
 - An underscore (`_`) is used when a combinator name would otherwise clash with either Haskell's syntax or any other similarly named functions. Common uses include `of_`, `a_`, `and_`, etc. The only exceptions to this rule are the following combinators - `the_ofThe`, `the_ofGive`, and `the_isExpctToHvC`, which are named so because they append the word "the" in front of the first term.
 - An appended `C` denotes that the first word is capitalized (for `Sentence` types). For example, the only difference between `the_ofThe` and `the_ofTheC` is that the first word will be capitalized (in this case, the first "The").
 - An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
-- An appended `T` denotes combinators that are meant for use in titles. They are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition (for `NP` and `NamedIdea` types). For example, `theT` will capitalize 
-- An appended `TT` denotes that the combinator is meant for use in titles and specifies that both the first and second terms will be capitalized (commonly used in making titles for `Sentence` types).
-- Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types).
-- Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types).
+- An appended `T` denotes combinators that are meant for use in titles. All words are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition that determine the title case (for `NP` and `NamedIdea` types). For example, `forT` will capitalize both terms and insert the word "for" between them.
+- Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types). For example, the plural case of `forPS` makes the first word plural and the second word singular.
+- Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types). For example, the singular case of `forPSPP` makes the first term plural and the second term singular while the plural case becomes the plural of both terms.
+
+Here is an example with some of the different possible pseudo-combinations using `ofThe` and the phrase `"angle of the pendulum"`:
+| Combinator | Singular Case | Plural Case | Capital Case | Title Case|
+|---         |---            |---          |---           |---        |
+| `ofThe` | angle of the pendulum | angle of the pendulums | Angle of the pendulum | Angle of the Pendulum |
+| `ofThePS` | angle of the pendulum | angles of the pendulum | Angle of the pendulum | Angle of the Pendulum |
+| `ofTheSPPP` | angle of the pendulums | angles of the pendulums | Angle of the pendulums | Angle of the Pendulums |
+| `ofTheTPS` | angle of the pendulum | angles of the pendulum | Angles of the pendulum | Angles of the Pendulum |
+
+*** Note that these may not make sense in actual English, this is just an example to demonstrate notation. For more information, please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html).***
+
 
 ## Sentence-level Combinators
 Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator. (Subject to change: prepending `s` to combinator names)
