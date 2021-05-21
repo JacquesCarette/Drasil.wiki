@@ -24,6 +24,8 @@ Here is an example with some of the different possible pseudo-combinations using
 
 *** Note that these may not make sense in actual English, this is just an example to demonstrate notation. For more information, please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html).***
 
+## Note for Users
+When using these combinators, try to import the lower level modules as qualified. This way, when writing code, we may be deliberate about our choices and conscious of the level of combinator that is being used. This also allows for the naming scheme to work well; each level of combinator can follow the same rules without having to be named in different ways. `Sentence` level combinators should be imported as `S`, `NounPhrase` level as `NP`, and concepts may not be qualified. This also encourages the use of more concept-level combinators, as it makes the code cleaner and easier to read.
 
 ## Sentence-level Combinators
 Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator. (Subject to change: prepending `s` to combinator names)
