@@ -65,7 +65,7 @@ Unusual combinators:
 - `forTPP` (titleizes and pluralizes both `NamedIdeas` before combining into a `Sentence` using "for")
 
 ## NounPhrase-level Combinators
-These combinators have many variations, as pluralization and capitalization rules may vary greatly between different use cases. Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:insertStringNP) for more details and the specifics of each combinator. (Subject to change: Naming convention appending NP to the end of the combinator name)
+These combinators have many variations, as pluralization and capitalization rules may vary greatly between different use cases. Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-NounPhrase.html) for more details and the specifics of each combinator. (Subject to change: Naming convention appending NP to the end of the combinator name)
 
 Generalized combinators (mostly used as helpers for other combinators but can still be used for a custom combinator):
 - `insertString` (inserts a given `String` into two `NPs`. Plural case pluralizes second term.)
@@ -107,7 +107,7 @@ Common combinators:
 - `the_ofThe`
 
 ## Higher-level combinators
-Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil.html#v:compoundNC) for more information.
+Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Concepts.html) for more information.
 
 `NamedIdea` and `NamedChunk` combinators (does not preserve abbreviations):
 - `compoundNC`
