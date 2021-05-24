@@ -93,7 +93,7 @@ Unusual combinators:
 - `and_GenGen` (accepts functions for both singular and plural cases)
 
 ## Concept-level Combinators
-These combinators take `NamedIdeas` and make a `NP` from them. Because of the variety of pluralization and capitalization, there are many variants of each combinator. Please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Concepts.html#v:and_) for more details and the specifics of each combinator. (Subject to change: Naming scheme with `'` and `_`)
+These combinators take `NamedIdeas` and make a `NP` from them. Because of the variety of pluralization and capitalization, there are many variants of each combinator. Please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Concepts.html) for more details and the specifics of each combinator. (Subject to change: Naming scheme with `'` and `_`)
 
 Common combinators:
 - `and_`
