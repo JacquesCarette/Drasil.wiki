@@ -97,6 +97,8 @@ These combinators take `NamedIdeas` and make a `NP` from them. Because of the va
 
 Common combinators:
 - `and_`
+- `andIts`
+- `andThe`
 - `for`
 - `of_`
 - `ofA`
@@ -104,6 +106,7 @@ Common combinators:
 - `inThe`
 - `with`
 - `ofThe`
+- `inThe`
 - `the_ofThe`
 
 ## Higher-level combinators
@@ -116,6 +119,10 @@ Please see [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/
 - `compoundNCPS`
 - `compoundNCGenP` (takes only one function for the first term)
 - `compoundNCPSPP`
+
+Other `NP` and `NamedIdea` combinators (may be moved to Drasil.Language):
+- `combineNPNI`
+- `combineNINP`
 
 ## Notes
 Future changes include: 
