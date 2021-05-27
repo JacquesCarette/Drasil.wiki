@@ -106,8 +106,9 @@ Common combinators:
 - `the`
 - `inThe`
 - `with`
+- `toThe`
+- `onThe`
 - `ofThe`
-- `inThe`
 - `the_ofThe`
 
 ## Higher-level combinators
