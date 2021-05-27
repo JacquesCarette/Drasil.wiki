@@ -6,13 +6,14 @@ The purpose of this page is to help users and contributors easily see the combin
 * [Level 4: Things above `NamedIdeas` that are amenable to joining](#higher-level-Combinators). This is ideal and something to aim for, but a little too early to start incorporating consistently.
 
 ## Naming
-The setup for naming combinators is as follows:
+The setup for naming combinators is as follows (in order):
 - An underscore (`_`) is used when a combinator name would otherwise clash with either Haskell's syntax or any other similarly named functions. Common uses include `of_`, `a_`, `and_`, etc. The only exceptions to this rule are the following combinators - `the_ofThe`, `the_ofGive`, and `the_isExpctToHvC`, which are named so because they append the word "the" in front of the first term.
 - An appended `C` denotes that the first word is capitalized (for `Sentence` types). For example, the only difference between `the_ofThe` and `the_ofTheC` is that the first word will be capitalized (in this case, the first "The").
-- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. An appended `GenGen` takes functions for both singular and plural cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
 - An appended `T` denotes combinators that are meant for use in titles. All words are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition that determine the title case (for `NP` and `NamedIdea` types). For example, `forT` will capitalize both terms and insert the word "for" between them.
+- An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. An appended `GenGen` takes functions for both singular and plural cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
 - Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types). For example, the plural case of `forPS` makes the first word plural and the second word singular.
 - Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types). For example, the singular case of `forPSPP` makes the first term plural and the second term singular while the plural case becomes the plural of both terms.
+- Appended `NI`s or `NP`s denote the types of arguments the combinator should take. These combinators have the ability to combine a `NamedIdea` and a `NounPhrase` together respectively and are always appended last to avoid confusion with any appended `P`s or `S`s. For example, `of_PSNPNI` joins a NounPhrase and a NamedIdea together with the word "of" between them. The plural case then follows the `P` and `S` (pluralize the first term, keep the second term singular).  
 
 Here is an example with some of the different possible pseudo-combinations using `ofThe` and the phrase `"angle of the pendulum"`:
 | Combinator | Singular Case | Plural Case | Capital Case | Title Case|
@@ -28,7 +29,7 @@ Here is an example with some of the different possible pseudo-combinations using
 When using these combinators, try to import the lower level modules as qualified. This way, when writing code, we may be deliberate about our choices and conscious of the level of combinator that is being used. This also allows for the naming scheme to work well; each level of combinator can follow the same rules without having to be named in different ways. `Sentence` level combinators should be imported as `S`, `NounPhrase` level as `NP`, and concepts may not be qualified. This also encourages the use of more concept-level combinators, as it makes the code cleaner and easier to read.
 
 ## Sentence-level Combinators
-Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator. (Subject to change: prepending `s` to combinator names)
+Many of these combinators act like inserting words into the middle of an English sentence (unless noted otherwise). Please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-utils-0.1.1.0/Utils-Drasil-Sentence.html) for more details on each combinator.
 
 Combinators with "the":
 - `andThe`
