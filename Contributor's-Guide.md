@@ -95,7 +95,8 @@ var = "Hello"
 
 ### Make and Drasil Packages
 - `make clean` allows for make to be run from scratch (by running `stack clean` in all the directories)
-- Bumping up version numbers in the .cabal files:
+- `make docs` builds the Haddock documentation for the full Drasil suite. Notably, it creates 2 folders `code/docs` and `code/docs/full`, respectively containing the external Haddock documentation and internal Haddock documentation (with all modules fully exposed). If you would like to preview what your documentation changes look like, you should open up the related `code/docs/index.html` or `code/docs/full/index.html` file in your web browser and navigate to the areas you're interested in.
+- Bumping up version numbers in the `package.yaml` files:
     - The version number should be bumped up only by +0.0.1 in most circumstances.
     - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to Language.Drasil.hs, or a change to the signature of any function that is exported there.
     - Please then also bump up the dependencies of the other packages, so that they will pick up the new version.
