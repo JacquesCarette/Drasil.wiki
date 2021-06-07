@@ -95,6 +95,8 @@ var = "Hello"
 
 ### Make and Drasil Packages
 - `make clean` allows for make to be run from scratch (by running `stack clean` in all the directories)
+- `make cleanArtifacts` (or `make clean_artifacts`) will clean your workspace, deleting all generated artifacts
+- `make stabilize` lets you rapidly copy over any stable-breaking changes from the `build/` folder (`make <example>_stabilize` will allow you to do this for a specific example too)
 - `make docs` builds the Haddock documentation for the full Drasil suite. Notably, it creates 2 folders `code/docs` and `code/docs/full`, respectively containing the external Haddock documentation and internal Haddock documentation (with all modules fully exposed). If you would like to preview what your documentation changes look like, you should open up the related `code/docs/index.html` or `code/docs/full/index.html` file in your web browser and navigate to the areas you're interested in.
 - Bumping up version numbers in the `package.yaml` files:
     - The version number should be bumped up only by +0.0.1 in most circumstances.
