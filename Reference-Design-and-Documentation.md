@@ -14,5 +14,8 @@ These types should be included in the chunk database as needed.
 ## How to use `References`
 In order to reference something within a `Sentence`, these functions should be helpful: [`makeRef2S`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:makeRef2S), [`makeCiteS`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:makeCiteS), and [`makeCiteInfoS`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:makeCiteInfoS). Sometimes it is necessary to include the references within a TheoryModel, InstanceModel, DataDefinition, or GenDefn when defining a reference map. This can be done by accessing the list of references with a lens and the `getReferences` method from the `HasReference` class (Eg. use `(^. getReferences)`). In order to map the references to a database, use the [`rw`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:rw) function on everything that is referable and then include the list of references in the `symbMap` function of the `Body.hs` file.
 
-##Future Changes
+## Troubleshooting
+If an error similar to `Reference: UID not in ReferenceMap` occurs, try using `grep` on the `UID` to pinpoint which variable is being referenced. From there, track any functions that use this variable or include the variable inside the list of references to be added to the chunk database. drasil-docLang/Drasil/DocLang/SRS.hs is a common source of this, as sections (and their references) are automatically generated for the most part.
+
+## Future Changes
 Currently, we are working on converting the shortname constructor of a reference from a `String` into a `Sentence`. This should allow for more flexibility in display and reduce the need for duplicate combinators.
