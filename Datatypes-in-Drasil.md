@@ -140,24 +140,42 @@ An (for now) unordered summary of the construction of datatypes in Drasil. This 
 - Derivation
    - Derivation Sentence [Sentence]
 - DisplayBinOp
+   - Defines | IsIn
 - DisplayAssocBinOp
+   - And | Equivalence
 - DisplayExpr
+   - AlgebraicExpr Expr | SpaceExpr Expr | BinOp DisplayBinOp DisplayExpr DisplayExpr| AssocBinOp DisplayAssocBinOp [DisplayExpr]
 - Expression Related stuff (may look at later)
    - ArithBinOp
+      - Frac | Pow | Subt
    - EqBinOp
+      - Eq | NEq
    - BoolBinOp
+      - Impl | Iff
    - LABinOp
+      - Index
    - OrdBinOp
+      - Lt | Gt | LEq | GEq
    - VVVBinOp
+      - Cross
    - VVNBinOp
+      - Dot
    - AssocArithOper
+      - AddI | AddRe | MulI | MulRe
    - AssocBoolOper
+      - And | Or
    - UFunc
+      - Abs | Log | Ln | Sin | Cos | Tan | Sec | Csc | Cot | Arcsin | Arccos | Arctan | Exp | Sqrt | Neg
    - UFuncB
+      - Not
    - UFuncVec
+      - Norm | Dim
    - Completeness
+      - Complete | Incomplete
    - Expr
+      - Dbl Double | Int Integer | ExactDbl Integer | Str String | Perc Integer Integer | AssocA AssocArithOper [Expr] | AssocB AssocBoolOper [Expr] | Deriv DerivType Expr UID | C UID | FCall UID [Expr] [(UID, Expr)] | New UID [Expr] [(UID, Expr)] | Message UID UID [Expr] [(UID, Expr)] | Field UID UID | Case Completeness [(Expr, Relation)] | Matrix [ [Expr] ] | UnaryOp UFunc Expr | UnaryOpB UFuncB Expr | UnaryOpVec UFuncVec Expr | ArithBinaryOp ArithBinOp Expr Expr | BoolBinaryOp BoolBinOp Expr Expr | EqBinaryOp EqBinOp Expr Expr | LABinaryOp LABinOp Expr Expr | OrdBinaryOp OrdBinOp Expr Expr | VVVBinaryOp VVVBinOp Expr Expr | VVNBinaryOp VVNBinOp Expr Expr | Operator AssocArithOper DomainDesc Expr Expr Expr | RealI UID RealInterval Expr Expr
    - DerivType
+      - 
 - SecCons
    - Sub Section | Con Contents
 - Section
