@@ -1,4 +1,4 @@
-An (for now) unordered summary of the construction of datatypes in Drasil. This should eventually become ordered by which types are built off of each other.
+An (for now) unordered summary of the construction of datatypes in Drasil. This should eventually become ordered by which types are built off of each other. Eventually I would like to put this in a visually-friendly format. Perhaps types can be shown as intersecting circles. If one type contains another, its circle is encased within the 'larger' type. Another way would be a dependency graph as is currently done for imports on the Drasil website.
 
 ### `drasil-lang`
 
