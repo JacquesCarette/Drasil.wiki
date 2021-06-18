@@ -15,7 +15,7 @@ An (for now) unordered summary of the construction of datatypes in Drasil. This 
    - ShortName
 - Citation
    - CitationKind
-   - [CiteField
+   - [CiteField]
    - UID
    - ShortName
 - CI
@@ -175,7 +175,7 @@ An (for now) unordered summary of the construction of datatypes in Drasil. This 
    - Expr
       - Dbl Double | Int Integer | ExactDbl Integer | Str String | Perc Integer Integer | AssocA AssocArithOper [Expr] | AssocB AssocBoolOper [Expr] | Deriv DerivType Expr UID | C UID | FCall UID [Expr] [(UID, Expr)] | New UID [Expr] [(UID, Expr)] | Message UID UID [Expr] [(UID, Expr)] | Field UID UID | Case Completeness [(Expr, Relation)] | Matrix [ [Expr] ] | UnaryOp UFunc Expr | UnaryOpB UFuncB Expr | UnaryOpVec UFuncVec Expr | ArithBinaryOp ArithBinOp Expr Expr | BoolBinaryOp BoolBinOp Expr Expr | EqBinaryOp EqBinOp Expr Expr | LABinaryOp LABinOp Expr Expr | OrdBinaryOp OrdBinOp Expr Expr | VVVBinaryOp VVVBinOp Expr Expr | VVNBinaryOp VVNBinOp Expr Expr | Operator AssocArithOper DomainDesc Expr Expr Expr | RealI UID RealInterval Expr Expr
    - DerivType
-      - 
+      - Part | Total
 - SecCons
    - Sub Section | Con Contents
 - Section
