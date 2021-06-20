@@ -3,7 +3,8 @@
 - Derivative: a function describe the rate of change in the function value with respect to changes in its input 
     - `(change in function) / (change in input)`
 - Differential equations: is an equation with an unknown function and one or more of its derivatives. Or, the relation between an unknown function and its derivatives. Or, an equation is generalized to allow for some free variables (like `x`) denoting numbers.
--  Order: determined by the highest derivative that appears in the equation. 
+- The unknown function is called the dependent variable and the variable or variables on which it depends are the independent variables.
+- Order: determined by the highest derivative that appears in the equation. 
 - First Order: the first derivative, the only derivative that appears in the equation is a single one, with respect to a single derivative
 - Second Order: the second derivative
 - High Order: the `nᵗʰ` derivative, `n ∈ 𝑁`
@@ -47,3 +48,8 @@
             y = y + h*k1
             t = t + h
         ```
+
+### [ODE Solution](http://www.maths.gla.ac.uk/~cc/2x/2005_2xnotes/2x_chap5.pdf)
+- A solution of a differential equation is an expression for the dependent variable in terms of the independent one(s) which satisfies the relation. 
+    - The general solution includes all possible solutions and typically includes arbitrary constants (in the case of an ODE) or arbitrary functions (in the case of a PDE.) 
+    - A solution without arbitrary constants/functions is called a particular solution. Often we find a particular solution to a differential equation by giving extra conditions in the form of initial or boundary conditions.
