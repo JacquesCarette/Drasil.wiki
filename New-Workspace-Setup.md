@@ -1,0 +1,111 @@
+Last Updated: June 27th, 2021
+
+# System Prerequisites
+
+Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit) + VSCode (an IDE). However, Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
+
+## Git Bash (Windows only)
+TODO
+
+### Unicode Support (Important)
+Unfortunately, it seems that Git Bash and Windows still has issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Git Bash window. To resolve this issue, each time you open up Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
+
+## Stack
+
+Stack is an easy to use toolkit for building, executing, testing, and benchmarking your Haskell software, including tooling for isolated GHC installations and dependency management (similar to Python's `virtualenv` using a [curated listed of packages](https://www.stackage.org/)).
+
+Stack has an amazing document repository available on their [Read the Docs Official Website](https://docs.haskellstack.org/en/stable/README/). It has an [Installation Guide](https://docs.haskellstack.org/en/stable/README/#how-to-install), [Quickstart Guide](https://docs.haskellstack.org/en/stable/README/#quick-start-guide), [User Guide](https://docs.haskellstack.org/en/stable/GUIDE/), and much more!
+
+Note: we currently build Drasil against GHC 8.8.4/Stack LTS 16.31.
+
+### Installation
+
+Please follow the related instructions to your operating system.
+
+#### Windows
+Run the [Stack installer](https://get.haskellstack.org/stable/windows-x86_64-installer.exe) executable file and follow the on-screen steps. While going through the installer, don't change any of the default settings. The default settings will ensure that "stack" is available in your PATH, and hence usable in your PowerShell.
+
+##### Confirm Installation
+To confirm you've successfully installed stack, press the four-flagged Windows key, search for ```PowerShell```, and click the Windows PowerShell application that shows up. A blue/black window should pop up. Finally, to confirm that "stack" has been successfully installed, type in ```stack --help``` into the powershell window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
+
+#### Mac
+For Mac users, open up your terminal (Apple logo + Space, then search "Terminal"), and run:
+```
+xcode-select --install
+```
+Note: It may take a while to run.
+
+Finally, run:
+```
+curl -sSL https://get.haskellstack.org/ | sh
+```
+(from [Official Stack Webpage](https://docs.haskellstack.org/en/stable/README/)) inside the terminal window. This will fully install Stack. It might ask you for permissions while installing, this is normal, please give it permission.
+
+##### Using homebrew (Alternative)
+If you prefer to use Homebrew to install Stack, please run:
+```
+brew install haskell-stack
+```
+However, the homebrew Stack package is unofficial and may not be up-to-date.
+
+##### Confirm Installation
+To confirm you've successfully installed stack, you should run ```stack --help``` in your terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
+
+#### Important Note for Mac Users
+If you later find errors in your `make` logs similar to:
+```
+Warning: Installation path /Users/YOUR_USERNAME/.local/bin
+         not found on the PATH environment variable.
+```
+You may need to add the path listed above to your [`$PATH` environment](https://apple.stackexchange.com/questions/358687/right-way-to-add-paths-to-path-in-mojave/358873#358873).
+
+#### Linux
+For Linux users, please run:
+```
+curl -sSL https://get.haskellstack.org/ | sh
+```
+(from [Official Stack Webpage](https://docs.haskellstack.org/en/stable/README/)) inside a terminal window. This will fully install Stack. It might ask you for permissions while installing, this is normal, please give it permission.
+
+##### Confirm Installation
+To confirm you've successfully installed stack, you should run ```stack --help``` in your terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
+
+### Pinning your Stack Version
+If you later experience issues with `.cabal` files being frequently rebuilt, you may pin your `stack` version against our LTS's preferred version. In your terminal window, please run `stack upgrade --binary-version 2.5.1` and it should stop frequently rebuilding the `.cabal` files.
+
+## VSCode
+
+### Installation
+Please download the binary related to your operating system from the [Official VSCode Downloads webpage](https://code.visualstudio.com/Download). Then please follow the related installation instructions for your operating system.
+
+#### Windows
+Please run the executable from the above download link and follow the on-screen steps. You will need to just accept their EULA. Please leave all of the options along the installation default.
+
+#### Mac
+Once you've downloaded the zip file from the above download link, please open up the zip file and drag-and-drop the internal `Visual Studio Code.app` file into your `Applications` folder.
+
+### Extensions
+The following list of extensions are recommended and are helpful for working with Drasil specifically.
+
+For each of the following plugins/extensions, the same general installation process is followed:
+1. Open up VSCode
+2. Press `CTRL+SHIFT+X` to open up the Extensions menu (if nothing opens on the left side of your screen, press `View > Extensions` at the top bar)
+3. In the menu created on the left-hand side of your screen, search for the plugin name
+4. Click on the target and press "Install". While installing, a little pop up might appear at the bottom right of your screen indicating the progress of the installation (and the installation of the dependencies).
+
+**Recommended Extensions**:
+1. [Haskell](https://marketplace.visualstudio.com/items?itemName=haskell.haskell) - Please see the [Haskell support section](#haskell-support).
+2. Optional: [LaTeX Language Support](https://marketplace.visualstudio.com/items?itemName=torn4dom4n.latex-support)
+3. Optional: [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+4. Optional: [Insert Unicode](https://marketplace.visualstudio.com/items?itemName=brunnerh.insert-unicode) - We often use unicode symbols in Drasil, so having a quick way to search unicode symbols by name is very helpful.
+
+#### Haskell Support
+TODO - Caveats of the stack setup
+
+## Using the terminal/PowerShell/Git Bash in VSCode
+With VSCode open, please press `` CTRL+SHIFT+` `` (or alternatively, press `Terminal > New Terminal`). It will open up a terminal window in the bottom of your screen.
+
+# Working with Drasil
+TODO
+
+## Make
+TODO
