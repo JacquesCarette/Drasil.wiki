@@ -5,7 +5,7 @@ Last Updated: June 27th, 2021
 Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit) + VSCode (an IDE). However, Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
 
 ## Git Bash (Windows only)
-If you're on Windows, you will need some sort of bash shell and a git client. [Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. Luckily, the installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. Their installer will give you a series of options and steps, please leave them all as their defaults unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). The rest of the steps in this guide will assume that you are using Git Bash as your preferred Windows terminal.
+If you're on Windows, you will need some sort of bash shell and a git client. [Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. The installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. The installer will give you a series of steps, please go through them, leaving all options shown default, unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). The rest of the steps in this guide will assume that you are using Git Bash as your preferred Windows terminal.
 
 ### Unicode Support (Important)
 Unfortunately, it seems that Git Bash and Windows still has issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Git Bash window. To resolve this issue, each time you open up Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
@@ -99,7 +99,7 @@ For each of the following plugins/extensions, the same general installation proc
 4. Optional: [Insert Unicode](https://marketplace.visualstudio.com/items?itemName=brunnerh.insert-unicode) - We often use unicode symbols in Drasil, so having a quick way to search unicode symbols by name is very helpful.
 
 #### Haskell Support
-TODO - Caveats of the stack setup
+VSCode with the Haskell Language Server plugin creates a very smooth and powerful IDE for Haskell developers. However, the Haskell Language Server is still fairly new and under heavy development, so there will likely be issues that arise while using it. As Drasil is split into multiple packages (each `drasil-*` is a package), we end up with a multi-root software suite. Unfortunately, it appears that we are not able to use HLS efficiently in this case, resulting in an instance of HLS opening for each package. This also results in the lack of updates of cross package changes until we re-open HLS/VSCode. For example, if we update a component of `drasil-lang`, using an HLS tool in any of the packages that rely on `drasil-lang` will not "see" the changes you had already made to `drasil-lang`. This often makes refactoring large things across packages a bit difficult due to the HLS plugin showing you false errors despite the code _actually_ compiling when done via `make`/`stack build`. To resolve this issue, you may either restart your HLS plugin, or restart VSCode entirely.
 
 ## Using the terminal/PowerShell/Git Bash in VSCode
 With VSCode open, please press `` CTRL+SHIFT+` `` (or alternatively, press `Terminal > New Terminal`). It will open up a terminal window in the bottom of your screen.
@@ -111,4 +111,7 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 TODO
 
 ## Make
+TODO
+
+## General Tips
 TODO
