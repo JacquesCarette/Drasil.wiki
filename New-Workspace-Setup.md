@@ -4,6 +4,11 @@ Last Updated: June 29th, 2021
 
 Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit) + VSCode (an IDE). However, Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
 
+In order, you should be installing:
+1. [Git Bash](#git-bash-windows-only) (if you're using Windows)
+2. [Stack](#stack)
+3. [VSCode](#vscode) + [Extensions](#extensions)
+
 ## Git Bash (Windows only)
 If you're on Windows, you will need some sort of bash shell and a git client. [Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. The installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. The installer will give you a series of steps, please go through them, leaving all options shown default, unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). The rest of the steps in this guide will assume that you are using Git Bash as your preferred Windows terminal.
 
