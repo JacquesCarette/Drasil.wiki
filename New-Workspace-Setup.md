@@ -5,7 +5,7 @@ Last Updated: June 27th, 2021
 Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit) + VSCode (an IDE). However, Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
 
 ## Git Bash (Windows only)
-TODO
+If you're on Windows, you will need some sort of bash shell and a git client. [Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. Luckily, the installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. Their installer will give you a series of options and steps, please leave them all as their defaults unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). The rest of the steps in this guide will assume that you are using Git Bash as your preferred Windows terminal.
 
 ### Unicode Support (Important)
 Unfortunately, it seems that Git Bash and Windows still has issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Git Bash window. To resolve this issue, each time you open up Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
@@ -23,10 +23,10 @@ Note: we currently build Drasil against GHC 8.8.4/Stack LTS 16.31.
 Please follow the related instructions to your operating system.
 
 #### Windows
-Run the [Stack installer](https://get.haskellstack.org/stable/windows-x86_64-installer.exe) executable file and follow the on-screen steps. While going through the installer, don't change any of the default settings. The default settings will ensure that "stack" is available in your PATH, and hence usable in your PowerShell.
+Run the [Stack installer](https://get.haskellstack.org/stable/windows-x86_64-installer.exe) executable file and follow the on-screen steps. While going through the installer, don't change any of the default settings. The default settings will ensure that "stack" is available in your PATH, and hence usable in your Git Bash.
 
 ##### Confirm Installation
-To confirm you've successfully installed stack, press the four-flagged Windows key, search for ```PowerShell```, and click the Windows PowerShell application that shows up. A blue/black window should pop up. Finally, to confirm that "stack" has been successfully installed, type in ```stack --help``` into the powershell window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
+To confirm you've successfully installed stack, press the four-flagged Windows key, search for ```Git Bash```, and click the Git Bash application that shows up. A blue/black window should pop up. Finally, to confirm that "stack" has been successfully installed, type in ```stack --help``` into the terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
 
 #### Mac
 For Mac users, open up your terminal (Apple logo + Space, then search "Terminal"), and run:
@@ -42,7 +42,7 @@ curl -sSL https://get.haskellstack.org/ | sh
 (from [Official Stack Webpage](https://docs.haskellstack.org/en/stable/README/)) inside the terminal window. This will fully install Stack. It might ask you for permissions while installing, this is normal, please give it permission.
 
 ##### Using homebrew (Alternative)
-If you prefer to use Homebrew to install Stack, please run:
+If you prefer to use Homebrew to install software on your machine, please run:
 ```
 brew install haskell-stack
 ```
@@ -103,6 +103,9 @@ TODO - Caveats of the stack setup
 
 ## Using the terminal/PowerShell/Git Bash in VSCode
 With VSCode open, please press `` CTRL+SHIFT+` `` (or alternatively, press `Terminal > New Terminal`). It will open up a terminal window in the bottom of your screen.
+
+### Using an alternative Shell
+If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or bash instead of zsh) as your default in VSCode, after opening a shell, you may [select an alternative shell environment](https://stackoverflow.com/a/50527994) as your default using the dropdown on the right-hand side of the shell window that opens up.
 
 # Working with Drasil
 TODO
