@@ -9,7 +9,7 @@ The purpose of this page is to help users and contributors easily see the combin
 The setup for naming combinators is as follows (in order):
 - An underscore (`_`) is used when a combinator name would otherwise clash with either Haskell's syntax or any other similarly named functions. Common uses include `of_`, `a_`, `and_`, etc. The only exceptions to this rule are the following combinators - `the_ofThe`, `the_ofGive`, and `the_isExpctToHvC`, which are named so because they prepend the word "the" in front of the first term.
 - An appended `C` denotes that the first word is capitalized (for `Sentence` types). For example, the only difference between `the_ofThe` and `the_ofTheC` is that the first word will be capitalized (in this case, the first "The").
-- An appended `T` denotes combinators that are meant for use in titles. All words are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition that determine the title case (for `NP` and `NamedIdea` types). For example, `forT` will capitalize both terms and insert the word "for" between them.
+- An appended `T` denotes combinators that are meant for use in titles. All words are either capitalized (for `Sentence` types) or have some special attribute defined by the following letters in the function definition that determine the title case (for `NP` and `NamedIdea` types). For example, `forT` will capitalize both terms and insert the word "for" between them. Combinators without the `T` are still perfectly usable in titles, but this is mainly for when we want to give specific functions to display the title case.
 - An appended `Gen` denotes the general (or custom) case for a combinator. It often takes functions which can specify the creation of singular, plural, or title cases. An appended `GenGen` takes functions for both singular and plural cases. For example, `forGen` takes two functions and two terms, applies the two arguments to the two terms and then insets "for" between them.
 - Two appended `P`s or `S`s often denote the formation of a plural case (commonly used for `NP` and `NamedIdea` types). For example, the plural case of `forPS` makes the first word plural and the second word singular.
 - Four appended `P`s or `S`s denote the formation of the singular and plural cases with the first two letters for the singular case and the last two letters for the plural case (commonly used for `NP` and `NamedIdea` types). For example, the singular case of `forPSPP` makes the first term plural and the second term singular while the plural case becomes the plural of both terms.
@@ -126,15 +126,19 @@ Other `NP` and `NamedIdea` combinators (may be moved to Drasil.Language):
 - `combineNPNI`
 - `combineNINP`
 
+## `NounPhrases` in Drasil
+The most common (and complex) construction of a complex `NounPhrase` used in Drasil is by using the `Phrase` constructor. Using this constructor allows us to build up phrases with proper pluralization and capitalization. When we want to use a `NounPhrase` in a `Sentence`, Drasil often calls upon the `Ch` constructor to hold the `UID` of the `NounPhrase` that will be resolved later by looking up the `UID` in the `ChunkDB`. The `Ch` constructor also holds the style and capitalization that the term should be displayed in. The style can either be singular form, short form, or pluralized form. By doing this, each of the above combinators can be used for any of the following forms: singular without capitals, singular with first word capitalized, singular with all words capitalized, plural without capitals, plural with first word capitalized, plural with all words capitalized. So rather than having six combinators for the same phrase, we only use one and determine the specific case we need afterwards. The short forms are more rare and thus use the `Gen` form of a combinator when needed.
+
 ## Notes
 Future changes include: 
-- [ ] Removing `s`,`NP` naming convention and allowing qualified imports to determine the different levels of combinators.
-- [ ] Change method for naming different Singular and Plural operators as follows: 
+- [x] Removing `s`,`NP` naming convention and allowing qualified imports to determine the different levels of combinators.
+- [x] Change method for naming different Singular and Plural operators as follows: 
     - `_` used for combinators that would otherwise clash with Haskell syntax
     - Base combinators will default plural case to `singular t1, plural t2`
     - append `S` and `P` to specify the plural case
     - append `T` to specify title case
     - append `Gen` for general case (no specified plural case)
+- [x] Remove duplicate titleized versions of combinators.
 
 
 
