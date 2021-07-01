@@ -5,15 +5,70 @@ Last Updated: June 29th, 2021
 Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit) + VSCode (an IDE). However, Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
 
 In order, you should be installing:
-1. [Git Bash](#git-bash-windows-only) (if you're using Windows)
+1. [Git](#git--git-bash) (all) + Shell environment (Windows only)
 2. [Stack](#stack)
 3. [VSCode](#vscode) + [Extensions](#extensions)
 
-## Git Bash (Windows only)
+## Git / Git Bash
+
+Git is a version control system for collaboratively building software with others. Using git, you may distribute and contribute software source code, with a full version history of the source project. We use git with Drasil, and there is of [plenty publicly available documentation](https://guides.github.com/introduction/git-handbook/) on using `git` if you get lost.
+
+If you're using a Mac or Linux based computer, you will already have a terminal. Mac users may press `Apple Logo+SPACE` and search for "Terminal" to use it. Linux users may use their terminal and shell of their choice, but should use something that is compatible with BASH.
+
+### Installation
+
+Please follow the instructions related to your operating system
+
+#### Windows
+
 If you're on Windows, you will need some sort of bash shell and a git client. [Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. The installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. The installer will give you a series of steps, please go through them, leaving all options shown default, unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). The rest of the steps in this guide will assume that you are using Git Bash as your preferred Windows terminal.
 
-### Unicode Support (Important)
+##### Unicode Support (Important)
 Unfortunately, it seems that Git Bash and Windows still has issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Git Bash window. To resolve this issue, each time you open up Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
+
+#### Mac
+
+Mac already comes with a shell + good terminal, so you will only need to install `git`.
+
+If you're using a recent version of Mac (> Mavericks/10.9), please open up a terminal window (`Apple Logo+SPACE`, then search "Terminal"), and type in `git --version` into it, and press enter. A GUI installer will appear prompting you to install Git. Please follow the on-screen steps, leaving all options default. Once the installation is complete, you should be able to type `git --version` into your Terminal window again and receive a version code back instead of having the GUI pop up again. If you're using an older version of Mac, you may follow through the steps of installing Git using any of the [official repositories](https://git-scm.com/download/mac).
+
+#### Linux
+
+It's very likely that your operating system came with an installation of `git`, however, if it didn't, you will be able to use your package manager to install it.
+
+*Apt*-based distributions:
+```
+sudo apt install git
+```
+
+*pacman*-based distributions:
+```
+sudo pacman -S git
+```
+
+*dnf*-based distributions:
+```
+sudo dnf install git-all
+```
+
+*Portage*-based distributions:
+```
+emerge --ask dev-vcs/git
+```
+
+### Configuring `git`
+
+#### Setting your identity
+
+TODO: email on your git configuration should match one of those on your GitHub account or else your commits wont be counted in the stats
+
+#### SSH keys
+
+TODO: keys as an attestation to your identity
+
+TODO: creating
+
+TODO: registering public ssh key to your GitHub account
 
 ## Stack
 
@@ -79,6 +134,8 @@ If you later experience issues with `.cabal` files being frequently rebuilt, you
 
 ## VSCode
 
+VSCode is a code editor with a large repository of plugins that you can use to extend it's functionality. VSCode has support for Haskell via the [`Haskell Language Server`](https://marketplace.visualstudio.com/items?itemName=haskell.haskell) plugin ([github](https://github.com/haskell/haskell-language-server)). If you choose to use VSCode to work with Drasil, you may follow these steps, however, if you prefer to use an alternative IDE, you may want to look for a Haskell Language Server plugin for that IDE for similar support and tooling for Haskell.
+
 ### Installation
 Please download the binary related to your operating system from the [Official VSCode Downloads webpage](https://code.visualstudio.com/Download). Then please follow the related installation instructions for your operating system.
 
@@ -117,7 +174,13 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 # Working with Drasil
 TODO
 
+## Downloading Drasil
+TODO
+
 ## Make
+TODO
+
+## Contributing your work (via git)
 TODO
 
 ## General Tips
