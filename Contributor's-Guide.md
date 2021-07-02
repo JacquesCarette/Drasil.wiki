@@ -59,7 +59,7 @@ If you have any requests or suggestions, please contact us.
     - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
     - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master` (i.e. when creating multiple pull requests that are dependent on one another), refer to [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762) and [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637108852) for further clarification regarding how it should be done
     - **(Independent changes)** Independent changes should each get their own branch and pull request.
-- [Using Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet)
+- In GitHub, Markdown can be used to annotate Issues, Pull Requests, Comments, Wiki pages, and any other documents. Here is a useful [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet).
 - Pruning branches: `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed
 - Deleting commits: 
     - From local machine: `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed).
