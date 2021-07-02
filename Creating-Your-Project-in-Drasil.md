@@ -2,11 +2,11 @@
 
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
-3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Concepts like gravitational acceleration, kinetic energy, velocity, and so on.
-4. You will be using branches and pull requests for your project. See https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide for more details
-5.In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
-6. Haddock documentation for Drasil can be found here: https://jacquescarette.github.io/Drasil/#haskDoc
-5. We would like to keep improving this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you follow this guide. You can assign issues to @oluowoj
+3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Drasil also contains concepts like gravitational acceleration, kinetic energy, velocity, and so on.
+4. You will be using branches and pull requests for your project. See the [Contributor's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide) for more details
+5. In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
+6. Check out the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html) or a [full version of the Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/index.html) for Drasil.
+7. We would like to keep improving this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you follow this guide. You can assign issues to @oluowoj
 
 
 ## Instructions on how to: 
@@ -15,31 +15,31 @@
 - fork the Drasil repo and enable continuous integration, can be found in this link: https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions - This is required to create your project in Drasil.
 
 ## Sub-packages in Drasil:
--drasil-lang contains language primitives focused on mathematical
-knowledge capture. drasil-lang includes a language for symbols (Symbol) and a language for mathematical expressions embedding symbols (Expr). It describes the layout of a document and many more.
+- `drasil-lang` contains language primitives focused on mathematical
+knowledge capture. `drasil-lang` includes a language for symbols (`Symbol`) and a language for mathematical expressions embedding symbols (`Expr`). It describes the layout of a document and much more.
 
--drasil-data contains common (reusable) knowledge such as mathematical constants and documentation concepts. You can add new concepts here
+- `drasil-data` contains common (reusable) knowledge such as mathematical constants and documentation concepts. You can add new concepts here.
 
--drasil-utils contains common utilities used by non-drasil-lang sub-packages.
+- `drasil-utils` contains common utilities used by non-`drasil-lang` sub-packages.
 
--drasil-database contains SystemInformation and a chunk database
-structure (ChunkDB)
+- `drasil-database` contains SystemInformation and a chunk database
+structure (`ChunkDB`).
 
--drasil-docLang contains a DSL describing the Software Requirement Specification(SRS) template. It includes a translation routine for converting to a Document DSL from drasil-lang
+- `drasil-docLang` contains a DSL describing the Software Requirement Specification (SRS) template. It includes a translation routine for converting to a Document DSL from `drasil-lang`.
 
--drasil-Theory contains chunk types for describing refinements of mathematical theories and instantiation of definitions.
+- `drasil-theory` contains chunk types for describing refinements of mathematical theories and instantiation of definitions.
 
--drasil-code contains a DSL for describing (and generating) object-oriented code. 
+- `drasil-code` contains a DSL for describing (and generating) object-oriented code. 
 
--drasil-printers contains set of routines to translate drasil-lang Documents to a common markup language such as HTML or LATEX.
+- `drasil-printers` contains set of routines to translate `drasil-lang` Documents to a common markup language such as HTML or LATEX.
 
--drasil-gen defines the entry point for artefact generation.
+- `drasil-gen` defines the entry point for artefact generation.
 
--drasil-example contains a set of examples maintained in Drasil to demonstrate the capabilities of the language. For consistency, you can create a sub-folder for your project here. You will be working mostly in your new subfolder.
+- `drasil-example` contains a set of examples maintained in Drasil to demonstrate the capabilities of the language. For consistency, you can create a sub-folder for your project here. You will be working mostly in your new subfolder.
 
 ## Creating your project in Drasil
 
-After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use visual studio code or sublime or any other editor that you are familiar with.
+After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use Visual Studio Code, Sublime or any other editor that you are familiar with.
 
 **visual studio makes it easier to search folders and sub-folders.
 
