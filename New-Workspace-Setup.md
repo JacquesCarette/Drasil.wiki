@@ -171,6 +171,43 @@ With VSCode open, please press `` CTRL+SHIFT+` `` (or alternatively, press `Term
 ### Using an alternative Shell
 If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or bash instead of zsh) as your default in VSCode, after opening a shell, you may [select an alternative shell environment](https://stackoverflow.com/a/50527994) as your default using the dropdown on the right-hand side of the shell window that opens up.
 
+### General helpful VSCode shortcuts 
+
+CTRL+shift+P - show the command palette 
+
+CTRL+k CTRL+T - show the lists of themes 
+
+CTRL+T - Finding a class, function, or variable in all files. 
+
+CTRL+shift+an arrow - selects text by words in the direction given. 
+
+CTRL+F - to open search bar  
+
+CTRL+L - Select the current line in the cursor. 
+
+CTRL+R - Reload window 
+
+CTRL+`  - Toggle the terminal window 
+
+CTRL+SHIFT+` - Create a new terminal instance 
+
+CTRL+P - Find a specific file in your current folder 
+
+CTRL+K CTRL+Z - Comment a block of code 
+
+CTRL+K CTRL+U - Uncomment a block of code 
+
+CTRL+, Go to user settings 
+
+CTRL+Shift+Enter - Replace All 
+
+ALT+Enter - Select all occurrences of Find match 
+
+CTRL+F2 - Select all occurrences of a word 
+
+ 
+
+simply switch out CTRL for CMD if you’re using macOS 
 # Working with Drasil
 TODO
 
