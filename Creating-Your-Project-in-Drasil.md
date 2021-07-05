@@ -12,11 +12,11 @@
 ## Instructions on how to: 
 
 - build a virtual machine (optional)
-- fork the Drasil repo and enable continuous integration, can be found in this link: https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions - This is required to create your project in Drasil.
+- fork the Drasil repo and enable [continuous integration](https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions). This is required to create your project in Drasil.
 
 ## Sub-packages in Drasil:
 - `drasil-lang` contains language primitives focused on mathematical
-knowledge capture. `drasil-lang` includes a language for symbols (`Symbol`) and a language for mathematical expressions embedding symbols (`Expr`). It describes the layout of a document and much more.
+knowledge capture. This package also includes a language for symbols (`Symbol`) and a language for mathematical expressions embedding symbols (`Expr`). It describes the layout of a document and much more.
 
 - `drasil-data` contains common (reusable) knowledge such as mathematical constants and documentation concepts. You can add new concepts here.
 
@@ -37,35 +37,33 @@ structure (`ChunkDB`).
 
 - `drasil-example` contains a set of examples maintained in Drasil to demonstrate the capabilities of the language. For consistency, you can create a sub-folder for your project here. You will be working mostly in your new subfolder.
 
+- `drasil-website` generates the homepage for the Drasil website.
+
 ## Creating your project in Drasil
 
 After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use Visual Studio Code, Sublime or any other editor that you are familiar with.
-
-**visual studio makes it easier to search folders and sub-folders.
-
-** sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
+- VS Code makes it easier to search folders and sub-folders.
+- Sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
 
 ## Let’s get started
 
 
 ## Adding a new user and creating project sub-folder from template folder
 
-1. If you are a new user, add your information Peoples.hs in \code\drasil-data\Data\Drasil\People.hs". Create a new row and follow the same format to add your name.
+1. If you are a new user, add your information `Peoples.hs` in `\code\drasil-data\Data\Drasil\People.hs`. Create a new row and follow the same format to add your name, using the different [`person`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:person) functions as needed.
 
-2. Create a new sub-folder for your project - Navigate to \code\drasil-example\Drasil.
+2. Now, you will need to create a new sub-folder for your project. Navigate to `\code\drasil-example\Drasil` and create your new folder.
 
-3. Make a copy of template folder in the same folder and rename to your project name. Make sure you give your project an intuitive name. Double Pendulum can use DblPendulum, Projectile = Projectile, solar Water Heating System = SWHS etc. (note – project name should be one word, no spaces).
+3. Make a copy of template folder into the new folder and rename the new folder to your project name. Make sure you give your project an intuitive name. For example, Double Pendulum can be represented as DblPendulum, Projectile is Projectile, Solar Water Heating System is SWHS, etc. (note – project name should be one word, no spaces).
 
-4. Import module Data.Drasil.People into Body.hs. This is the file where you added your name. This will be used to include your name as an author on your generated SRS document. E.g import Data.Drasil.People (Brenda)
+4. Import module `Data.Drasil.People` into `Body.hs`. This is the file where you added your name. This will be used to include your name as an author on your generated SRS document. E.g. `import Data.Drasil.People (brenda)`
 
-5. Decide a name for your software system e.g gamePhysics and define in Concepts.hs
-
-6. Create a new file in your project folder Concepts.hs and define your software system. E.g.
+5. Decide a name for your software system and define it as a Common Idea (`CI`) in a new file named `Concepts.hs`. E.g.
 ![image](https://user-images.githubusercontent.com/43192745/93569122-23706800-f95f-11ea-971b-6dde1d76fadc.png)
 
-7. In body.hs, start constructing your chunk data base in SymbMap (TermMap)function by adding your program name e.g  (nw  “your software name”). Make sure the parameter you are adding here tallies with the value of _sys in SystemInformation in body.hs
+7. In `Body.hs`, start constructing your chunk database (`ChunkDB`) in the `symbMap` function by adding your program name (e.g `nw  “your software name”`). Make sure the parameter you are adding here tallies with the value of the `_sys` record in defined in `si` in `Body.hs`. `si` holds all of your system's information as a `SystemInformation` record type.
 
-8. Now you are ready to start constructing your SRS
+8. Now you are ready to start constructing your SRS.
 
 ## Creating a blank SRS template for your project, follow the steps below:
 
