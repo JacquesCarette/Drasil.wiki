@@ -58,25 +58,53 @@ After all installation tasks and forking is completed and you are able to run ex
 
 4. Import module `Data.Drasil.People` into `Body.hs`. This is the file where you added your name. This will be used to include your name as an author on your generated SRS document. E.g. `import Data.Drasil.People (brenda)`
 
-5. Decide a name for your software system and define it as a Common Idea (`CI`) in a new file named `Concepts.hs`. E.g.
-![image](https://user-images.githubusercontent.com/43192745/93569122-23706800-f95f-11ea-971b-6dde1d76fadc.png)
+5. Decide a name for your software system and define it as a Common Idea (`CI`) in a new file named `Concepts.hs`. For example, gamePhysics would be represented with:
+```Haskell
+gamePhysics :: CI
+gamePhysics = commonIdeaWithDict "gamePhysics" (pn "game physics library") "Game Physics" [physics]
+```
+For more information, please see the [documentation](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:commonIdeaWithDict) for `commonIdeaWithDict`.
 
-7. In `Body.hs`, start constructing your chunk database (`ChunkDB`) in the `symbMap` function by adding your program name (e.g `nw  “your software name”`). Make sure the parameter you are adding here tallies with the value of the `_sys` record in defined in `si` in `Body.hs`. `si` holds all of your system's information as a `SystemInformation` record type.
+6. In `Body.hs`, start constructing your chunk database (`ChunkDB`) in the `symbMap` function by adding your program name (e.g `nw  “your software name”`). Make sure the parameter you are adding here tallies with the value of the `_sys` record in defined in `si` in `Body.hs`. `si` holds all of your system's information as a `SystemInformation` record type.
 
-8. Now you are ready to start constructing your SRS.
+7. Now you are ready to start constructing your SRS.
 
 ## Creating a blank SRS template for your project, follow the steps below:
 
-1. In your project folder, open Body.hs in \code\drasil-example\Drasil in your new project folder. Modify the file to reflect your project name by replacing all instances of the word 'Template' with your project name.(You can perform a find and replace operation)
+1. In your newly created project folder, open `Body.hs`. Modify the file to reflect your project name by replacing all instances of the word 'Template' with your project name. You can perform a find and replace operation to complete this.
 
-2. Go to the si(system information)section of the code in body.hs, and populate the following fields: 
-_sys = (name of your software system e.g dblpendulum)
-	_authors     = [XXXX]<Add you have added your name to People.hs). The si data is used to hold global information about a system. 
+2. Go to the `si` (`SystemInformation`) section of the code in `Body.hs` and populate the following fields with your own functions: 
+```Haskell
+_sys         = example --(will become the name of your software system e.g. dblpendulum)
+_authors     = [authorName] --(will become the same name you added to People.hs)
+```
+For reference, the `si` data is used to hold global information about a system.
+```Haskell
+si :: SystemInformation
+si = SI {
+  _sys         = example,
+  _kind        = Doc.srs,
+  _authors     = [authorName],
+  _purpose     = [],
+  _quants      = [] :: [QuantityDict],
+  _concepts    = [] :: [DefinedQuantityDict],
+  _instModels  = [] :: [InstanceModel],
+  _datadefs    = [] :: [DataDefinition],
+  _configFiles = [],
+  _inputs      = [] :: [QuantityDict],
+  _outputs     = [] :: [QuantityDict],
+  _defSequence = [] :: [Block QDefinition],
+  _constraints = [] :: [ConstrainedChunk],
+  _constants   = [] :: [QDefinition],
+  _sysinfodb   = symbMap,
+  _usedinfodb  = usedDB,
+   refdb       = refDB
+}
+```
 
-![image](https://user-images.githubusercontent.com/43192745/93566683-68929b00-f95b-11ea-8dd1-cfec2648bf80.png)
-3. Remember to import your software system name from Concepts.hs into body.hs as well as all other relevant modules.
+3. Remember to import your software system name from `Concepts.hs` into `Body.hs` as well as all other relevant modules. Once you have done this, you may totally remove the `example` and `authorName` functions from `Body.hs`. There should be no need for these functions anymore as the second step renders them unneeded. If there are, just replace them with the ones you created.
 
-## Modifying Main.hs for your software
+## Modifying `Main.hs` for your software
 		       
 1. Update your Main.hs file: Your main module will load all the other modules in your project to build and generate your SRS.
 2. Open Main.hs file in the current folder and replace all instances of 'template' with your project name, save and close.
@@ -84,25 +112,32 @@ _sys = (name of your software system e.g dblpendulum)
 
 ## Creating sections in your SRS template within Body.hs
 
-1. Start constructing your chunk database i.e SymbMap function – As you build sections of your SRS, you will be required to build the symbMap constructor. 
-2. Add ‘nw program’ in the second argument of SymbMap, and import the module where the combinator ‘program’ is defined i.e Data.Drasil.Concepts.Software (program)
+1. Start constructing your chunk database i.e `symbMap` function – As you build sections of your SRS, you will be required to fill in this database function. 
+2. Add `nw program` in the second argument of `symbMap`, and import the module where the variable `program` is defined i.e `import Data.Drasil.Concepts.Software (program)`.
 
    
-## Update cabal
-The. cabal file contains some information about your project, including all the modules used in your project. The information in. cabal is needed to actually build your project and connect all the packages included. As you add more modules to you project folder, you will need to update .cabal.
+## Update yaml and cabal
+The `package.yaml` file contains some information about your project, including all the modules used in your project. From there, the compiler will generate a `.cabal` file for you. The information in the `.cabal` is then needed to actually build your project and connect all the packages included. As you add more modules to you project folder, you will need to update `package.yaml` (which will automatically update the `.cabal` file). You should almost never have to manually update the `.cabal` file.
 
-1. Navigate to …\code\drasil-example\drasil-example.cabal"
-2. Add Concept.hs file (use the same format as existing records as a guideline). 
+1. Navigate to …\code\drasil-example\package.yaml"
+2. At the bottom, add your project using the other examples as a guide. At this moment, it should look something like this:
+```
+template:
+    main: Drasil.YourExampleName.Main
+    source-dirs: ./
+    other-modules:
+    - Drasil.YourExampleName.Body
+    - Drasil.YourExampleName.Concepts
+```
 
 
-## Build your Project – run ‘make’
-1. Navigate to code\MakeFile, add your project to the list of other example projects and modify as applicable.
-2. Navigate to the code folder from git bash or your command prompt to build your project
-3. Run ‘make’ to build your project.
-4. Navigate to your project folder in ‘build’ to view your output files
-5. When you build your project, a .tex version of your SRS document will be auto-generated in your SRS folder and the .html format will be auto-generated in the website folder.
-6. By now your .html SRS file should show a blank SRS document.
-7. After the build operation is completed, check the output of your SRS in the .html file. A cascading style sheet is also autogenerated in the same folder. 
+## Build your Project – run `make`
+1. Navigate to `code\MakeFile`, add your project to the list of other example projects and modify as applicable.
+2. Navigate to the `code` folder from git bash or your command prompt to build your project.
+3. Run `make` to build your project.
+4. Navigate to your project folder in `build` to view your output files.
+5. When you build your project, a `.tex` version of your SRS document will be auto-generated in your SRS folder and the `.html` format will be auto-generated in the website folder. By now, your `.html` SRS file should show a blank SRS document.
+6. After the build operation is completed, check the output of your SRS in the `.html` file. A cascading style sheet is also autogenerated in the same folder. 
 
 ## Updating Stable folder in \code\Stable\
 ** You might have to update stable for all the other examples if you get an error differences between generated output and stable for other example. Subsequently, you need to update stable for your own project only.
