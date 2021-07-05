@@ -86,8 +86,8 @@ incoming changes (changes you just made on your branch)
 cd -
 - `cd` or `cd~` : to home directory
 - `cd <folder name>` : to given folder 
-- `cd` .. : move down once to parent folder 
-- `cd`../.. : move down twice ( cd../../.. thrice, and so on.) 
+- `cd ..` : move down once to parent folder 
+- `cd ../..` : move down twice (`cd../../..` moves thrice, and so on.) 
 - `ls`- shows everything in folder you’re in 
 - `clear`- clears terminal 
 - `mkdir- mkdir <folder name>` makes directory 
@@ -161,7 +161,7 @@ git reset -–hard origin/ master : run on master branch to reset to upstream ma
 `git push origin -u new-name`
  
 
-## [General Helpful VSCode Shortcuts](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup) 
+## [General Helpful VSCode Shortcuts](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup#general-helpful-vscode-shortcuts) 
 
 
 ## DONT'S 
