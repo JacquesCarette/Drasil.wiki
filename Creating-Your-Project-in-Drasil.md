@@ -207,7 +207,7 @@ import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivati
 
 9. At this point build your code (by running `make`) and see what you generate. You should see the sections in step 5 displayed in your SRS.
 
-## Adding more sections to the SRS Body - Add Introduction Section
+## Adding more sections to the SRS Body - Introduction Section
 You can add the ‘Introduction’ section and related sub-sections into `Body.hs`. The SRS section builder is defined in this module: 
 
 `\code\drasil-docLang\Drasil\DocLang\SRS.hs`
@@ -256,28 +256,30 @@ mkSRS = [
 7. You may choose to build your program every so often in order to keep track of errors easily.
 
 
-## Adding more sections – Add Specific System Description (SSD) Section
+## Adding more sections – Specific System Description (SSD) Section
   
 1. Before you add the SSD section, you will need to define the following parameters in body.hs using ‘Sentence’ types:
 
-a) prob: to define the problem to be solved by the system
+    - `prob` defines the problem to be solved by the system.
+    - `terms` holds the terms to be defined in the terminology section.
+    - `physSystParts` describes the physical parts of the system you intend to build.
 
-b) terms: This is used to define the terms to be defined in the terminology section
+2. Create a new file `Figures.hs` for your physical system diagram and define a function for your figure. 
+    
+    - Add a folder for your project in `..\Drasil\code\datafiles`
+    - Save your image in your project folder
+    - Add your image to your function defined in `Figures.hs`
+    - Add `Figures.hs` to your import list in `Body.hs`
 
-c) physSystParts: This is used to describe the physical parts of the system you intend to build.
-
-2. Create a module figures.hs of your physical system diagram and define a function for your figure. 
-- Add a folder for your project in ..\Drasil\code\datafiles
-
-- Save your image in your project folder
-
-- Add your image to your function defined in Figures.hs
-
-- Add Figures.hs to your import list in Body.hs
-
-3. Add SSD section and subsections to Body.hs – see excerpt from a sample project below
-![image](https://user-images.githubusercontent.com/43192745/92657507-f66ae800-f2c2-11ea-8e51-916451be0e62.png)
-
+3. Add SSD section and subsections to `Body.hs` – see excerpt from a sample project below.
+```Haskell
+SSDSec $ 
+    SSDProg -- This adds a Specific system description section and an introductory blob.
+      [ SSDProblem $ PDProg prob [] --  This adds a is used to define the problem your system will solve
+        [ TermsAndDefs Nothing terms  -- This is used to define the terms to be defined in terminology sub section
+      , PhySysDesc pendulumTitle physSystParts figMotion [] -- This defines the Physicalsystem sub-section, define the parts
+                                                            -- of the system using physSysParts, figMotion is a function in figures for the image
+```
 
 ## Adding Goal Statements section.
 
