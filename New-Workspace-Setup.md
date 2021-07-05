@@ -76,8 +76,6 @@ Stack is an easy to use toolkit for building, executing, testing, and benchmarki
 
 Stack has an amazing document repository available on their [Read the Docs Official Website](https://docs.haskellstack.org/en/stable/README/). It has an [Installation Guide](https://docs.haskellstack.org/en/stable/README/#how-to-install), [Quickstart Guide](https://docs.haskellstack.org/en/stable/README/#quick-start-guide), [User Guide](https://docs.haskellstack.org/en/stable/GUIDE/), and much more!
 
-Note: we currently build Drasil against GHC 8.8.4/Stack LTS 16.31.
-
 ### Installation
 
 Please follow the related instructions to your operating system.
@@ -130,7 +128,7 @@ curl -sSL https://get.haskellstack.org/ | sh
 To confirm you've successfully installed stack, you should run ```stack --help``` in your terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
 
 ### Pinning your Stack Version
-If you later experience issues with `.cabal` files being frequently rebuilt, you may pin your `stack` version against our LTS's preferred version. In your terminal window, please run `stack upgrade --binary-version 2.5.1` and it should stop frequently rebuilding the `.cabal` files.
+If you later experience issues with `.cabal` files being frequently rebuilt, you may pin your `stack` version against our LTS's preferred version. In your terminal window, please run `stack upgrade --binary-version CURRENT_STACK_VERSION` (e.g., `2.5.1`) and it should stop frequently rebuilding the `.cabal` files.
 
 ## VSCode
 
@@ -208,6 +206,8 @@ CTRL+F2 - Select all occurrences of a word
  
 
 simply switch out CTRL for CMD if you’re using macOS 
+
+
 # Working with Drasil
 TODO
 
