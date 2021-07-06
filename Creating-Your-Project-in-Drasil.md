@@ -282,16 +282,15 @@ SSDSec $
                                                             -- of the system using physSysParts, figMotion is a function in figures for the image
 ```
 
-### Goal Statements section.
+### Goal Statements section
 
 1. Add a new subsection to `mkSRS` after `PhysSysDesc` so that the SSD section looks like this:
 ```Haskell
 SSDSec $ 
-    SSDProg -- This adds a Specific system description section and an introductory blob.
-      [ SSDProblem $ PDProg prob [] --  This adds a is used to define the problem your system will solve
-        [ TermsAndDefs Nothing terms  -- This is used to define the terms to be defined in terminology sub section
-      , PhySysDesc pendulumTitle physSystParts figMotion [] -- This defines the Physicalsystem sub-section, define the parts
-                                                            -- of the system using physSysParts, figMotion is a function in figures for the image
+    SSDProg
+      [ SSDProblem $ PDProg prob []
+        [ TermsAndDefs Nothing terms
+      , PhySysDesc pendulumTitle physSystParts figMotion []
       , Goals goalsInputs] -- This adds a goals section and goals input is defined for the preamble of the goal.
 ```
 2. The `goalsInputs` function defines the preamble of your goal statement. You can define `goalsInputs` in `Body.hs` or in a new `Goals.hs` file. For this guide, we will use a new `Goals` module.
@@ -321,29 +320,37 @@ motionMass = cic "motionMass"
 9. Add all other required parameters to your import list.
 10. Add your module to `package.yaml`
 
-### Adding Assumptions Section
+### Assumptions Section
 
-1. Declare assumption section – Add “Assumption” section to makeSRS function in Body.hs.
-2. Create a new module “Assumptions.hs” and define the functions for your assumptions.
-3. Determine and define your assumption functions in your assumption module e.g.
+1. Declare assumptions section – Add `Assumptions` section to `makeSRS` function in `Body.hs`.
+2. Create a new module `Assumptions.hs` and add the necessary imports (`Language.Drasil`, possibly `Utils.Drasil`, and `assumpDom` from `Data.Drasil.Concepts.Documentation`). 
+3. Determine and define your assumption functions in your assumption module. Each individual assumption should be a `ConceptInstance` type. This can be done using the `cic` constructor.
+4. Use the `assumpDom` keyword in the last argument of the definition of your assumptions. `assumpDom` gives a domain (`UID`) to all the assumptions defined.
+5. Then group them together into a list named `assumptions`. E.g.
+```Haskell
+assumptions :: [ConceptInstance]
+assumptions = [pend2DMotion, cartCoord, cartCoordRight, yAxisDir, startOrigin]
 
-![image](https://user-images.githubusercontent.com/43192745/95663720-7d53f000-0b0f-11eb-9709-f2fa50be0341.png)
+pend2DMotion, cartCoord, cartCoordRight, yAxisDir, startOrigin :: ConceptInstance
+pend2DMotion    = cic "pend2DMotion"      pend2DMotionDesc    "pend2DMotion"    assumpDom
+```
 
-4. Define ‘Assumption’ with ConceptInstance type.
-5. Use assumpDom keyword and the definition of your assumptions.
-6. ‘assumpDom’ gives a UID to all the assumptions defined.
-7. Plug your module into code\drasil-example\drasil-example.cabal
-8. Remember to import the required modules into Assumptions.hs including:
-  ** import Data.Drasil.Concepts.Documentation (assumpDom)
-9. Import Assumption module into Body.hs. 
-10. To create a section for assumption in body.hs, add assumption to SymbMap. (An efficient way to do this is to create a function that will hold the assumption and other sections of the SRS).Add concIns to SymbMap ‘section’ constructor in Body.hs
+6. Plug your module into the `package.yaml` file.
+7. Remember to import any modules used (from step 2 and from those used for defining your assumptions) into `Assumptions.hs` including:
+```Haskell
+import Data.Drasil.Concepts.Documentation (assumpDom)
+```
+8. Import the `Assumptions.hs` module into `Body.hs`. 
+9. To create a section for assumption in `Body.hs`, we will need to add `assumptions` to `symbMap`. An efficient way to do this is to create a function that will hold the assumptions and other sections of the SRS. So, we create `concIns` as a way of gathering these sections before putting them in our `symbMap`. Add `assumptions` and `goals` to `concIns` and then add `concIns` to `symbMap` in Body.hs. Note: As you continue to build your SRS, you will add more arguments to `concIns`.
+```Haskell
+concIns :: [ConceptInstance]
+concIns = assumptions ++ goals
+```
 
-![image](https://user-images.githubusercontent.com/43192745/95671244-74403e80-0b62-11eb-9c03-168497ec0bfb.png)
+11. Run `make` to build your program.
 
-Note: As you continue to build your srs, you will add more arguements to concIns
-11. Run “make” to build your program.
+**Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your `refby` field where applicable. It will also be used for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use `refS` to refer to elements in your project. When using references, make sure to also include them in the last argument of your `symbMap` function, or else the program will not compile.
 
-**Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your refby field where applicable. It will also be use for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use ‘makeRef2S’ to refer to elements in your project
 ## Adding Theoretical Models section.
 
 1. Declare the TM section in SRSDecl 
