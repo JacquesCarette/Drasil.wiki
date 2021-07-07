@@ -374,42 +374,81 @@ tMods :: [TheoryModel]
 tMods = [theoryModel1, theoryModel2]
 ```
 8. Add `tMods` to `symbMap`. Also add `tMods` to the last argument of `symbMap` after mapping them through the `ref` function.
-8. If you have any references for your theoretical models, add a `References.hs` file to your working folder. See example projects for sample reference module.
-9. Import the necessary modules.
-10. Plug your file into `package.yaml`.
-11. Build your project.
+9. If you have any references for your theoretical models, add a `References.hs` file to your working folder. See example projects for sample reference module.
+10. Import the necessary modules.
+11. Plug your file into `package.yaml`.
+12. Build your project.
 
 ## Adding General Definition section
-**General Definitions would usually include derivations of the equations. This is already included in the general definition’s constructor.
-** You will be able to build your derivation equation and sentences and weave then together.
-** \drasil-theory\Theory\Drasil contains the constructors that will be used for constructing your General Definitions.
-** gd and gdNoRefs (No references) are the 2 constructors used for defining General definitions
-1. Add General definition section to srsDecl constructor in body.hs as shown
-![image](https://user-images.githubusercontent.com/43192745/96713509-b6d9f600-136e-11eb-9969-0788e46783a7.png)
-2. Add GenDefs to SymbMap in Body.hs
-![image](https://user-images.githubusercontent.com/43192745/96713793-264fe580-136f-11eb-8f88-8d598436d193.png)
-3. Create Gendefs.hs module in your working folder, this module will hold all your general definitions and derivations.
-4. Connect Gendefs.hs in example.cabal
-5. Define the functions to hold your general definitions with type GenDefn: genDefns :: [GenDefn]
-6. Add your new module to body.hs to display the components of this module in the corresponding section.
-7. You might need to add another module Unitals.hs. You will need to define some concepts, parameters, functions or variables locally in Unitals.hs to be used specifically for your projects. These in GenDefs module and other modules.(see example projects unital files. Unitals.hs will also be used to define.
-8. Define functions for your derivations sentences and equations.
-9. Add descriptions to your derivation functions and equations
-10. You can use the ‘weave’ function to connect your derivation sentences and equations to generate your derivation section for each item.
+- General Definitions usually include derivations of the equations used in your project. This is held by the general definition's constructor.
+- You will be able to build your derivation equation and sentences and weave then together. 
+- `\drasil-theory\Theory\Drasil` contains the constructors that will be used for constructing your general definitions. `gd` and `gdNoRefs` (for general definitions with no references) are the two constructors used for defining general definitions.
+1. Add General definition section to `SRSDecl` constructor in `Body.hs` as shown:
+```Haskell
+        , TMs [] (Label : stdFields)
+        , GDs [] ([Label, Units] ++ stdFields) ShowDerivation
+```
+2. Create a `Gendefs.hs` module in your working folder. This module will hold all your general definitions and derivations.
+3. Define the functions to hold your general definitions with type `GenDefn`: 
+```Haskell
+genDefns :: [GenDefn]
+genDefns = [genDef1, genDef2]
+```
+4. Define functions for your derivations sentences and equations.
+5. Add descriptions to your derivation functions and equations.
+6. You can use the `weave` function to connect your derivation sentences and equations to generate your derivation section for each item. Here is an excerpt from Pendulum. Note `angFrequencyDeriv`'s use of `weave`:
+```Haskell
+angFrequencyDeriv :: Derivation
+angFrequencyDeriv = mkDerivName (phraseNP (angularFrequency `the_ofThe` pendulum)) (weave [angFrequencyDerivSents, map eS E.angFrequencyDerivEqns])
 
-![image](https://user-images.githubusercontent.com/43192745/99892032-6f30dd80-2c3e-11eb-8dc6-d05aaa8be2a1.png)
- 
-11. If you have used parameters from Unitals in your GenDefs module, Remember to add to import list as required.
-12. Populate the following parameter with values and define the values as functions in your Unitals module.
-e.g ![image](https://user-images.githubusercontent.com/43192745/96744172-c23f1880-1392-11eb-99d7-bb78d7d4b951.png)
+angFrequencyDerivSents :: [Sentence]
+angFrequencyDerivSents = [angFrequencyDerivSent1, angFrequencyDerivSent2, angFrequencyDerivSent3,
+                      angFrequencyDerivSent4, angFrequencyDerivSent5, angFrequencyDerivSent6, angFrequencyDerivSent7]
 
-**E.g symbols in the above example is used to define all the symbols for concepts used throughout your project
-**Inputs: is used to define all the input variable parameters and similarly outputs. Symbols will then be added to your symbMap in body.hs. See sample below:
+angFrequencyDerivSent1, angFrequencyDerivSent2, angFrequencyDerivSent3,
+     angFrequencyDerivSent4, angFrequencyDerivSent5, angFrequencyDerivSent6, angFrequencyDerivSent7 :: Sentence
+angFrequencyDerivSent1 = foldlSentCol [S "Consider the", phrase torque, S "on a", phrase pendulum +:+. definedIn'' newtonSLR,
+                  S "The", phrase force, S "providing the restoring", phrase torque `S.is` phraseNP (the component `NP.of_`
+                  (weight `ofThe` pendulum)), S "bob that acts along the" +:+. phrase arcLen,
+                  (phrase torque `S.isThe` phrase len) `S.the_ofTheC` S "string", ch lenRod, S "multiplied by", phrase component
+                  `S.the_ofThe` S "net", phrase force, S "that is perpendicular to", S "radius" `S.the_ofThe` (S "arc" !.),
+                  S "The minus sign indicates the", phrase torque, S "acts in the opposite", phraseNP (direction `ofThe`angularDisplacement)]
+angFrequencyDerivSent2 = S "So then"
+angFrequencyDerivSent3 = S "Therefore,"
+--etc.
+```
+7. Add your new module to `Body.hs` to display the components of this module in the corresponding section.
+8. Add `genDefs` to `symbMap` in `Body.hs`, replacing the existing list `([] :: [GenDefn])` with `genDefs`.
+9. Connect `GenDefs.hs` in `package.yaml`.
+10. You might need to add another module `Unitals.hs`. You will need to define some concepts, parameters, functions or variables locally in this new `Unitals.hs` module to be used specifically for your projects. These are often used in the `GenDefs` module and other modules. See example projects for a better understanding of unital files.
+11. If you have used parameters from `Unitals.hs` in your `GenDefs` module, remember to add to the import list as required.
+12. Populate the following parameters in the `si` function (in `Body.hs`) with the values defined as functions in your `Unitals` module. It should now look something like this:
+```Haskell
+  _purpose     = [],
+  _quants      = symbols, -- used to define all the symbols for concepts used throughout your project
+  _concepts    = [] :: [DefinedQuantityDict],
+  _instModels  = iMods,
+  _datadefs    = dataDefs,
+  _configFiles = [],
+  _inputs      = inputs, -- used to define all the input variable parameters
+  _outputs     = outputs, -- used to define all the output variable parameters
+  _defSequence = [] :: [Block QDefinition],
+```
 
-![image](https://user-images.githubusercontent.com/43192745/96745203-de8f8500-1393-11eb-9290-0b191ecab950.png)
-10. Add ‘map nw symbols’ to useDB and symbMap functions in body.hs to display all unit symbols.
-11. Import all the required modules
-12. Build your project with make or the executable name in cabal e.g make diff_dblpendulum for DblPendulum project
+13. See sample below for an example from Pendulum of defining `symbols`, `inputs`, and `outputs`:
+```Haskell
+symbols :: [QuantityDict]
+symbols = map qw unitalChunks ++ map qw unitless
+
+inputs :: [QuantityDict]
+inputs = map qw [LenRod, QP.force]
+
+outputs :: [QuantityDict]
+outputs = map qw [QP.position
+```
+14. Add `map nw symbols` to `usedDB` and `symbMap` functions in `Body.hs` to display all unit symbols.
+15. Import all the required modules and remember to add `Unitals` to `package.yaml`.
+16. Build your project with `make` or the executable name in the cabal file. For example, `make diff_dblpendulum` for the DblPendulum project.
 
 
 
