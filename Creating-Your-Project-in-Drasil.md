@@ -428,7 +428,7 @@ angFrequencyDerivSent3 = S "Therefore,"
   _quants      = symbols, -- used to define all the symbols for concepts used throughout your project
   _concepts    = [] :: [DefinedQuantityDict],
   _instModels  = iMods,
-  _datadefs    = dataDefs,
+  _datadefs    = [],
   _configFiles = [],
   _inputs      = inputs, -- used to define all the input variable parameters
   _outputs     = outputs, -- used to define all the output variable parameters
@@ -452,62 +452,115 @@ outputs = map qw [QP.position
 
 
 
-## Adding Data Definitions and Acronymn section
+## Adding Data Definitions and Acronym section
 
-1. Add data definition section to mkSRS in Body.hs
-2. Add a new new module to your project folder named DataDefs.hs
-3. The constructors for Data definitions can be found here:
-"C:\Drasil\code\drasil-theory\Theory\Drasil\DataDefinition.hs"
+1. Add data definition section to `mkSRS` in `Body.hs`:
+```Haskell
+        , TMs [] (Label : stdFields)
+        , GDs [] ([Label, Units] ++ stdFields) ShowDerivation
+        , DDs [] ([Label, Symbol, Units] ++ stdFields) ShowDerivation
+```
+2. Add a new new module to your project folder named `DataDefs.hs`.
+3. The constructors for creating data definitions can be found here:
+`\code\drasil-theory\Theory\Drasil\DataDefinition.hs`
 4. Add the constructors to the list of imports.
-5. In your new module, define a list of all your general definition functions using [DataDefinition] type. E.g
-![image](https://user-images.githubusercontent.com/43192745/96758236-84e38680-13a4-11eb-97b4-20f3df89af46.png)
-6. Add the list function in pt 6 above to si in Body.hs e.g datadefs = dataDefs
-7. Add all parameters, symbols and units used in DataDefs to symbMap accordingly. See Body.hs modules for example projects for more help
-8. Remember to add all symbols used in this module to symbols function in Unitsls.hs and add to import list as applicable.
-9. Add (map unitWrapper [here add the units used e.g metre]). This should replace ([] :: [UnitDefn]) in symbMap
+5. In your new module, define a list of all your general definition functions using the `DataDefinition` type. E.g
+```Haskell
+dataDefs :: [DataDefinition]
+dataDefs = [positionIX, positionIY]
+```
+6. Add the list function in step 6 above to `si` in `Body.hs` so that the parameter is filled in like so:
+```Haskell
+  _instModels  = iMods,
+  _datadefs    = [],
+  _configFiles = [],
+```
+7. Add all parameters, symbols and units used in `dataDefs` to `symbMap` accordingly. See the `Body.hs` modules from the example projects for more help.
+8. Remember to add all symbols used in this module to symbols function in `Unitsls.hs` and add to imports as applicable.
+9. To `symbMap`, replace `([] :: [UnitDefn])` with:
+```Haskell
+(map unitWrapper [{-add the units used here, ex. metre, second, etc.-}])
+```
 
-10. If you have used acronyms (which you must have if you have created any of the above modules), crate a function for the list of acronyms used e.g
+10. If you have used acronyms (which you must, if you have created any of the above modules), create a function for the list of acronyms used. For example:
+```Haskell
+acronyms :: [CI]
+acronyms = [twoD, assumption, dataDefn, genDefn, goalStmt, inModel,
+  physSyst, requirement, srs, thModel, typUnc]
+```
 
-![image](https://user-images.githubusercontent.com/43192745/96764819-eeb15f80-13a7-11eb-8d44-05f81d93cb27.png)
-
-11. Add acronymns to symbMap in Body.hs and add appropriate imports
-12. add acronymns to usedDb chunk database, add symbols also if you have not already done so.
-![image](https://user-images.githubusercontent.com/43192745/99419150-c7c44b80-28c9-11eb-92f1-b9019c2bd97d.png)
-
-12. Add module to example.cabal
-13. Build your project
+11. Add `acronyms` to `symbMap` in `Body.hs` and add appropriate imports.
+12. add `acronyms` and `symbols` to `usedDB` if you have not already done so. It should look like this:
+```Haskell
+usedDB :: ChunkDB
+usedDB = cdb ([] :: [QuantityDict]) (map nw acronyms ++ map nw symbols) ([] :: [ConceptChunk])
+  ([] :: [UnitDefn]) [] [] [] [] [] [] [] ([] :: [Reference])
+```
+12. Add module to `package.yaml`.
+13. Build your project.
 
 ## Adding Instance Model Section
-1. Create a new module IMods.hs
-2. Add Instance Model section to mkSRS function in Body.hs. e.g. 
+1. Add the Instance Model section to `mkSRS` function in `Body.hs`. It should look similar to this:
+```Haskell
+        , TMs [] (Label : stdFields)
+        , GDs [] ([Label, Units] ++ stdFields) ShowDerivation
+        , DDs [] ([Label, Symbol, Units] ++ stdFields) ShowDerivation
+        , IMs [] ([Label, Input, Output, InConstraints, OutConstraints] ++ stdFields) ShowDerivation
+```
+2. Create a new module `IMods.hs`
+3. Include your new module in `package.yaml`.
+4. In `symbMap`, replace `([] :: [InstanceModel])` with `iMods`.
+5. In IMods.hs, create a new function `iMods` with type `[InstanceModel]` to declare your list of IM functions. E.g.
+```Haskell
+iMods :: [InstanceModel]
+iMods = [iMod1, iMod2]
+```
+6. Start defining your IM functions. See `\code\drasil-theory\Theory\Drasil\InstanceModel.hs` for various constructors you can use in defining your instance model. Also see example projects or [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/doc-index-All.html) for help. The arguments are used as follows: 
+    - Declare your IM constructor and the IM relational concept in the first argument.
+    - Define your input and output constraints in the next argument. Ensure that your input and output constraints are already declared or defined in your `Unitals.hs` file.
+    - Your IMs should have derivations, declare the derivation function name and use it in the third argument.
+    - Declare a reference name for your IM function as a `String` in the fourth argument
+    - You can declare a list of functions for adding notes to your IM where applicable in the fifth argument.
 
-3. Include your new module in example.cabal
-4. In SymbMap, replace ([] :: [InstanceModel]) with iMods
-5. In IMods.hs, declare your module
-6. Create a new function iMods with type [InstanceModel] to declare your list of IM functions.
-7. See \code\drasil-theory\Theory\Drasil\InstanceModel.hs for various constructors you can use in defining your instance model.
-** See example project for help
-8. Start defining your IM functions. E.g.
-![image](https://user-images.githubusercontent.com/43192745/99345924-6ff1fa00-2861-11eb-8e35-d2e593ba4a03.png)
+Your instance model will look something like this excerpt from Pendulum:
+```Haskell
+angularDisplacementIM :: InstanceModel
+angularDisplacementIM = imNoRefs (OthModel angularDisplacementRC)
+  [qwC lenRod $ UpFrom (Exc, exactDbl 0)
+  ,qwC initialPendAngle $ UpFrom (Exc, exactDbl 0)
+  , qwC gravitationalAccel $ UpFrom (Exc, exactDbl 0)]
+  (qw pendDisplacementAngle) [UpFrom (Exc, exactDbl 0)]
+  (Just angularDisplacementDeriv) "calOfAngularDisplacement" [angularDispConstraintNote]
+```
 
-9. Declare your IM constructor and the IM relational concept see blue arrow.
-10. Define your input and output constraints – see red arrow above – Ensure that your input and output constraints are already declared or defined in your Unitals.hs
-11. Your IMs should have derivations, declare the derivation function name – see white arrow
-12. Declare a reference name for your IM function – see yellow arrow
-13. You can declare a list of functions for adding notes to your IM where applicable – see green arrow.
-14. Define your RelationalConcept by defining the equation of your IM and define a label for your IM (blue arrow below) E.g 
-![image](https://user-images.githubusercontent.com/43192745/99355236-ec8ed380-2875-11eb-89fd-717e547a9f65.png)
-15. Define functions for your derivation, declared in pt. 11 above (you will need the ‘weave’ function to combine derivation sentences and equations)- see example projects.
-**sample
-![image](https://user-images.githubusercontent.com/43192745/99359127-8f4a5080-287c-11eb-8ff6-5a818f1bc8a0.png)
+7. Define your `RelationalConcept` by defining the equation and a label for your IM. E.g 
+```Haskell
+angularDisplacementRC :: RelationConcept
+angularDisplacementRC = makeRC "angularDisplacementRC" (nounPhraseSP "calculation of angular displacement") -- Label goes here.
+  EmptyS $ apply1 pendDisplacementAngle time $= sy initialPendAngle `mulRe` cos ( sy angularFrequency `mulRe` sy time) -- Equation goes here.
+```
+8. Define functions for your derivation, declared in the third argument of your instance model. You will need the weave function to combine derivation sentences and equations. See example projects for more details. Here is an excerpt from Pendulum for the top-level `angularDisplacementDeriv` function (which is used in `angularDisplacementTM` as shown above):
+```Haskell
+angularDisplacementDeriv :: Derivation
+angularDisplacementDeriv = mkDerivName (phrase angularDisplacement) (weave [angularDisplacementDerivSents, map eS angularDisplacementDerivEqns])
 
-16. Define separate functions for your derivation sentences and equations. 
-17. Define functions for notes where applicable, as declared in pt. 13 above. E.g
-![image](https://user-images.githubusercontent.com/43192745/99360082-0af8cd00-287e-11eb-9d38-09346ef7691b.png)
+angularDisplacementDerivSents :: [Sentence]
+angularDisplacementDerivSents = [angularDisplacementDerivSent1, angularDisplacementDerivSent2, angularDisplacementDerivSent3,
+                             angularDisplacementDerivSent4, angularDisplacementDerivSent5]
+```
 
-18. Add all the required imports
-19. Update symbols function in unitals where applicable.
-20. Update chunk database as applicable.
+9. Define separate functions for your derivation sentences and equations. 
+10. Define functions for notes where applicable, as declared in the fifth argument of your instance model. E.g.
+```Haskell
+angularDispConstraintNote :: Sentence
+angularDispConstraintNote = foldlSent [atStartNP (the constraint),
+     eS (sy initialPendAngle $> exactDbl 0) `S.is` (S "required" !.),
+     atStartNP (the angularFrequency) `S.is` definedIn'' angFrequencyGD]
+```
+
+11. Add all the required imports.
+12. Update `symbols` function in `Unitals.hs` where applicable.
+13. Update the chunk database (`symbMap`) as applicable.
 
 ## Adding Constraints and Properties of a Correct Solution Section
 
