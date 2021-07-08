@@ -4,8 +4,8 @@
     - [Getting Started](#getting-started)
     - [Sub-packages in Drasil](#sub-packages-in-drasil)
 2. [Creating Your Project in Drasil](#creating-your-project-in-drasil)
-    - [Adding a New User and Project Sub-Folder](#adding-a-new-user-and-creating-project-sub-folder-from-template-folder)
-    - [Creating a Blank Software Requirements Specification (SRS) Template](#creating-a-blank-srs-template-for-your-project-follow-the-steps-below)
+    - [Adding a New User and Project Sub-Folder](#adding-a-new-user-and-project-sub-folder)
+    - [Create a Blank Software Requirements Specification (SRS) Template](#create-a-blank-srs-template-for-your-project)
     - [Modifying `Main.hs`](#modifying-mainhs-for-your-software)
     - [Create Sections in `Body.hs`](#creating-sections-in-your-srs-template-within-bodyhs)
     - [Update `yaml` and `cabal` Files](#update-yaml-and-cabal-files)
@@ -24,7 +24,7 @@
     - [Adding Instance Models Section](#adding-instance-models-section)
     - [Adding Constraints and Properties of a Correct Solution Section](#adding-constraints-and-properties-of-a-correct-solution-section)
     - [Adding Requirements Section](#adding-requirements-section)
-    - [Adding Non-Functional Requirements Section(#adding-non--functional-requirements-section)
+    - [Adding Non-Functional Requirements Section](#adding-non--functional-requirements-section)
     - [Adding Likely and Unlikely Changes](#adding-likely-and-unlikely-changes)
     - [Adding Other Sections](#adding-other-sections)
     - [Adding Traceability Section](#adding-traceability-section)
@@ -83,7 +83,7 @@ After all installation tasks and forking is completed and you are able to run ex
 - Sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
 
 
-## Adding a New User and Creating Project Sub-Folder
+## Adding a New User and Project Sub-Folder
 
 1. If you are a new user, add your information `Peoples.hs` in `\code\drasil-data\Data\Drasil\People.hs`. Create a new row and follow the same format to add your name, using the different [`person`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:person) functions as needed.
 
