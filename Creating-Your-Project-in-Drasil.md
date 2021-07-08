@@ -41,13 +41,13 @@
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Drasil also contains concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests for your project. See the [Contributor's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide) for more details
 5. In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
-6. Check out the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html) for Drasil. A [full version](https://jacquescarette.github.io/Drasil/docs/full/index.html) is also available.
+6. Refer to the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html) for Drasil. A [full version](https://jacquescarette.github.io/Drasil/docs/full/index.html) is also available.
 7. We would like to keep improving this user guide based on your feedback. Please create issue(s) on GitHub with what you think is missing, unclear, or should be included as you follow this guide. You can assign issues to @oluowoj
 
 
 ## Getting Started: 
 
-- Instructions on how to build a virtual machine (optional)
+- Instructions on how to build a virtual machine for [Linux on Windows](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (optional)
 - Instructions on how to fork the Drasil repo and enable [continuous integration](https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions). This is required to create your project in Drasil.
 - [Setting up your workspace](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup)
 
@@ -78,7 +78,7 @@ structure (`ChunkDB`).
 
 # Creating Your Project in Drasil
 
-After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use Visual Studio Code, Sublime or any other editor that you are familiar with.
+After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use [Visual Studio Code](https://code.visualstudio.com/), [Sublime](https://www.sublimetext.com/) or any other editor that you are familiar with.
 - VS Code makes it easier to search folders and sub-folders.
 - Sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
 
@@ -205,7 +205,7 @@ Make complete, checking logs
 ### GitHub Actions / Builds & Tests
 If you'd like to test your new project against the existing build scripts, please include `[workflow-trigger]` in a commit message when pushing your work. This will force our Drasil build workflow to run on your branch, and you will be able to view logs of the run under the "Actions" tab. Alternatively, if you are working in a branch that already has a PR attached to it, it will automatically build and test without the `[workflow-trigger]` in your commit message. You may then view the logs related to your test run by finding the Action run linked to your commit/PR, or by visiting the "Actions" page and looking for your triggered test run.
 
-For more information about our automated tests, please see our [Contributer's Guide documentation](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#github-actions--builds--tests).
+For more information about our automated tests, please see our [Contributor's Guide documentation](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide#github-actions--builds--tests).
 
 ## Logging
 
