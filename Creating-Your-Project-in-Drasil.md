@@ -676,6 +676,7 @@ For more information regarding the different possible sections, please visit the
 ```Haskell
   OffShelfSonsSec $ OffShelfSolnsProg offShelfSols,
   TraceabilitySec $ TraceabilityProg $ traceMatStandard si
+```
 2. Update Drasil.DocLang import list:
 ![image](https://user-images.githubusercontent.com/43192745/99891950-8cb17780-2c3d-11eb-800b-cd17662bd4a3.png)
 3. Traceability graphs should now automatically generate when you build your code.
@@ -710,7 +711,7 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [
 ## Modify `Main.hs`
 1. Navigate to `code\drasil-example\yourProjectName`. Then, mirror the `Main.hs` file from either `GlassBR` or `NoPCM`.
 2. Copy the content of the `Main.hs` file and paste in your `Main.hs` project file. Keep in mind there are some elements in the file that you already have in you your `Main.hs` file, so carefully delete duplicated or unwanted texts and modify the other content to suit your project.
-3. Begin by modifying your design choices: see Chapter 6 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542) for information
+3. Begin by modifying your design choices: see Chapter 6 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542) for more information.
 4. Update your import list as required:
 ```Haskell
 import Language.Drasil.Code (Choices(..), CodeSpec, codeSpec, Comments(..),
