@@ -2,7 +2,7 @@
 Welcome to the Drasil wiki!
 
 ## Getting Started with Drasil
-If you're looking to contribute to Drasil, please have a look at the [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
+If you're looking to contribute to Drasil, please have a look at the [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide) and [New Workspace Setup](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup).
 
 ## Building with Drasil
 If you're looking to build your project with Drasil, please have a look at the [Creating Your Project in Drasil Guide](https://github.com/JacquesCarette/Drasil/wiki/Creating-Your-Project-in-Drasil).
