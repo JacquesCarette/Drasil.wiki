@@ -667,54 +667,69 @@ correctDesc, portableDesc :: Sentence
 ```Haskell
   UCsSec,
   OffShelfSonsSec $ OffShelfSolnsProg offShelfSols,
+```
+For more information regarding the different possible sections, please visit the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/drasil-docLang-0.1.26.0/Drasil-DocLang.html) for document language.
 
 
-## Adding traceability section
+## Adding Traceability Section
 1. Plug in the traceability section in mkSRS function
-![image](https://user-images.githubusercontent.com/43192745/99891918-1e6cb500-2c3d-11eb-8cd4-faad951b5cf3.png)
-2. Update doc.Lang import list 
+```Haskell
+  OffShelfSonsSec $ OffShelfSolnsProg offShelfSols,
+  TraceabilitySec $ TraceabilityProg $ traceMatStandard si
+2. Update Drasil.DocLang import list:
 ![image](https://user-images.githubusercontent.com/43192745/99891950-8cb17780-2c3d-11eb-800b-cd17662bd4a3.png)
-3. Build you code, you should see your traceability graphs generated.
+3. Traceability graphs should now automatically generate when you build your code.
 
 ## Things to note:
 
-1. Ensure that all the units used in your project are added to unit map in SymbMap function i.e chunk database
-2. helper function to build unitals is found here:
-Drasil-lang/language/Drasil/chunk/unitals.hs
-3. Remember to create functions in unitals.hs to store your input and output parameters.
-4. If you have used any references, remember to add the below code into body, to display your references:
-
+1. Ensure that all the units used in your project are added to unit map in `symbMap` function. The chunk database needs to know this information in order to print the SRS.
+2. Helper function to build unitals are found here:
+`Drasil-lang/language/Drasil/chunk/Unitals.hs`
+3. Remember to create functions in `Unitals.hs` to store your input and output parameters.
+4. If you have used any references, remember to add the below code into `Body.hs` to display your references:
+```Haskell
 refDB :: ReferenceDB
 refDB = rdb citations concIns
+```
 
-5. Add acronymns and symbols to useDB chunk database to display your acronymns and symbols tables
+5. Reminder to add `acronymns` and `symbols` to `usedDB` chunk database to display your acronymns and symbols tables:
+```Haskell
 usedDB :: ChunkDB
 usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [ConceptChunk])([] :: [UnitDefn]) [] [] [] [] [] [] []
+```
+6. Also, you will need to gather anything that is `Referable` into the last argument of `symbMap`. Map `ref` across any function of the following type: `Section`, `LabelledContent`, `Citation`, `DataDefintion`, `InstanceModel`, `GeneralDefinition`, `TheoryModel`, and `Reference`. Then, put every `Reference` you made into a list and then into `symbMap`.
+
+# Code generation:
+
+1. Please refer to `NoPCM` or `GlassBR` to generate code for your project from Drasil.
+2. The `NoPCM` example can be referred to, if your project requires an ODE, otherwise, you can refer to the `GlassBR` example.
+3. Before you generate your code, ensure your `SystemInformation` structure is correct, particularly the inputs, outputs, relations, and constraints should be filled in and correct.
+4. The Drasil code generator requires that you set design variabilities for your code. An overview of design variabilities can be found in Chapter 6 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542).
 
 
+## Modify `Main.hs`
+1. Navigate to `code\drasil-example\yourProjectName`. Then, mirror the `Main.hs` file from either `GlassBR` or `NoPCM`.
+2. Copy the content of the `Main.hs` file and paste in your `Main.hs` project file. Keep in mind there are some elements in the file that you already have in you your `Main.hs` file, so carefully delete duplicated or unwanted texts and modify the other content to suit your project.
+3. Begin by modifying your design choices: see Chapter 6 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542) for information
+4. Update your import list as required:
+```Haskell
+import Language.Drasil.Code (Choices(..), CodeSpec, codeSpec, Comments(..),
+  Verbosity(..), ConstraintBehaviour(..), ImplementationType(..), Lang(..), 
+  Modularity(..), Structure(..), ConstantStructure(..), ConstantRepr(..), 
+  InputModule(..), AuxFile(..), Visibility(..), defaultChoices)
+```
+8. Update the `MakeFile` in the `code` folder.
+9. You may need to use some of the following functions, so add some or all of these imports to `Body.hs` as applicable:
+```Haskell
+import Language.Drasil.Code (relToQD, quantvar, listToArray)
+import Data.Drasil.ExternalLibraries.ODELibraries (scipyODESymbols, osloSymbols,
+  arrayVecDepVar, apacheODESymbols, odeintSymbols)
+import Database.Drasil (Block(Parallel), ChunkDB, ReferenceDB,
+  SystemInformation(SI), cdb, rdb, refdb, _authors, _purpose, _concepts,
+  _constants, _constraints, _datadefs, _instModels, _configFiles, _defSequence,
+  _inputs, _kind, _outputs, _quants, _sys, _sysinfodb, _usedinfodb)
+```
 
-## Code generation:
-
-1. Please refer to noPCM, or GlassBR to generate code for your project from Drasil
-2. NoPCM example can be referred to, if your project requires an ODE, otherwise, you can refer to GlassBR example.
-3. Before you generate your code, ensure your SystemInformation structure is correct, particularly the inputs and outputs, relations, and constraints should be filled in and correct.
-4. Drasil code generator requires that you set design variabilities for your code. An overview of design variabilities can be found in chapter 6 of this document. https://macsphere.mcmaster.ca/handle/11375/25542
-
-5. 
-
-
-##Modify Main.hs
-1. Navigate to \code\drasil-example\<project example, you want to mirror either GlassBR or NoPCM’s Main.hs
-2. Copy the content of Main.hs file and paste in your Main.hs project file. Keep in mind there are some elements in the file that you already have in you your main.hs file, so carefully delete duplicated or unwanted texts and modify other texts to suit your project.
-3. Begin by modifying your design choices: see https://macsphere.mcmaster.ca/handle/11375/25542 (chapter 6) for information
-4. Update your import list as required e.g
-![image](https://user-images.githubusercontent.com/43192745/100123145-32d0cd80-2e48-11eb-9dcb-c3b3586867b5.png)
-8. Update MakeFile.hs in code folder
-9. Use import list below as applicable in Body.hs
-![image](https://user-images.githubusercontent.com/43192745/100122505-72e38080-2e47-11eb-8a02-4af070e1b275.png)
-
-![image](https://user-images.githubusercontent.com/43192745/100122877-edac9b80-2e47-11eb-9d97-452ab990f641.png)
-
-10. Run ‘make’
-11. Your build folder should contain a src folder
+10. Run `make`.
+11. Your build folder should now contain a `src` folder.
 
