@@ -1,18 +1,55 @@
-# Tips to get started
+# Contents
+
+1. [Tips to Get Started](#tips-to-get-started)
+    - [Getting Started](#getting-started)
+    - [Sub-packages in Drasil](#sub-packages-in-drasil)
+2. [Creating Your Project in Drasil](#creating-your-project-in-drasil)
+    - [Adding a New User and Project Sub-Folder](#adding-a-new-user-and-creating-project-sub-folder-from-template-folder)
+    - [Creating a Blank Software Requirements Specification (SRS) Template](#creating-a-blank-srs-template-for-your-project-follow-the-steps-below)
+    - [Modifying `Main.hs`](#modifying-mainhs-for-your-software)
+    - [Create Sections in `Body.hs`](#creating-sections-in-your-srs-template-within-bodyhs)
+    - [Update `yaml` and `cabal` Files](#update-yaml-and-cabal-files)
+    - [Build Your Project - Run `make`](#build-your-project--run-make)
+    - [Updating Stable](#updating-stable-folder-in-codestable)
+    - [GitHub Actions](#github-actions--builds--tests)
+    - [Logging](#logging)
+3. [Adding Sections to SRS Body](#adding-sections-to-srs-body)
+    - [Adding Introduction Section](#adding-introduction-section)
+    - [Adding Specific System Description (SSD) Section](#adding-specific-system-description-ssd-section)
+    - [Adding Goal Statements Section](#adding-goal-statements-section)
+    - [Adding Assumptions Section](#adding-assumptions-section)
+    - [Adding Theoretical Models Section](#adding-theoretical-models-section)
+    - [Adding General Definitions Section](#adding-general-definitions-section)
+    - [Adding Data Definitions and Acronym Section](#adding-data-definitions-and-acronym-section)
+    - [Adding Instance Models Section](#adding-instance-models-section)
+    - [Adding Constraints and Properties of a Correct Solution Section](#adding-constraints-and-properties-of-a-correct-solution-section)
+    - [Adding Requirements Section](#adding-requirements-section)
+    - [Adding Non-Functional Requirements Section(#adding-non--functional-requirements-section)
+    - [Adding Likely and Unlikely Changes](#adding-likely-and-unlikely-changes)
+    - [Adding Other Sections](#adding-other-sections)
+    - [Adding Traceability Section](#adding-traceability-section)
+    - [Notes](#notes)
+4. [Code Generation](#code-generation)
+    - [Modify `Main.hs`](#modify-mainhs)
+
+
+
+# Tips to Get Started
 
 1. You will be working mainly in the code folder.
 2. There are several sub-packages that you will require to create your software in drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Drasil also contains concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests for your project. See the [Contributor's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide) for more details
 5. In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
-6. Check out the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html) or a [full version of the Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/index.html) for Drasil.
-7. We would like to keep improving this user guide based on your feedback. Please create issue(s) on github with what you think is missing or not clear or needs to be included as you follow this guide. You can assign issues to @oluowoj
+6. Check out the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html) for Drasil. A [full version](https://jacquescarette.github.io/Drasil/docs/full/index.html) is also available.
+7. We would like to keep improving this user guide based on your feedback. Please create issue(s) on GitHub with what you think is missing, unclear, or should be included as you follow this guide. You can assign issues to @oluowoj
 
 
-## Instructions on how to: 
+## Getting Started: 
 
-- build a virtual machine (optional)
-- fork the Drasil repo and enable [continuous integration](https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions). This is required to create your project in Drasil.
+- Instructions on how to build a virtual machine (optional)
+- Instructions on how to fork the Drasil repo and enable [continuous integration](https://gitlab.cas.mcmaster.ca/smiths/cas741/-/tree/master/Tools/VM_Instructions). This is required to create your project in Drasil.
+- [Setting up your workspace](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup)
 
 ## Sub-packages in Drasil:
 - `drasil-lang` contains language primitives focused on mathematical
@@ -39,16 +76,14 @@ structure (`ChunkDB`).
 
 - `drasil-website` generates the homepage for the Drasil website.
 
-# Creating your project in Drasil
+# Creating Your Project in Drasil
 
 After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use Visual Studio Code, Sublime or any other editor that you are familiar with.
 - VS Code makes it easier to search folders and sub-folders.
 - Sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
 
-## Let’s get started
 
-
-## Adding a new user and creating project sub-folder from template folder
+## Adding a New User and Creating Project Sub-Folder
 
 1. If you are a new user, add your information `Peoples.hs` in `\code\drasil-data\Data\Drasil\People.hs`. Create a new row and follow the same format to add your name, using the different [`person`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:person) functions as needed.
 
@@ -69,7 +104,7 @@ For more information, please see the [documentation](https://jacquescarette.gith
 
 7. Now you are ready to start constructing your SRS.
 
-## Creating a blank SRS template for your project, follow the steps below:
+## Create a Blank SRS Template for Your Project:
 
 1. In your newly created project folder, open `Body.hs`. Modify the file to reflect your project name by replacing all instances of the word 'Template' with your project name. You can perform a find and replace operation to complete this.
 
@@ -104,19 +139,19 @@ si = SI {
 
 3. Remember to import your software system name from `Concepts.hs` into `Body.hs` as well as all other relevant modules. Once you have done this, you may totally remove the `example` and `authorName` functions from `Body.hs`. There should be no need for these functions anymore as the second step renders them unneeded. If there are, just replace them with the ones you created.
 
-## Modifying `Main.hs` for your software
+## Modifying `Main.hs` for Your Software
 		       
 1. Update your `Main.hs` file: Your main module will load all the other modules in your project to build and generate your SRS.
 2. Open the `Main.hs` file in the current folder and replace all instances of `template` with your project name, save and close.
 
 
-## Creating sections in your SRS template within `Body.hs`
+## Creating Sections in Your SRS Template Within `Body.hs`
 
 1. Start constructing your chunk database i.e `symbMap` function – As you build sections of your SRS, you will be required to fill in this database function. 
 2. Add `nw program` in the second argument of `symbMap`, and import the module where the variable `program` is defined i.e `import Data.Drasil.Concepts.Software (program)`.
 
    
-## Update `yaml` and `cabal` files
+## Update `yaml` and `cabal` Files
 The `package.yaml` file contains some information about your project, including all the modules used in your project. From there, the compiler will generate a `.cabal` file for you. The information in the `.cabal` is then needed to actually build your project and connect all the packages included. As you add more modules to you project folder, you will need to update `package.yaml` (which will automatically update the `.cabal` file). You should almost never have to manually update the `.cabal` file.
 
 1. Navigate to …\code\drasil-example\package.yaml"
@@ -131,7 +166,7 @@ yourExampleName:
 ```
 
 
-## Build your Project – run `make`
+## Build Your Project – Run `make`
 1. Navigate to `code\MakeFile`, add your project to the list of other example projects and modify as applicable.
 2. Navigate to the `code` folder from git bash or your command prompt to build your project.
 3. Run `make` to build your project.
@@ -139,7 +174,7 @@ yourExampleName:
 5. When you build your project, a `.tex` version of your SRS document will be auto-generated in your SRS folder and the `.html` format will be auto-generated in the website folder. By now, your `.html` SRS file should show a blank SRS document.
 6. After the build operation is completed, check the output of your SRS in the `.html` file. A cascading style sheet is also autogenerated in the same folder. 
 
-## Updating Stable folder in `\code\stable\`
+## Updating Stable folder in `code/stable/`
 You might have to update stable for all the other examples if you get the following error for any of the other examples. The one shown below is from the Template project: 
 ```
 -------------------------------------------
@@ -379,7 +414,7 @@ tMods = [theoryModel1, theoryModel2]
 11. Plug your file into `package.yaml`.
 12. Build your project.
 
-## Adding General Definition section
+## Adding General Definitions Section
 - General Definitions usually include derivations of the equations used in your project. This is held by the general definition's constructor.
 - You will be able to build your derivation equation and sentences and weave then together. 
 - `\drasil-theory\Theory\Drasil` contains the constructors that will be used for constructing your general definitions. `gd` and `gdNoRefs` (for general definitions with no references) are the two constructors used for defining general definitions.
@@ -452,7 +487,7 @@ outputs = map qw [QP.position
 
 
 
-## Adding Data Definitions and Acronym section
+## Adding Data Definitions and Acronym Section
 
 1. Add data definition section to `mkSRS` in `Body.hs`:
 ```Haskell
@@ -499,7 +534,7 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronyms ++ map nw symbols) ([] :: [
 12. Add module to `package.yaml`.
 13. Build your project.
 
-## Adding Instance Model Section
+## Adding Instance Models Section
 1. Add the Instance Model section to `mkSRS` function in `Body.hs`. It should look similar to this:
 ```Haskell
         , TMs [] (Label : stdFields)
@@ -581,7 +616,7 @@ angularDispConstraintNote = foldlSent [atStartNP (the constraint),
 5. Add all the required parameters to your chunk database in `Body.hs`.
 
 
-## Adding Requirements section
+## Adding Requirements Section
 
 1. Declare the requirements section in `mkSRS` (in `Body.hs`):
 ```Haskell
@@ -617,7 +652,7 @@ concIns = assumptions ++ goals ++ funcReqs
 8. Add all necessary modules and parameters to the list of imports.
 
 
-## Adding Non-Functional Requirements section
+## Adding Non-Functional Requirements Section
 
 1. Declare the non-functional requirements section in `mkSRS` function in `Body.hs`. The requirements declaration should now look like:
 ```Haskell
@@ -650,7 +685,7 @@ correctDesc, portableDesc :: Sentence
 8. If you have not already done so, add `srsDomains` to `symbMap (in the 3rd argument) in `Body.hs`.
 
 
-## Adding Likely and Unlikely Changes
+## Adding Likely and Unlikely Changes Section
 
 1. Follow above similar steps to add likely and unlikely changes sections where applicable. See sample below.
 2. Add all the required imports.
@@ -662,7 +697,7 @@ correctDesc, portableDesc :: Sentence
   UCsSec,
 ```
 
-## Adding other sections
+## Adding Other Sections
 1. You can add other sections not included explicitly in this manual into your SRS body. For example, to add an "Off the Shelf Solution" section use:
 ```Haskell
   UCsSec,
@@ -681,7 +716,7 @@ For more information regarding the different possible sections, please visit the
 ![image](https://user-images.githubusercontent.com/43192745/99891950-8cb17780-2c3d-11eb-800b-cd17662bd4a3.png)
 3. Traceability graphs should now automatically generate when you build your code.
 
-## Things to note:
+## Notes
 
 1. Ensure that all the units used in your project are added to unit map in `symbMap` function. The chunk database needs to know this information in order to print the SRS.
 2. Helper function to build unitals are found here:
@@ -700,7 +735,7 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [
 ```
 6. Also, you will need to gather anything that is `Referable` into the last argument of `symbMap`. Map `ref` across any function of the following type: `Section`, `LabelledContent`, `Citation`, `DataDefintion`, `InstanceModel`, `GeneralDefinition`, `TheoryModel`, and `Reference`. Then, put every `Reference` you made into a list and then into `symbMap`.
 
-# Code generation:
+# Code Generation
 
 1. Please refer to `NoPCM` or `GlassBR` to generate code for your project from Drasil.
 2. The `NoPCM` example can be referred to, if your project requires an ODE, otherwise, you can refer to the `GlassBR` example.
