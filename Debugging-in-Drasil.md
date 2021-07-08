@@ -2,7 +2,7 @@
 1. [Problem Analysis](#problem-analysis)
     - [`grep` Summary](#grep-summary)
 2. [Example problem](#example)
-    - [`ChunkDB` Information](#now-whats-in-a-chunkdb)
+    - [`ChunkDB` Information](#now-what-is-the-chunkdb)
     - [Solution](#solution)
 
 # Problem Analysis
