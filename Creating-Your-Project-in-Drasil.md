@@ -727,13 +727,73 @@ For more information regarding the different possible sections, please visit the
 refDB :: ReferenceDB
 refDB = rdb citations concIns
 ```
-
 5. Reminder to add `acronymns` and `symbols` to `usedDB` chunk database to display your acronymns and symbols tables:
 ```Haskell
 usedDB :: ChunkDB
 usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [ConceptChunk])([] :: [UnitDefn]) [] [] [] [] [] [] []
 ```
 6. Also, you will need to gather anything that is `Referable` into the last argument of `symbMap`. Map `ref` across any function of the following type: `Section`, `LabelledContent`, `Citation`, `DataDefintion`, `InstanceModel`, `GeneralDefinition`, `TheoryModel`, and `Reference`. Then, put every `Reference` you made into a list and then into `symbMap`.
+7. Your `mkSRS` and `si` functions should now look something like this example from Projectile:
+```Haskell
+mkSRS :: SRSDecl
+mkSRS = [
+  RefSec $
+    RefProg intro
+      [ TUnits
+      , tsymb [TSPurpose, TypogConvention [Vector Bold], SymbOrder, VectorUnits]
+      , TAandA
+      ],
+  IntroSec $
+    IntroProg justification (phrase projectileTitle)
+      [ IScope scope ],
+  SSDSec $
+    SSDProg
+      [ SSDProblem $ PDProg prob []
+        [ TermsAndDefs Nothing terms
+        , PhySysDesc projectileTitle physSystParts figLaunch []
+        , Goals [(phrase iVel +:+ S "vector") `S.the_ofThe` phrase projectile]]
+      , SSDSolChSpec $ SCSProg
+        [ Assumptions
+        , TMs [] (Label : stdFields)
+        , GDs [] ([Label, Units] ++ stdFields) ShowDerivation
+        , DDs [] ([Label, Symbol, Units] ++ stdFields) ShowDerivation
+        , IMs [] ([Label, Input, Output, InConstraints, OutConstraints] ++ stdFields) ShowDerivation
+        , Constraints EmptyS inConstraints
+        , CorrSolnPpties outConstraints []
+        ]
+      ],
+  ReqrmntSec $
+    ReqsProg
+      [ FReqsSub EmptyS []
+      , NonFReqsSub
+      ],
+  TraceabilitySec $ TraceabilityProg $ traceMatStandard si,
+  AuxConstntSec $
+    AuxConsProg projectileTitle constants,
+  Bibliography
+  ]
+
+si :: SystemInformation
+si = SI {
+  _sys         = projectileTitle,
+  _kind        = Doc.srs,
+  _authors     = [samCrawford, brooks, spencerSmith],
+  _purpose     = [],
+  _quants      = symbols,
+  _concepts    = [] :: [DefinedQuantityDict],
+  _instModels  = iMods,
+  _datadefs    = dataDefs,
+  _configFiles = [],
+  _inputs      = inputs,
+  _outputs     = outputs,
+  _defSequence = [] :: [Block QDefinition],
+  _constraints = map cnstrw constrained,
+  _constants   = constants,
+  _sysinfodb   = symbMap,
+  _usedinfodb  = usedDB,
+   refdb       = refDB
+}
+```
 
 # Code Generation
 
