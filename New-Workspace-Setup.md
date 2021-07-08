@@ -171,41 +171,42 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 
 ### General helpful VSCode shortcuts 
 
-CTRL+shift+P - show the command palette 
+`` CTRL+shift+P `` - show the command palette 
 
-CTRL+k CTRL+T - show the lists of themes 
+`` CTRL+k CTRL+T `` - show the lists of themes 
 
-CTRL+T - Finding a class, function, or variable in all files. 
+`` CTRL+T `` - Finding a class, function, or variable in all files. 
 
-CTRL+shift+an arrow - selects text by words in the direction given. 
+`` CTRL+shift+an arrow `` - selects text by words in the direction given. 
 
-CTRL+F - to open search bar  
+`` CTRL+F `` - to open search bar  
 
-CTRL+L - Select the current line in the cursor. 
+`` CTRL+L `` - Select the current line in the cursor. 
 
-CTRL+R - Reload window 
+`` CTRL+R `` - Reload window 
 
-CTRL+`  - Toggle the terminal window 
+`` CTRL+` `` - Toggle the terminal window 
 
-CTRL+SHIFT+` - Create a new terminal instance 
+`` CTRL+SHIFT+` `` - Create a new terminal instance 
 
-CTRL+P - Find a specific file in your current folder 
+`` CTRL+P `` - Find a specific file in your current folder 
 
-CTRL+K CTRL+Z - Comment a block of code 
+`` CTRL+K CTRL+Z `` - Comment a block of code 
 
-CTRL+K CTRL+U - Uncomment a block of code 
+`` CTRL+K CTRL+U `` - Uncomment a block of code 
 
-CTRL+, Go to user settings 
+`` CTRL+, `` - Go to user settings 
 
-CTRL+Shift+Enter - Replace All 
+`` CTRL+Shift+Enter `` - Replace All 
 
-ALT+Enter - Select all occurrences of Find match 
+`` ALT+Enter `` - Select all occurrences of Find match 
 
-CTRL+F2 - Select all occurrences of a word 
+`` CTRL+F2 `` - Select all occurrences of a word 
 
  
 
-simply switch out CTRL for CMD if you’re using macOS 
+**Note for MacOS users**
+Switch out CTRL for CMD if you’re using MacOS.
 
 
 # Working with Drasil
