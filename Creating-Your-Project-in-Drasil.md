@@ -207,7 +207,7 @@ import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivati
 
 9. At this point build your code (by running `make`) and see what you generate. You should see the sections in step 5 displayed in your SRS.
  
-## Introduction Section
+## Adding Introduction Section
 You can add the ‘Introduction’ section and related sub-sections into `Body.hs`. The SRS section builder is defined in this module: 
 
 `\code\drasil-docLang\Drasil\DocLang\SRS.hs`
@@ -256,7 +256,7 @@ mkSRS = [
 7. You may choose to build your program every so often in order to keep track of errors easily.
 
 
-## Specific System Description (SSD) Section
+## Adding Specific System Description (SSD) Section
   
 1. Before you add the SSD section, you will need to define the following parameters in `Body.hs` using `Sentence` types:
 
@@ -281,7 +281,7 @@ SSDSec $
                                                             -- of the system using physSysParts, figMotion is a function in figures for the image
 ```
 
-## Goal Statements section
+## Adding Goal Statements section
 
 1. Add a new subsection to `mkSRS` after `PhysSysDesc` so that the SSD section looks like this:
 ```Haskell
@@ -319,7 +319,7 @@ motionMass = cic "motionMass"
 9. Add all other required parameters to your import list.
 10. Add your module to `package.yaml`
 
-## Assumptions Section
+## Adding Assumptions Section
 
 1. Declare assumptions section – Add `Assumptions` section to `makeSRS` function in `Body.hs`.
 2. Create a new module `Assumptions.hs` and add the necessary imports (`Language.Drasil`, possibly `Utils.Drasil`, and `assumpDom` from `Data.Drasil.Concepts.Documentation`). 
@@ -350,7 +350,7 @@ concIns = assumptions ++ goals
 
 Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your `refby` field where applicable. It will also be used for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use `refS` to refer to elements in your project. When using references, make sure to also include them in the last argument of your `symbMap` function, or else the program will not compile.
 
-## Theoretical Models section
+## Adding Theoretical Models Section
 
 1. Declare the `TM` section in your `SRSDecl` (the `mkSRS` function)
 2. Define the components to be used in construction of `TM` (e.g `Symbol`, `Units`, `DefiningEquation`) by adding an argument to define these variables. They should be of the type `Fields` and look similar to this:
@@ -587,58 +587,86 @@ angularDispConstraintNote = foldlSent [atStartNP (the constraint),
 ```Haskell
   ReqrmntSec $ ReqsProg
     [ FReqsSub EmptyS []
-    , NonFReqsSub
-    ],
 ```
 
-2. Add to the doc.Lang import list the requirement sections and subsections
+2. Add the requirement sections and subsections to the `Drasil.DocLang` import list: 
 ![image](https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-963d-f87d060f5711.png)
 
-3. Create a Requirements.hs module and add to example.cabal
-4. Define a list function to declare all your functional requirements name. See example in image below.
-5. Define your requirement functions. You will need the UID funcReqDom to define every functional requirement. See image
+3. Create a `Requirements.hs` module and add to `package.yaml`.
+4. Define a list function to declare all your functional requirements. See example in the code excerpt under step 5.
+5. Define your requirement functions. You will need to tag every functional requirement with `funcReqDom` as shown below:
+```Haskell
+funcReqs :: [ConceptInstance]
+funcReqs = [verifyInptVals, calcAngPos, outputValues]
 
-![image](https://user-images.githubusercontent.com/43192745/99496122-aef77c80-2941-11eb-85c1-7e6f6ea6d781.png)
+verifyInptVals, calcAngPos, outputValues :: ConceptInstance
 
-6. Define the sentence functions for your functional requirements.
-7. Add funcReqt to concIns in body.hs
+verifyInptVals = cic "verifyInptVals" verifyInptValsDesc "Verify-Input-Values" funcReqDom
+calcAngPos  = cic "calcAngPos"   calcAngPosDesc   "Calculate-Angular-Position-Of-Mass" funcReqDom
+outputValues = cic "outputValues" outputValuesDesc "Output-Values" funcReqDom
 
-![image](https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-93b6-c71a898f69c2.png)
-8. Add all necessary modules and parameters to import list
+verifyInptValsDesc, calcAngPosDesc, outputValuesDesc :: Sentence
+```
+
+6. Define the descriptions (as `Sentences`) for your functional requirements.
+7. Add `funcReqs` to `concIns` in `Body.hs`.
+```Haskell
+concIns :: [ConceptInstance]
+concIns = assumptions ++ goals ++ funcReqs
+```
+8. Add all necessary modules and parameters to the list of imports.
 
 
 ## Adding Non-Functional Requirements section
 
-1. Declare the non-functional requirements section in mkSRS function in Body.hs
-![image](https://user-images.githubusercontent.com/43192745/99736144-e8400180-2a93-11eb-8ce9-355882816d7f.png)
+1. Declare the non-functional requirements section in `mkSRS` function in `Body.hs`. The requirements declaration should now look like:
+```Haskell
+    ReqrmntSec $ ReqsProg
+      [ FReqsSub EmptyS []
+      , NonFReqsSub
+    ],
+```
 
-2. Add non-functional requirements to Requirements.hs 
-3. Define a list function with type ConceptInstance to declare all your non- functional requirements. See example in image below.
+2. Add non-functional requirements to `Requirements.hs`. 
+3. Define a list function with type `ConceptInstance` to declare all your non- functional requirements. See example in the code excerpt below.
+```Haskell
+nonFuncReqs :: [ConceptInstance]
+nonFuncReqs = [correct, portable]
 
-![image](https://user-images.githubusercontent.com/43192745/99736500-7a480a00-2a94-11eb-9188-8feb00435764.png)
+correct :: ConceptInstance
+correct = cic "correct" correctDesc "Correct" nonFuncReqDom
 
-4. Define each non-functional requirement function (as ConceptInstance type) in the list. You will need the UID nonfuncReqDom to define every non-functional requirement. See above image
-5. Use concept instance constructor - cic to define your non-functional requirements. See ![image](https://user-images.githubusercontent.com/43192745/99737037-82547980-2a95-11eb-8bd7-220a9d7d57e3.png) for constructor info.
+portable :: ConceptInstance
+portable = cic "portable" portableDesc "Portable" nonFuncReqDom
 
-6. Add nonfuncReqt to concIns in body.hs
+correctDesc, portableDesc :: Sentence
+```
 
-7. Add all required parameters to import list
+4. Define each non-functional requirement function (as `ConceptInstance` type) in the list. You will need the domain `nonfuncReqDom` to define every non-functional requirement. See above code excerpt.
+5. Use concept instance constructor `cic` to define your non-functional requirements. See `code/drasil-lang/Language/Drasil/Chunk/Concept.hs` for constructor info.
 
-8. If you have not already done so, add srsDomain to your TermMap (3rd arguement) in  ChunkDB in Body.hs. e.g 
-
+6. Add `nonfuncReqs` to `concIns` in `Body.hs`.
+7. Add all required parameters to import list.
+8. If you have not already done so, add `srsDomains` to `symbMap (in the 3rd argument) in `Body.hs`.
 
 
 ## Adding Likely and Unlikely Changes
 
 1. Follow above similar steps to add likely and unlikely changes sections where applicable. See sample below.
-2. Add all the required imports
-3. Update concIns function in Body.hs to reflect likely and unlikely changes
-
-![image](https://user-images.githubusercontent.com/43192745/99795665-23751b80-2afa-11eb-87b7-223338c7a444.png)
+2. Add all the required imports.
+3. Update `concIns` function in `Body.hs` to reflect likely and unlikely changes.
+```Haskell
+    NonFReqsSub
+  ],
+  LCsSec,
+  UCsSec,
+```
 
 ## Adding other sections
-1. You can add other sections not included explicitly in this manual into your SRS body. E.g to add Off the shelf solution section use:
-![image](https://user-images.githubusercontent.com/43192745/99891880-9edee600-2c3c-11eb-8c52-3afae5a36551.png)
+1. You can add other sections not included explicitly in this manual into your SRS body. For example, to add an "Off the Shelf Solution" section use:
+```Haskell
+  UCsSec,
+  OffShelfSonsSec $ OffShelfSolnsProg offShelfSols,
 
 
 ## Adding traceability section
