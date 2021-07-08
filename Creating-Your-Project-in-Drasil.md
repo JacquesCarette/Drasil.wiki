@@ -564,25 +564,35 @@ angularDispConstraintNote = foldlSent [atStartNP (the constraint),
 
 ## Adding Constraints and Properties of a Correct Solution Section
 
-1. Declare the below sections in mkSRS (Body.hs) as shown below:
-![image](https://user-images.githubusercontent.com/43192745/99361695-80659d00-2880-11eb-8565-4d3e30fc6c10.png)
+1. Declare the following sections after your definition and model sections in `mkSRS` (which is in `Body.hs`) as shown below:
+```Haskell
+        , IMs [] ([Label, Input, Output, InConstraints, OutConstraints] ++ stdFields) ShowDerivation
+        , Constraints EmptyS inConstraints
+        , CorrSolnPpties outConstraints []
+       ]
+     ],
+```
 
-2. Update _constraints = inConstraints in Body.hs
-3. Define the functions inConstraints and outConstraints in Unitals.hs. These functions represent constraints of your input and output parameters.
-**Declare constraints using ConstrConcept type
-** You can use constructors like constrained’, constrainedNRV, etc. to construct your table of constraints. See example projects for reference.
-4. Add all the required imports
-5. Add all the required parameter to your chunk database in body.hs
-
+2. Set `_constraints = inConstraints` in `si`.
+3. Define the functions `inConstraints` and `outConstraints` in `Unitals.hs`. These functions represent constraints of your input and output parameters.
+    - Declare constraints using the `ConstrConcept` type.
+    - You can use constructors like `constrained'`, `constrainedNRV`, etc. to create your table of constraints. See example projects for reference.
+4. Add all the required imports.
+5. Add all the required parameters to your chunk database in `Body.hs`.
 
 
 ## Adding Requirements section
 
-1. Declare the requirements section in mkSRS function in Body.hs
-![image](https://user-images.githubusercontent.com/43192745/99489800-88801400-2936-11eb-8100-33552260863b.png)
+1. Declare the requirements section in `mkSRS` (in `Body.hs`):
+```Haskell
+  ReqrmntSec $ ReqsProg
+    [ FReqsSub EmptyS []
+    , NonFReqsSub
+    ],
+```
 
 2. Add to the doc.Lang import list the requirement sections and subsections
-https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-963d-f87d060f5711.png
+![image](https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-963d-f87d060f5711.png)
 
 3. Create a Requirements.hs module and add to example.cabal
 4. Define a list function to declare all your functional requirements name. See example in image below.
@@ -593,7 +603,7 @@ https://user-images.githubusercontent.com/43192745/99490450-d9dcd300-2937-11eb-9
 6. Define the sentence functions for your functional requirements.
 7. Add funcReqt to concIns in body.hs
 
-https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-93b6-c71a898f69c2.png
+![image](https://user-images.githubusercontent.com/43192745/99496416-3cd36780-2942-11eb-93b6-c71a898f69c2.png)
 8. Add all necessary modules and parameters to import list
 
 
