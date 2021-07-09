@@ -93,7 +93,7 @@ After all installation tasks and forking is completed and you are able to run ex
 
 4. Import module `Data.Drasil.People` into `Body.hs`. This is the file where you added your name. This will be used to include your name as an author on your generated SRS document. E.g. `import Data.Drasil.People (brenda)`
 
-5. Decide a name for your software system and define it as a Common Idea (`CI`) in a new file named `Concepts.hs`. For example, gamePhysics would be represented with:
+5. Decide a name for your software system and define it as a Common Idea ([`CI`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:CI)) in a new file named `Concepts.hs`. For example, gamePhysics would be represented with:
 ```Haskell
 gamePhysics :: CI
 gamePhysics = commonIdeaWithDict "gamePhysics" (pn "game physics library") "Game Physics" [physics]
