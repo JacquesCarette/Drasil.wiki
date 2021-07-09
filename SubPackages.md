@@ -1,7 +1,29 @@
 This wiki page consists of a breakdown of what changed after the split of Drasil into subpackages and acts as an FAQ section. Questions can be asked by creating issues and assigning them to @samm82.
 
 # Packages Overview
-Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. The following splits were made for the smaller packages:
+Drasil is compiled using many different sub-packages that have evolved constantly over the years. Thus, noting the packages in a list requires constant maintenance. This list has been updated as of July 9, 2021.
+
+| Package | Description | Dependencies on Sub-packages |
+|---|---|---|
+| `drasil-build`     | Outlines basic types and functions needed to generate Makefiles and compile generated code. |  <ul><li>`drasil-lang`</li></ul> |
+| `drasil-code`      | Holds the language for types, classes, and functions related to generating code. | <ul><li>`drasil-build`</li><li>`drasil-code-base`</li><li>`drasil-database`</li><li>`drasil-gool`</li><li>`drasil-lang`</li><li>`drasil-printers`</li><li>`drasil-theory`</li><li>`drasil-utils`</li></ul> |
+| `drasil-code-base` | Proxy package between `drasil-printers` and `drasil-code`, for the bits of code in `drasil-printers` that relies on bits of `drasil-code` (`CodeExpr` specifically). | <ul><li>`drasil-database`</li><li>`drasil-lang`</li><li>`drasil-utils`</li></ul> |
+| `drasil-data`      | Fundamental knowledge that is shareable amongst many pieces of software. Includes common concepts in mathematics, physics, and computer science. | <ul><li>`drasil-lang`</li><li>`drasil-metadata`</li><li>`drasil-theory`</li><li>`drasil-utils`</li></ul> |
+| `drasil-database`  | Database aspects of information collection. Contains the `ChunkDB` and `SystemInformation` types which are central to document generation. | <ul><li>`drasil-lang`</li><li>`drasil-theory`</li></ul> |
+| `drasil-docLang`   | Drasil language related to generated document structure. | <ul><li>`drasil-lang`</li><li>`drasil-data`</li><li>`drasil-database`</li><li>`drasil-printers`</li><li>`drasil-theory`</li><li>`drasil-utils`</li></ul> |
+| `drasil-example`   | Examples of Drasil use. Generates code, SRS documents, and Traceability Graphs. | <ul><li>`drasil-code`</li><li>`drasil-code-base`</li><li>`drasil-data`</li><li>`drasil-database`</li><li>`drasil-docLang`</li><li>`drasil-gen`</li><li>`drasil-gool`</li><li>`drasil-lang`</li><li>`drasil-metadata`</li><li>`drasil-printers`</li><li>`drasil-theory`</li><li>`drasil-utils`</li></ul> |
+| `drasil-gen`       | For generating all artifacts. | <ul><li>`drasil-lang`</li><li>`drasil-gool`</li><li>`drasil-build`</li><li>`drasil-code`</li><li>`drasil-printers`</li></ul> |
+| `drasil-gool`      | Renderer for generating code in object oriented languages. | <ul><li>`drasil-utils`</li></ul> |
+| `drasil-lang`      | Representation language for Drasil, often with Chunks. |  |
+| `drasil-metadata`  | Metadata used throughout Drasil. Currently just domains. |<ul><li>`drasil-lang`</li></ul>|
+| `drasil-printers`  | Document renderer. Can print for `.dot`, `.tex`, `.html`, and `.md` files | <ul><li>`drasil-code-base`</li><li>`drasil-database`</li><li>`drasil-lang`</li><li>`drasil-utils`</li></ul> |
+| `drasil-theory`    | General requirements knowledge for generating SRS with Definitions and Models | <ul><li>`drasil-lang`</li><li>`drasil-metadata`</li></ul>|
+| `drasil-utils`     | Various utility functions. | <ul><li>`drasil-lang`</ul></li> |
+| `drasil-website`   | Website generator for Drasil. | <ul><li>`drasil-data`</li><li>`drasil-database`</li><li>`drasil-docLang`</li><li>`drasil-gen`</li><li>`drasil-lang`</li><li>`drasil-printers`</li><li>`drasil-theory`</li><li>`drasil-utils`</li></ul> |
+
+
+## Older Versions/Significant Changes
+As of June 2019, Language.Drasil got split, mostly into `drasil-lang` and some into `drasil-code`. This means that anything not in `drasil-lang` that needs even just a part of it, must `import Language.Drasil`, and likewise for `Language.Drasil.Code`. The following splits were made for the smaller packages:
 
 | The package ... | ... which is responsible for ... | ... was split from this one. |
 |---|---|---|
@@ -19,7 +41,7 @@ Effectively, Language.Drasil got split, mostly into `drasil-lang` and some into 
 
 `drasil-lang` involves a "submodule" (if you will) called Language.Drasil.Development. This includes some developer tools, and has the potential to be expanded upon/pulled into its own subpackage in the future. `drasil-docLang` also has a "submodule" called Drasil.SRS - this allows for the needed qualified imports and consists of only the one file.
 
-## Dependencies
+### Dependencies
 
 Before, Drasil could be built all at once, starting with the "smallest" part and building up via imports. Now, specific packages need to be built before others. These dependencies are enforced in the following sub-changes. The following is a dependency tree of the subpackages, with arrows pointing towards what a package is dependent on.
 
