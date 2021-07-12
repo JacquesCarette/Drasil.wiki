@@ -1,35 +1,53 @@
-Last Updated: July 5th, 2021
+Last Updated: July 12th, 2021
 
+# Contents
+- [Working with `git`](#working-with-git)
+    - [Cloning A Repository](#cloning-a-repository)
+    - [Commits](#commits)
+    - [Undo Commits]
+    - [Pull Requests](#pull-requests)
 
+# Working with `git`
 ## Cloning A Repository
 
-You can create a “local” version of a remote repository to work in by cloning it.
-- `git clone <http link to repo>`
-This will create a new folder (a “clone” of the repo) in the directory you’re working in. 
+You can create a “local” version of a remote repository to work in by cloning it:
+```
+git clone <http link to repo>
+```
+This will create a new folder (a “clone” of the repo) in the directory you are working in. The newly cloned repository will become the place where you can modify and run code.
 
 
 ## Commits
 
 Commits are different versions of the repository. They are basically “screen grabs of different stages of the code as you progress”. A new commit updates a repository with changes made that differ from the last commit.
-- Step 1: STAGE
-  `git add <relative path to file>`
-  (To stage all modified files: git add -u) 
-  (only what is staged can be added to commit)
 
-- Step 2: CREATE COMMIT 
-`git commit -m “commit message”` 
-(meaningful message to communicate changes made) 
+Making a commit to a repository
+1. Stage commit. This will set up your files so that they may be committed to the repository. Any files that are unstaged (even if they have changes) will not be included in the commit. To stage a file, use:
+    ```
+    git add <relative path to file>
+    ```
+    To stage all modified files: 
+    ```
+    git add -u
+    ```
 
-  - PUSH 
-    For others to see changes push them to remote repository using: 
-    `git push`
-
-  - PULL 
-    When others make changes, `git pull` syncs your local version with the remote one. 
+2. Creating a commit. This step will actually apply your changes to your local repository. Use the following function to commit your changes (after they have been staged):
+    ```bash
+    git commit -m "meaningful message to communicate changes made"
+    ```
+3. Pushing commits to a remote repository. This will create or update an identical branch to the repository you initially `cloned` from. For others to see the changes you made, push them to remote repository by using:
+    ```
+    git push
+    ```
+    If it is your first time pushing a new branch to the remote repository, you may have to use the following command instead:
+   ```
+   git push -u origin yourBranchName
+   ```
+4. Pulling from the remote repository. When others make changes, `git pull` syncs your local version with any changes made to the remote repository. 
 
 
 ## Oops, how do I undo a commit?!? 
-
+One of the following commands may help if you find you made some changes to a commit that you want to revert.
 - `git log <branchName> --oneline` (view log of all commits made and their hashes) 
 - `git checkout <#commitHash>` (view specific commit in detail) 
 - `git checkout <branchName>` (back to branch to undo commit) 
