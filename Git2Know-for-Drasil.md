@@ -4,10 +4,14 @@ Last Updated: July 12th, 2021
 - [Working with `git`](#working-with-git)
     - [Cloning A Repository](#cloning-a-repository)
     - [Commits](#commits)
-    - [Undo Commits]
+    - [Undo Commits](#oops-how-do-i-undo-a-commit)
     - [Pull Requests](#pull-requests)
+    - [Merge Conflicts](#merge-conflicts)
 
 # Working with `git`
+`git` is a software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development (Credit: [Wikipedia](https://en.wikipedia.org/wiki/Git)). This guide will walk through some common steps that contributors will need to know involving `git`.
+
+
 ## Cloning A Repository
 
 You can create a “local” version of a remote repository to work in by cloning it:
@@ -40,9 +44,9 @@ Making a commit to a repository
     git push
     ```
     If it is your first time pushing a new branch to the remote repository, you may have to use the following command instead:
-   ```
-   git push -u origin yourBranchName
-   ```
+    ```
+    git push -u origin yourBranchName
+    ```
 4. Pulling from the remote repository. When others make changes, `git pull` syncs your local version with any changes made to the remote repository. 
 
 
@@ -58,44 +62,43 @@ One of the following commands may help if you find you made some changes to a co
 
 
 ## Pull Requests 
+This is a common process for fetching the latest data from the remote repository, making some changes, and then contributing back to the remote repository. A pull request is a method for telling the owners/maintainers of a remote repo that you wish to add your changes.
+1. Make sure your master branch is up to date by switching to it (using `git switch master`) and using `git pull` 
+2. From there, create a new branch using: `git checkout -b <branch-name>` 
+3. Make the needed changes in that branch.
+4. Specific to this repo, check that the changes you made do not break the program by navigating to the `code` folder (using `cd code`) and running the `make` command. If there are errors, you may need to check the [Debugging page](https://github.com/JacquesCarette/Drasil/wiki/Debugging-in-Drasil). Your pull request will not be accepted if there are any errors in the code.
+5. Create commit as previously explained in the [section above](#commits). 
+6. Push branch to master: `git push -u origin <branch-name>` if the branch is new, otherwise use `git push`.
+7. Go to the [home page](https://github.com/JacquesCarette/Drasil) of the remote repo you are working on and click “Create Pull Request” for the branch you just pushed.  
+8. Add a title and appropriate description. 
+9. If your changes were made in response to an issue, add one of the following comments: 
+    - `Closes Issue #IssueNumber` (this option will close the issue when your changes are merged). 
+    - `Contributes to #IssueNumber` (this option will not close the issue, but will still link it to the PR).
 
-- make sure your master branch is up to date by switching to it and using `git pull` 
-- from there, create a new branch: `git checkout -b <branch-name>` 
-- make the needed changes in that branch. 
-- create commit as previously explained. 
-- push branch to master: `git push -u origin <branch-name>` 
-- if the branch has already been pushed to master, using `git push` will work as well 
-- Go to the home page of the repo you’re working on and click “create pull request” for the branch you just pushed.  
-- Add a title and appropriate description. 
-- If your changes were made in response to an issue, add to the comments one of the following: 
-  - `Closes Issue #IssueNumber` (this option will close the issue when your changes are merged) 
-  - `Contributes to #IssueNumber` (this option will not close the issue, but will still link it to the PR) 
 
+## Merge Conflicts
+Merge conflicts will likely appear if more than one person is working on a repo (which is quite often). A merge conflict occurs when git cannot figure out which parts of code to include and which parts to leave out. Many times, this happens when two different changes are made to the same line of code at the same time. Unfortunately, there is no automatic fix for merge conflicts. It must be manually resolved by one of the developers or contributors.
 
-## How to fix merge Conflicts 
+To merge a branch, follow these steps:
+1. Perform `git pull` on master.
+2. Use `git switch` or `git checkout -b` to get into the desired branch.
+3. Call `git merge master` to merge any new changes from master into your current branch. If your terminal does not complain, that means the merge was successful and you do not have to continue this procedure. Otherwise, continue.
+4. Your terminal should now tell you if there are any merge conflicts. If so, follow the link to the file with conflicts. The files where the merge conflict happened will appear with the following syntax: 
 
-- perform `git pull` on master 
-- use `git switch` to get into the desired branch 
-- call `git merge master` to merge any new changes from master into your current branch 
-- your terminal should now tell you if there are any merge conflicts 
-- if so, see the conflicts were found 
-- follow the link to the file with conflicts. 
-- you will see a block of code with: 
+    ```
+    <<<<<<< 
+    current changes (changes you just made on your branch)
+    (If you’re in VSCode this will be highlighted green.) 
+    ======= 
+    incoming changes (new changes from master)
+    (If you’re in VSCode this will be highlighted blue.) 
+    >>>>>>>
+    ```
 
-```
-<<<<<<< 
-current changes (new changes from master)
-(If you’re in VSCode this will be highlighted green.) 
-======= 
-incoming changes (changes you just made on your branch)
-(If you’re in VSCode this will be highlighted blue.) 
->>>>>>>
-```
-
-- At this point you can now look through and edit the code by hand to combine the current changes and the changes you made to resolve the conflict. After editing, you can chose to accept either “incoming changes” or “current changes”. 
-- `git add . or git add *` 
-- `git commit -m “hand merge”` 
-- `git push`
+5. At this point, you can now look through and edit the code by hand to combine the current changes and the changes you made to resolve the conflict. After editing, you can chose to accept either “incoming changes”, “current changes”, or just manually delete the `<`,`>`, and `=` symbols. 
+6. Continue as if you were making a new commit: `git add .`, `git add *`, or `git add -u`.
+7. `git commit -m “merge master to branchName”`.
+8. `git push` to send your changes to the remote repo.
 
 
 ## MacOS terminal need2know
