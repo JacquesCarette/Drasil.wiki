@@ -7,6 +7,15 @@ Last Updated: July 12th, 2021
     - [Undo Commits](#oops-how-do-i-undo-a-commit)
     - [Pull Requests](#pull-requests)
     - [Merge Conflicts](#merge-conflicts)
+- Terminal Knowledge
+    - [For Mac OS](#mac-os-terminal-need2know)
+    - [For Windows](#windowsgit-bash-terminal-need2know)
+- Additional `git` Info
+    - [Starting New Branch](#starting-a-new-branch)
+    - [Renaming Branch](#renaming-branch)
+    - [Other Commands](#other-commands)
+    - [Helpful VS Code Shortcuts](#helpful-vs-code-shortcuts)
+- [Things to Avoid](#things-to-avoid)
 
 # Working with `git`
 `git` is a software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development (Credit: [Wikipedia](https://en.wikipedia.org/wiki/Git)). This guide will walk through some common steps that contributors will need to know involving `git`.
@@ -146,6 +155,12 @@ Most of the commands using git bash are similar to that of Unix style operating 
 - git pull 
 - git checkout -b (your new branch name)
 
+### Renaming a branch you already pushed to master
+Follow these steps:
+- `git branch -m new-name` (must currently be on that branch) or `git branch -m old-name new-name` (if you’re not on that branch) 
+- `git push origin old-name new-name` 
+- `git push origin -u new-name`
+
 ### Other commands
 - Add file `.gitignore` to the repository to tell git what file paths to ignore. Mac OS users might have to unhide files beginning with a “.”. 
 - `git status` - Displays paths with differences between the current repo and last commit. Shows all files with changes made after last commit/push and if they are staged for a commit.
@@ -165,18 +180,10 @@ Most of the commands using git bash are similar to that of Unix style operating 
 - put `*.hs` in `""` if you are using Mac OS.
 
 
-## Renaming a branch you already pushed to master
-
-Follow these steps:
-- `git branch -m new-name` (must currently be on that branch) or `git branch -m old-name new-name` (if you’re not on that branch) 
-- `git push origin old-name new-name` 
-- `git push origin -u new-name`
- 
-
-## [Helpful VS Code Shortcuts](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup#general-helpful-vscode-shortcuts) 
+### [Helpful VS Code Shortcuts](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup#general-helpful-vscode-shortcuts) 
 
 
-## DONT'S 
+## Things to avoid 
 
 - Don’t write lines more than 80 characters long. 
 - Don’t add too many blank lines (no more than 1 or 2).
