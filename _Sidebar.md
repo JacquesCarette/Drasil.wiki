@@ -2,7 +2,7 @@
 * Getting Started
   * [New Workspace Setup](https://github.com/JacquesCarette/Drasil/wiki/New-Workspace-Setup)
   * [Git2Know](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil)
-  * [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide)
+  * [Contributor's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide)
   * [Creating Your Project in Drasil](https://github.com/JacquesCarette/Drasil/wiki/Creating-Your-Project-in-Drasil)
   * [Debugging](https://github.com/JacquesCarette/Drasil/wiki/Debugging-in-Drasil)
   * [Potential Projects](https://github.com/JacquesCarette/Drasil/wiki/Potential-Projects)
