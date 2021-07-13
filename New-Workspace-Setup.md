@@ -11,9 +11,9 @@ In order, you should be installing:
 
 ## Git / Git Bash
 
-Git is a version control system for collaboratively building software with others. Using git, you may distribute and contribute software source code, with a full version history of the source project. We use git with Drasil, and there is of [plenty publicly available documentation](https://guides.github.com/introduction/git-handbook/) on using `git` if you get lost.
+Git is a version control system for collaboratively building software with others. Using git, you may distribute and contribute software source code, with a full version history of the source project. We use git with Drasil, and there is plenty of publicly available [documentation](https://guides.github.com/introduction/git-handbook/) on using `git` if you get lost.
 
-If you're using a Mac or Linux based computer, you will already have a terminal. Mac users may press `Apple Logo+SPACE` and search for "Terminal" to use it. Linux users may use their terminal and shell of their choice, but should use something that is compatible with BASH.
+If you're using a Mac or Linux based computer, you will already have a terminal. Mac users may press `Apple Logo + SPACE` and search for "Terminal" to use it. Linux users may use their terminal and shell of their choice, but should use something that is compatible with BASH.
 
 ### Installation
 
