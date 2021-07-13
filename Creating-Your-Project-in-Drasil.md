@@ -14,6 +14,7 @@
     - [GitHub Actions](#github-actions--builds--tests)
     - [Logging](#logging)
 3. [Adding Sections to SRS Body](#adding-sections-to-srs-body)
+    - [Adding Table of Contents](#adding-table-of-contents-section)
     - [Adding Introduction Section](#adding-introduction-section)
     - [Adding Specific System Description (SSD) Section](#adding-specific-system-description-ssd-section)
     - [Adding Goal Statements Section](#adding-goal-statements-section)
@@ -241,7 +242,10 @@ import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivati
 ```
 
 9. At this point build your code (by running `make`) and see what you generate. You should see the sections in step 5 displayed in your SRS.
- 
+
+## Adding Table of Contents Section
+TODO: Pending PR from #1018 
+
 ## Adding Introduction Section
 You can add the ‘Introduction’ section and related sub-sections into `Body.hs`. The SRS section builder is defined in this module: 
 
