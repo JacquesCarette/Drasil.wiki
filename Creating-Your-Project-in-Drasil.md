@@ -14,7 +14,6 @@
     - [GitHub Actions](#github-actions--builds--tests)
     - [Logging](#logging)
 3. [Adding Sections to SRS Body](#adding-sections-to-srs-body)
-    - [Adding Table of Contents](#adding-table-of-contents-section)
     - [Adding Introduction Section](#adding-introduction-section)
     - [Adding Specific System Description (SSD) Section](#adding-specific-system-description-ssd-section)
     - [Adding Goal Statements Section](#adding-goal-statements-section)
@@ -220,7 +219,7 @@ A log file will be auto-generated in a `logs` folder for your project after ever
 4. You will find all the sections that can be created in  `../code/drasil-docLang/Drasil/DocLang/SRS`
 5. Begin adding sections using the excerpt below:
 ```Haskell 
-mkSRS = [
+mkSRS = [ TableOfContents -- Adds a Table of Contents section
     RefSec $       -- Adds the reference material section
       RefProg intro  -- Add the introduction blob
         [TUnits         -- Adds table of units subsection
@@ -234,8 +233,8 @@ mkSRS = [
 Example:
 ```Haskell
 import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivation),
-   DocSection(AuxConstntSec, Bibliography, IntroSec, RefSec, ReqrmntSec, SSDSec, TraceabilitySec),Emphasis(Bold), 
-   Field(..), Fields, InclUnits(IncludeUnits),IntroSec(..), IntroSub(IScope), ProblemDescription(PDProg), 
+   DocSection(TableOfConstantsAuxConstntSec, Bibliography, IntroSec, RefSec, ReqrmntSec, SSDSec, TraceabilitySec), 
+   Emphasis(Bold), Field(..), Fields, InclUnits(IncludeUnits),IntroSec(..), IntroSub(IScope), ProblemDescription(PDProg), 
    PDSub(..),RefSec(..), RefTab(..), ReqrmntSec(..), ReqsSub(..), SCSSub(..), SRSDecl, SSDSec(..), 
    SSDSub(SSDProblem, SSDSolChSpec), SolChSpec(SCSProg), TConvention(..), TSIntro(..), 
    TraceabilitySec(TraceabilityProg), Verbosity(Verbose), intro, mkDoc, traceMatStandard, tsymb, purpDoc)
@@ -243,8 +242,6 @@ import Drasil.DocLang (AuxConstntSec(AuxConsProg),DerivationDisplay(ShowDerivati
 
 9. At this point build your code (by running `make`) and see what you generate. You should see the sections in step 5 displayed in your SRS.
 
-## Adding Table of Contents Section
-TODO: Pending PR from #1018 
 
 ## Adding Introduction Section
 You can add the ‘Introduction’ section and related sub-sections into `Body.hs`. The SRS section builder is defined in this module: 
