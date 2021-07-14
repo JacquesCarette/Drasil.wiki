@@ -1,9 +1,10 @@
 # Contents
 1. [Problem Analysis](#problem-analysis)
     - [`grep` Summary](#grep-summary)
-2. [Example problem](#example)
+2. [Example Problem](#example)
     - [`ChunkDB` Information](#now-what-is-the-chunkdb)
     - [Solution](#solution)
+3. [Spelling/Grammatical Problems](#spellinggrammatical-problems)
 
 # Problem Analysis
 When errors are thrown from Drasil programs, we will be given specific error messages in the logs. If the error message isn't familiar to you, it's best to generally search the entire code repository for that message to see what kind of error(s) could have occurred. Using [`grep`](https://linux.die.net/man/1/grep), we can search through the repo fairly easily!
@@ -141,3 +142,13 @@ We then look where `citations` is defined and finally add our desired reference:
 citations :: BibRef
 citations = [accelerationWiki, velocityWiki, hibbeler2004, cartesianWiki, parnasClements1986]
 ```
+
+# Spelling/Grammatical Problems
+Like learning any new language, getting started with grammar in Drasil is sometimes tough and a little confusing. To help new users jump in to working with Drasil, this section will note a variety of issues that can occur when starting out.
+
+## Extra or Missing Periods
+TODO
+## Capitalization
+TODO
+## Wrong Term Appearing
+TODO
