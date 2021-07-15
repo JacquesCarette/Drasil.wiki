@@ -214,32 +214,23 @@ After installing MiKTeX, you may also want an IDE, in which case, you can choose
 
 TODO: Manually update packages
 
-##### Missing Latin Modern Math / `lm-math` package
+#### Missing Latin Modern Math / `lm-math` package
 
 TODO: Manually installing `lm-math`
 
-#### Linux
+#### Alternative installation, using standard Linux distribution packages
 
 *Apt*-based distributions:
 ```
 sudo apt install fonts-lmodern texlive-bibtex-extra texlive-latex-extra texlive-science texlive-xetex texlive-luatex
 ```
 
+*Nix*:
+Add `texlive.combined.scheme-full` to your nix packages.
+
 ### Learning Resources
 
 TODO
 
 # Working with Drasil
-TODO
-
-## Downloading Drasil
-TODO
-
-## Make
-TODO
-
-## Contributing your work (via git)
-TODO
-
-## General Tips
-TODO
+Congratulations! Now that you've successfully setup your workspace, you should move on to our [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
