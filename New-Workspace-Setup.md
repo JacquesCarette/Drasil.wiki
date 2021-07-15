@@ -234,7 +234,7 @@ LaTeX is a language for typesetting documents, similar to Word and PowerPoint bu
 
 Check out the installation documents from [`MiKTeX`](https://miktex.org/download). After installing MiKTeX, we recommend that you open up it's GUI, force update your packages, and manually install the `lm-math` package.
 
-After installing MiKTeX, you may also want an IDE, in which case, you can choose from any of your choice VSCode (as installed above), [GNU KiLe](https://apps.kde.org/kile/), [Gummi](https://gummi.app/) ([installation](https://github.com/alexandervdm/gummi/wiki/Installing-Gummi#install-for-your-platform)), etc.
+After installing MiKTeX, you may also want an IDE, in which case, you can choose from any of your choice VSCode (as installed above), [GNU Kile](https://apps.kde.org/kile/), [Gummi](https://gummi.app/) ([installation](https://github.com/alexandervdm/gummi/wiki/Installing-Gummi#install-for-your-platform)), etc.
 
 #### Common `MiKTeX` troubles
 
