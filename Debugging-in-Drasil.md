@@ -155,7 +155,17 @@ The first step in any of these grammatically related problems should always be t
 - Searching through the code manually and trying to find the spare period.
 
 Next, we will introduce some common functions that include sentences in them. These are also very easy to mix up, so close attention is key:
-- TODO
+- `!.` - This function should always be used in place of a literal period and as a [post-fix operator](https://downloads.haskell.org/~ghc/6.6/docs/html/users_guide/syntax-extns.html) (see bottom of linked page). It appends a period onto the `Sentence` in front of it. You may have to include the following at the top of the `.hs` file where it is used: `{#- LANGUAGE PostfixOperators -#}`. In addition, its (prefixed) argument and the function itself will need to be encased in brackets.
+- `+:+` and `+:+.` - These two functions look extremely similar, so it may be difficult to see where they are used. A common case of this becoming a source of error is when `+:+.` is used in conjunction with `!.` or a literal period. The first one only adds a space between two `Sentences`, while the latter adds a space and then appends a period to the end of the second `Sentence`. When possible, using `+:+.` will give a cleaner result than using both `+:+` and `!.`, though they will both do the same thing.
+- `foldLSent_` and `foldLSent` - Found in `Utils.Drasil`, these functions combine a list of `Sentences` into one long `Sentence` by placing spaces in between each `Sentence` element. However, the one with the underscore does not include a period at the end, while `foldLSent` does. These functions are often used with `+:+` and `+:+.`, so be on the lookout for double missing periods.
+
+Other functions to watch out for that use the `+:+.` operator:
+- [`definedIn`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:definedIn)
+- [`definedIn'`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:definedIn')
+- [`underConsidertn`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:underConsidertn)
+- [`tAndDWAcc`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:tAndDWAcc)
+- [`tAndDWSym`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:tAndDWSym)
+- [`tAndDOnly`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:tAndDOnly)
 ## Capitalization
 TODO
 ## Wrong Term Appearing
