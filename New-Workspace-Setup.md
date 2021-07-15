@@ -191,6 +191,8 @@ For each of the following plugins/extensions, the same general installation proc
 5. Optional: [Haskelly](https://marketplace.visualstudio.com/items?itemName=UCL.haskelly) - Some useful GHCi commands for Haskell among other things.
 6. Optional: [Graphviz support](https://marketplace.visualstudio.com/items?itemName=joaompinto.vscode-graphviz) - Sometimes deal with graphviz commands and .dot files, so the `CTRL+K V` command from here helps to view those files quickly.
 
+Despite most of these above being "optional", if you have a powerful computer, it's best to install all of them.
+
 #### Haskell Support
 VSCode with the Haskell Language Server plugin creates a very smooth and powerful IDE for Haskell developers. However, the Haskell Language Server is still fairly new and under heavy development, so there will likely be issues that arise while using it. As Drasil is split into multiple packages (each `drasil-*` is a package), we end up with a multi-root software suite. Unfortunately, we are not able to use HLS efficiently under our multi-root software suite, resulting in an instance of HLS opening for each package. This also results in the lack of updates of cross package changes until we re-open HLS/VSCode. For example, if we update a component of `drasil-lang`, using an HLS tool in any of the packages that rely on `drasil-lang` will not "see" the changes you had already made to `drasil-lang`. This often makes refactoring large things across packages a bit difficult due to the HLS plugin showing you false errors. To resolve this issue, you may either restart your HLS plugin, or restart VSCode entirely.
 
@@ -223,7 +225,8 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 
  
 
-**Note for MacOS users**
+#### Note for MacOS users
+
 Switch out CTRL for CMD if you’re using MacOS.
 
 ## LaTeX
