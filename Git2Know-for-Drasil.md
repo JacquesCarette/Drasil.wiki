@@ -1,4 +1,4 @@
-Last Updated: July 12th, 2021
+Last Updated: July 15th, 2021
 
 # Contents
 - [Working with `git`](#working-with-git)
@@ -28,6 +28,13 @@ You can create a “local” version of a remote repository to work in by clonin
 git clone <http link to repo>
 ```
 This will create a new folder (a “clone” of the repo) in the directory you are working in. The newly cloned repository will become the place where you can modify and run code.
+
+## The difference between a local & remote branch
+
+A local branch is a branch that only the local user (in this case, you) can have access to/ see/ edit. It exists only on your computer.
+A remote branch is a branch from a remote location (it's  origin). 
+It is also possible to push your local branch to the remote server, so other people with access to the remote server can track it.
+
 
 
 ## Commits
