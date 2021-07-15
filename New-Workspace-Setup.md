@@ -18,7 +18,7 @@ If you're using a Mac or Linux based computer, you will already have a terminal.
 
 ### Installation
 
-Please follow the instructions related to your operating system
+Please follow the instructions related to your operating system.
 
 #### Windows
 
@@ -197,7 +197,37 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 Switch out CTRL for CMD if you’re using MacOS.
 
 ## LaTeX
-# TODO
+
+LaTeX is a language for typesetting documents, similar to Word and PowerPoint but with much more flexibility.
+
+[`MiKTeX`](https://miktex.org/) is an easy to use modern TeX distribution and package manager. It allows you to compile your TeX files with it's tools (e.g., `pdflatex`) and download packages and dependencies on-the-fly (from [CTAN](https://ctan.org/?lang=en) & [it's package list](https://miktex.org/packages)).
+
+### Installation
+
+Check out the installation documents from [`MiKTeX`](https://miktex.org/download). After installing MiKTeX, we recommend that you open up it's GUI, force update your packages, and manually install the `lm-math` package.
+
+After installing MiKTeX, you may also want an IDE, in which case, you can choose from any of your choice VSCode (as installed above), [GNU KiLe](https://apps.kde.org/kile/), [Gummi](https://gummi.app/) ([installation](https://github.com/alexandervdm/gummi/wiki/Installing-Gummi#install-for-your-platform)), etc.
+
+#### Common `MiKTeX` troubles
+
+##### Not updating packages
+
+TODO: Manually update packages
+
+##### Missing Latin Modern Math / `lm-math` package
+
+TODO: Manually installing `lm-math`
+
+#### Linux
+
+*Apt*-based distributions:
+```
+sudo apt install fonts-lmodern texlive-bibtex-extra texlive-latex-extra texlive-science texlive-xetex texlive-luatex
+```
+
+### Learning Resources
+
+TODO
 
 # Working with Drasil
 TODO
