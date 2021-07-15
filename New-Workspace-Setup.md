@@ -242,13 +242,29 @@ After installing MiKTeX, you may also want an IDE, in which case, you can choose
 
 #### Common `MiKTeX` troubles
 
-##### Not updating packages
+##### `make tex` takes forever!
 
-TODO: Manually update packages
+Running `make tex`, for the first time in particular, will require you to manually accept many pop up installation windows. This is normal. However, please be aware that when `MiKTeX` installs packages, it may take a while if you're using a slow mirror. You can try to change your mirror if you'd like from the `MiKTeX Console`.
 
-#### Missing Latin Modern Math / `lm-math` package
+##### `make tex` says I'm missing packages!
 
-TODO: Manually installing `lm-math`
+Please see the discussion from [issue 2347](https://github.com/JacquesCarette/Drasil/issues/2437).
+
+1. Open your MikTeX console
+2. Manually check for updates
+3. Update all necessary packages
+4. Go to the "Packages" tab
+5. Search for "lm-" and an `lm-math` item should pop up
+6. Install `lm-math`
+7. Close all open git bash terminals you have, and re-open them
+8. `cd Drasil/code`
+9. `make tex`
+
+Here's what `lm-math` should look like in your `MiKTeX` console:
+
+![image](https://user-images.githubusercontent.com/1627302/117991427-09c7ca80-b30c-11eb-8c01-807a4f87112e.png)
+
+Hopefully, it should work now, but if it doesn't, please file an issue.
 
 #### Alternative installation, using standard Linux distribution packages
 
