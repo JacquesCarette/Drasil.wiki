@@ -12,10 +12,10 @@ When errors are thrown from Drasil programs, we will be given specific error mes
 ### `grep` Summary
 A common and likely useful formation for using `grep` commands to find errors thrown by Drasil is to use the structure:
 ```Bash
-grep "WordYouAreLookingFor" -r * --include *.hs 
+grep "WordYouAreLookingFor" -r * --include "*.hs" 
 ```
 which will recursively search all files ending with the letters `.hs` in the directory for occurrences of "WordYouAreLookingFor". There are some optional flags that may be useful:
-- `-w` will only search for the whole word given. Whole words are determined by whitespace or non-letter characters. So words separated with a `.` will still appear. For example, using the command `grep "traceMGF" -r -w * --include *.hs` or  `grep "traceMGF" -rw * --include *.hs` will return:
+- `-w` will only search for the whole word given. Whole words are determined by whitespace or non-letter characters. So words separated with a `.` will still appear. BASH users may note that they may right the `"*.hs"` as just `*.hs`. For example, using the command `grep "traceMGF" -r -w * --include "*.hs"` or  `grep "traceMGF" -rw * --include "*.hs"` will return:
 ```
 drasil-docLang/Drasil/DocumentLanguage/TraceabilityGraph.hs:traceMGF :: [LabelledContent] -> [Sentence] -> [Contents] -> [Section] -> Section
 drasil-docLang/Drasil/DocumentLanguage/TraceabilityGraph.hs:traceMGF refs trailing otherContents = SRS.traceyMandG (traceMIntro refs trailing : otherContents)
@@ -31,7 +31,7 @@ Let's say you are working on adding a new section to an example (specifically, w
 ```
 Reference: parnasClements1986 not found in ReferenceMap
 ```
-It will be quite difficult to manually search through all the files to find this exact error message, so let's try using `grep` on a small part of the error message. Using `grep "not found in" -r * --include *.hs` (meaning that I want to traverse all files, looking only through the `.hs` files for lines containing the characters "not found in") shows us that the errors starts in `code/drasil-database/Database/Drasil/ChunkDB.hs`:
+It will be quite difficult to manually search through all the files to find this exact error message, so let's try using `grep` on a small part of the error message. Using `grep "not found in" -r * --include "*.hs"` (meaning that I want to traverse all files, looking only through the `.hs` files for lines containing the characters "not found in") shows us that the errors starts in `code/drasil-database/Database/Drasil/ChunkDB.hs`:
 ```Haskell
  -- | Looks up a 'UID' in a 'UMap' table. If nothing is found, an error is thrown. 
  uMapLookup :: String -> String -> UID -> UMap a -> a 
@@ -80,7 +80,7 @@ This means that some example (likely the named one throwing the error in the fir
 ## Solution
 
 To resolve this, we generally want to:
-1. *Find where the thing we're missing was created* - Again, I like to do this using `grep` using `grep "X" -r * --include *.hs`. Taking the example of `parnasClements1986`, we get:
+1. *Find where the thing we're missing was created* - Again, I like to do this using `grep` using `grep "X" -r * --include "*.hs"`. Taking the example of `parnasClements1986`, we get:
 ```
 home:~/Programming/Drasil/code$ grep "parnasClements1986" -r * --include *.hs
 drasil-data/Data/Drasil/Citations.hs:  parnasClements1986, smithLai2005, lineSource, pointSource :: Citation
