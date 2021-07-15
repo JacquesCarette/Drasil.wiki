@@ -219,7 +219,7 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 | `` CTRL+K CTRL+Z ``                | Comment a block of code                             |
 | `` CTRL+K CTRL+U ``                | Uncomment a block of code                           |
 | `` CTRL+, ``                       | Go to user settings                                 |
-| `` CTRL+Shift+Enter ``             | Replace All                                         |
+| `` CTRL+SHIFT+Enter ``             | Replace All                                         |
 | `` ALT+Enter ``                    | Select all occurrences of Find match                |
 | `` CTRL+F2 ``                      | Select all occurrences of a word                    |
 
