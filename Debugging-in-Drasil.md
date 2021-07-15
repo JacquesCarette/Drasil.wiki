@@ -15,7 +15,7 @@ A common and likely useful formation for using `grep` commands to find errors th
 grep "WordYouAreLookingFor" -r * --include "*.hs" 
 ```
 which will recursively search all files ending with the letters `.hs` in the directory for occurrences of "WordYouAreLookingFor". There are some optional flags that may be useful:
-- `-w` will only search for the whole word given. Whole words are determined by whitespace or non-letter characters. So words separated with a `.` will still appear. BASH users may note that they may right the `"*.hs"` as just `*.hs`. For example, using the command `grep "traceMGF" -r -w * --include "*.hs"` or  `grep "traceMGF" -rw * --include "*.hs"` will return:
+- `-w` will only search for the whole word given. Whole words are determined by whitespace or non-letter characters. So words separated with a `.` will still appear. BASH users may note that they may write the `"*.hs"` as just `*.hs`. For example, using the command `grep "traceMGF" -r -w * --include "*.hs"` or  `grep "traceMGF" -rw * --include "*.hs"` will return:
 ```
 drasil-docLang/Drasil/DocumentLanguage/TraceabilityGraph.hs:traceMGF :: [LabelledContent] -> [Sentence] -> [Contents] -> [Section] -> Section
 drasil-docLang/Drasil/DocumentLanguage/TraceabilityGraph.hs:traceMGF refs trailing otherContents = SRS.traceyMandG (traceMIntro refs trailing : otherContents)
@@ -147,7 +147,15 @@ citations = [accelerationWiki, velocityWiki, hibbeler2004, cartesianWiki, parnas
 Like learning any new language, getting started with grammar in Drasil is sometimes tough and a little confusing. To help new users jump in to working with Drasil, this section will note a variety of issues that can occur when starting out.
 
 ## Extra or Missing Periods
-TODO
+Often in Drasil, duplicate periods can crop up in seemingly mysterious ways. Through a mix of automatically generated content and the information that the user may input into an example, keeping track of punctuation has been an increasingly complicated task. The language of Drasil has seen consistent growth in this respect, and this section will demonstrate some of the common culprits of duplicate or missing periods.
+
+The first step in any of these grammatically related problems should always be to double check the user input. Before we even get into the different kinds of functions available for use, making sure that a sneaky hard-coded period has not cropped up is key to having an enjoyable editing experience. This can be done in many different ways, most notably:
+- Using `grep` or `regrep` to search for periods. It may also be worthwhile to use `grep` including the last word before the period or quotation marks after the period, as using grep on just `.` will also return all instances of the composition function native to Haskell.
+- Use `grep` on some words near the offending period. Often, there will be functions that are used in place of literal strings (meaning that the `grep` may fail to work if you only look for one certain word or phrase that happened to be replaced by a function). Try to avoid looking with words like `of`, `a`, `and`, `the`, as those are often functions in the form of [combinators](https://github.com/JacquesCarette/Drasil/wiki/Combinator-Documentation) and will not pattern match with the `grep` search.
+- Searching through the code manually and trying to find the spare period.
+
+Next, we will introduce some common functions that include sentences in them. These are also very easy to mix up, so close attention is key:
+- TODO
 ## Capitalization
 TODO
 ## Wrong Term Appearing
