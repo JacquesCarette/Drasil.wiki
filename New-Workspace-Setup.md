@@ -1,5 +1,3 @@
-Last Updated: June 29th, 2021
-
 # System Prerequisites
 
 Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. In addition to this, we often construct TeX documents alongside our software, requiring you also have a working LaTeX installation. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit), VSCode (an IDE), and a basic LaTeX toolkit. Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
