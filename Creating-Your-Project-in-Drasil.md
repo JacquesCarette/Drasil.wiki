@@ -319,7 +319,7 @@ SSDSec $
 
 ## Adding Goal Statements section
 
-1. Add a new subsection to `mkSRS` after `PhysSysDesc` so that the SSD section looks like this:
+1. Add a new subsection to `mkSRS` after `PhySysDesc` so that the SSD section looks like this:
 ```Haskell
 SSDSec $ 
     SSDProg
