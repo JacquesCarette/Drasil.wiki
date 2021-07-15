@@ -3,6 +3,7 @@ Last Updated: July 15th, 2021
 # Contents
 - [Working with `git`](#working-with-git)
     - [Cloning A Repository](#cloning-a-repository)
+    - [Local & remote Branch](#Local-&-remote-Branch)
     - [Commits](#commits)
     - [Undo Commits](#oops-how-do-i-undo-a-commit)
     - [Pull Requests](#pull-requests)
@@ -29,7 +30,7 @@ git clone <http link to repo>
 ```
 This will create a new folder (a “clone” of the repo) in the directory you are working in. The newly cloned repository will become the place where you can modify and run code.
 
-## The difference between a local & remote branch
+## Local & remote Branch
 
 A local branch is a branch that only the local user (in this case, you) can have access to/ see/ edit. It exists only on your computer.
 A remote branch is a branch from a remote location (it's  origin). 
