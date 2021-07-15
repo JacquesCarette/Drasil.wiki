@@ -57,19 +57,47 @@ sudo dnf install git-all
 emerge --ask dev-vcs/git
 ```
 
+*Nix*:
+
+Add `git` to your system packages list.
+
+
 ### Configuring `git`
+
+Out of the box, git is _almost_ ready to use for our purposes. We require that you set your identity and create an SSH key to clone our repo from GitHub.
 
 #### Setting your identity
 
-TODO: email on your git configuration should match one of those on your GitHub account or else your commits wont be counted in the stats
+You will need to set your name and email in your Git configuration so that when you contribute your work, others will know who to credit the work to.
+
+Please run the following commands in your terminal, replacing the fields with your information.
+
+```
+git config --global user.name 'Your Name'
+git config --global user.email 'YourEmail@YourEmailProvider.com'
+```
+
+If you would like to remain anonymous, you are free to set your name to anything you would like (but please keep it appropriate), and you can use your [GitHub's private personal email](https://docs.github.com/en/github/setting-up-and-managing-your-github-user-account/managing-email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address) as your email.
+
+Please note that the email that you use must match one of the emails registered on your GitHub account. Otherwise, your work will not be counted in the Drasil statistics and contributions page.
 
 #### SSH keys
 
 TODO: keys as an attestation to your identity
 
-TODO: creating
+You can read more on GitHub's [About SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/about-ssh) webpage.
 
-TODO: registering public ssh key to your GitHub account
+##### Creating an SSH key
+
+Please follow GitHub's official documentation on [generating a new SSH key](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
+
+##### Registering your SSH key with GitHub
+
+Please follow GitHub's official documentation on [adding an SSH key to your account](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) and [testing your connection](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/testing-your-ssh-connection).
+
+##### Cloning `Drasil` locally
+
+To copy/clone `Drasil`'s software on your machine, please open up your terminal window, navigate to a directory you want Drasil placed in, and run `git clone git@github.com:JacquesCarette/Drasil.git`.
 
 ## Stack
 
