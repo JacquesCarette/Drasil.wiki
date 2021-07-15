@@ -83,9 +83,9 @@ Please note that the email that you use must match one of the emails registered 
 
 #### SSH keys
 
-TODO: keys as an attestation to your identity
+As per [Wikipedia](https://en.wikipedia.org/wiki/Secure_Shell_Protocol), SSH uses public-key cryptography to authenticate your identity from other machines, frequently used for client-server connection authentication.
 
-You can read more on GitHub's [About SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/about-ssh) webpage.
+You can read more on GitHub's [About SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/about-ssh) webpage if you're interested.
 
 ##### Creating an SSH key
 
@@ -97,7 +97,11 @@ Please follow GitHub's official documentation on [adding an SSH key to your acco
 
 ##### Cloning `Drasil` locally
 
-To copy/clone `Drasil`'s software on your machine, please open up your terminal window, navigate to a directory you want Drasil placed in, and run `git clone git@github.com:JacquesCarette/Drasil.git`.
+To copy/clone `Drasil`'s software on your machine, please open up your terminal window, navigate to a directory you want Drasil placed in, and run `git clone git@github.com:JacquesCarette/Drasil.git`. Afterwards, a `Drasil` folder will appear in your working directory and you can work on it as you see fit.
+
+##### BONUS: Signing your commits
+
+If you use GPG, you can also protect your commits by [signing them with GPG](https://docs.github.com/en/github/authenticating-to-github/managing-commit-signature-verification/signing-commits).
 
 ## Stack
 
