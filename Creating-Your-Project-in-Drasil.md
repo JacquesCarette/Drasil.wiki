@@ -351,7 +351,7 @@ motionMass = cic "motionMass"
 ```
 
 7. Add your module to the import list in `Body.hs` to display your Goal statement section and update `symbMap` as required.
-8. Add `goals` to your `symbMap` or to `concInc` (which will be created in step 10 of the next section).
+8. Add `goals` to your `symbMap` or to `concIns` (which will be created in step 10 of the next section).
 9. Add all other required parameters to your import list.
 10. Add your module to `package.yaml`
 
