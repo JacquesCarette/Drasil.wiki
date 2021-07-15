@@ -221,16 +221,21 @@ TODO: Manually installing `lm-math`
 #### Alternative installation, using standard Linux distribution packages
 
 *Apt*-based distributions:
+
 ```
 sudo apt install fonts-lmodern texlive-bibtex-extra texlive-latex-extra texlive-science texlive-xetex texlive-luatex
 ```
 
 *Nix*:
+
 Add `texlive.combined.scheme-full` to your nix packages.
 
 ### Learning Resources
 
-TODO
+* [A Simple Guide to LaTeX](https://latex-tutorial.com/tutorials/)
+* [Overleaf's LaTeX Guide](https://www.overleaf.com/learn/latex/Creating_a_document_in_LaTeX)
+* [Overleaf's LaTeX in 30min](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes)
+* [Creating LaTeX tables](https://www.tablesgenerator.com/)
 
 # Working with Drasil
 Congratulations! Now that you've successfully setup your workspace, you should move on to our [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
