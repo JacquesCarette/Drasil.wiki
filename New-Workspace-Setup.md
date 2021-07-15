@@ -233,9 +233,31 @@ Switch out CTRL for CMD if you’re using MacOS.
 
 LaTeX is a language for typesetting documents, similar to Word and PowerPoint but with much more flexibility.
 
-[`MiKTeX`](https://miktex.org/) is an easy to use modern TeX distribution and package manager. It allows you to compile your TeX files with it's tools (e.g., `pdflatex`) and download packages and dependencies on-the-fly (from [CTAN](https://ctan.org/?lang=en) & [it's package list](https://miktex.org/packages)).
+[`MiKTeX`](https://miktex.org/) is an easy to use modern TeX distribution and package manager. It allows you to compile your TeX files with it's tools (e.g., `pdflatex`) and download packages and dependencies on-the-fly (from [CTAN](https://ctan.org/?lang=en) & [it's package list](https://miktex.org/packages)). `MiKTeX` is only one of many possible solutions you may use.
 
 ### Installation
+
+Please follow the instructions according to your operating system and preferred method of installation.
+
+#### Mac, with homebrew
+
+For the GUI version of MacTeX, use: `brew install --cask mactex`. For the non-GUI version, use: `brew install --cask mactex-no-gui`. The GUI version is useful if you would for those that need the tex file editor TeXShop. The GUI version also installs LaTeXiT, TeX Live Utility, and BibDesk.
+
+#### Linux, with your package manager
+
+*Apt*-based distributions:
+
+```
+sudo apt install fonts-lmodern texlive-bibtex-extra texlive-latex-extra texlive-science texlive-xetex texlive-luatex
+```
+
+*Nix*:
+
+Add `texlive.combined.scheme-full` to your nix packages.
+
+#### Windows / Mac / Linux, with `MiKTeX`
+
+If you're using a MacOS-based computer and prefer to use `homebrew` to install your software packages, please skip to [Mac alternative section](#mac-with-homebrew). Alternatively, if you're using Linux-based computer and prefer to use your native package manager, please skip to the [Linux alternative section](#linux-with-your-package-manager).
 
 Check out the installation documents from [`MiKTeX`](https://miktex.org/download). After installing MiKTeX, we recommend that you open up it's GUI, force update your packages, and manually install the `lm-math` package.
 
@@ -266,18 +288,6 @@ Here's what `lm-math` should look like in your `MiKTeX` console:
 ![image](https://user-images.githubusercontent.com/1627302/117991427-09c7ca80-b30c-11eb-8c01-807a4f87112e.png)
 
 Hopefully, it should work now, but if it doesn't, please file an issue.
-
-#### Alternative installation, using standard Linux distribution packages
-
-*Apt*-based distributions:
-
-```
-sudo apt install fonts-lmodern texlive-bibtex-extra texlive-latex-extra texlive-science texlive-xetex texlive-luatex
-```
-
-*Nix*:
-
-Add `texlive.combined.scheme-full` to your nix packages.
 
 ### Learning Resources
 
