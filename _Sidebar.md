@@ -7,6 +7,7 @@
   * [Debugging](https://github.com/JacquesCarette/Drasil/wiki/Debugging-in-Drasil)
   * [Potential Projects](https://github.com/JacquesCarette/Drasil/wiki/Potential-Projects)
 * Documentation
+  * [Chunks](https://github.com/JacquesCarette/Drasil/wiki/Chunks)
   * [Combinators](https://github.com/JacquesCarette/Drasil/wiki/Combinator-Documentation)
   * [Datatypes](https://github.com/JacquesCarette/Drasil/wiki/Datatypes-in-Drasil)
   * [Types and Typeclasses](https://github.com/JacquesCarette/Drasil/wiki/Types-and-Typeclasses-in-Drasil)
