@@ -1,7 +1,7 @@
 This wiki page consists of a breakdown of what changed after the split of Drasil into subpackages and acts as an FAQ section. Questions can be asked by creating issues and assigning them to @samm82.
 
 # Packages Overview
-Drasil is compiled using many different sub-packages that have evolved constantly over the years. Thus, noting the packages in a list requires constant maintenance. This list has been updated as of July 9, 2021.
+Drasil is compiled using many different sub-packages that have evolved constantly over the years. Thus, noting the packages in a list requires constant maintenance. Please visit the Drasil website for [updated dependency graphs](https://jacquescarette.github.io/Drasil/#Sec:Documentation). This list has been updated as of July 9, 2021.
 
 | Package | Description | Dependencies on Sub-packages |
 |---|---|---|
