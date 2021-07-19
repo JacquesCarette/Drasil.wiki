@@ -17,7 +17,12 @@ So, how do we represent this in code? Conveniently, we can use Haskell's record-
 ```Haskell
 data NamedChunk = NC {_uu :: UID, _np :: NP}
 ```
-It contains a unique identifier (`UID`) and a term that can be used in creating sentences (as a noun phrase, `NP`). As of now, we don't know what this `NamedChunk` is or what it can do, but we do know that it exists and we can use it in a sentence with proper pluralization and capitalization. Most likely, these chunks will be common nouns that are significant enough to have a name. Two `NamedChunks` may also be combined to produce a new `NamedChunk` that carries both of their terms. We can start to define single words and simple ideas like `table_` and `symbol` and then combine those to make a `tableOfSymbol` `NamedChunk` idea, which is more complex. Using the wrapper analogy, we unwrap the term from `table_` and `symbol`, then rewrap them after placing an "of" between them to get a `tableOfSymbol`.
+It contains a unique identifier (`UID`) and a term that can be used in creating sentences (as a noun phrase, `NP`). As of now, we don't know what this `NamedChunk` is or what it can do, but we do know that it exists and we can use it in a sentence with proper pluralization and capitalization. Most likely, these chunks will be common nouns that are significant enough to have a name. Two `NamedChunks` may also be combined to produce a new `NamedChunk` that carries both of their terms. We can start to define single words and simple ideas like `table_` and `symbol` and then combine those to make a `tableOfSymbol` `NamedChunk` idea, which is more complex. Using the wrapper analogy, we unwrap the term from `table_` and `symbol`, then rewrap them after placing an "of" between them to get a `tableOfSymbol` chunk.
+
+A `NamedChunk` can either be used as a method for getting a defined term or build upon. The "next step"
+
+From this point, there are many options available to continue adding information.
+
 ### Implementation
 ## Recipes
 ## Information Encoding
