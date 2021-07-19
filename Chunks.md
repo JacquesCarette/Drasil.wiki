@@ -8,8 +8,16 @@ Hence, our method for teaching Drasil information with semantic meaning is to br
 # TODO: Fill in Sections
 ## Chunks
 As the basis for all information encoding in Drasil, chunks have become an integral part of allowing us to use and maintain the current database of knowledge. At its core, a chunk is a data type specialized in holding a specific type of information for a specific purpose. For example, `NamedChunks` are often used for objects that have a unique identifier and an associated term. `ConceptChunks` mirror real-world concepts by including the idea, definition, and domain for a particular concept. Something like a `QuantityDict` can have an idea, the space in which it exists, units and a symbol. Many other chunks exist within Drasil that allow the program to hold the required information and its meaning so that knowledge may be used in generated models, definitions, and theories.
+
 ### Structure
+Chunks are usually made up of lower-level types with different purposes. A chunk whose purpose is to hold all the information needed for a mathematical variable would need a symbol, description/definition, and units (as shown below). This particular example gives a name to the concept which is built from a quantity and its units. The structure of a chunk can be thought of as a wrapper of sorts. It encases only the necessary information to perform its job, but its contents may be unwrapped and used one at a time. The wrapper itself may be wrapped again with more things added to it (like an abbreviation or a domain). This is primarily how one idea can be built upon in Drasil.
 ![ChunkDiagram](https://user-images.githubusercontent.com/69334555/126186580-4e763924-969e-47b2-aac9-42063efdb7c3.png)
+
+So, how do we represent this in code? Conveniently, we can use Haskell's record-type syntax along with lenses to define set and get the information we need from within the chunk wrapper. This way, we can wrap wrappers without worrying about the "level" of wrapping around one particular identifier. Using this, one UID can be represented in a hierarchy of chunks, with no information loss when upgrading to a larger chunk. A straightforward example of this is the progression from a lower-levelled `NamedChunk` to something much larger like a `TheoryModel`. One of the smallest chunks (`NamedChunk`) is defined as follows:
+```Haskell
+data NamedChunk = NC {_uu :: UID, _np :: NP}
+```
+It contains a unique identifier (`UID`) and a term that can be used in creating sentences (as a noun phrase, `NP`). As of now, we don't know what this `NamedChunk` is or what it can do, but we do know that it exists and we can use it in a sentence with proper pluralization and capitalization. Most likely, these chunks will be common nouns that are significant enough to have a name. Two `NamedChunks` may also be combined to produce a new `NamedChunk` that carries both of their terms. We can start to define single words and simple ideas like `table_` and `symbol` and then combine those to make a `tableOfSymbol` `NamedChunk` idea, which is more complex. Using the wrapper analogy, we unwrap the term from `table_` and `symbol`, then rewrap them after placing an "of" between them to get a `tableOfSymbol`.
 ### Implementation
 ## Recipes
 ## Information Encoding
