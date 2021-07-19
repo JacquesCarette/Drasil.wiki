@@ -5,7 +5,6 @@ The tricky part to all of this is teaching Drasil the information in the first p
 
 Hence, our method for teaching Drasil information with semantic meaning is to break up that information into small `Chunks` of data. These `Chunks` may then have rules applied to them that faintly imitate the logic of human interpretation. By defining `Chunks` with a set of rules (recipes), we can enable the transformation and application of knowledge going from a single project to a whole domain. This article will help to define `Chunks`, their uses in `Recipes`, and the way they may be used to transfer information across a whole domain.
 
-# TODO: Fill in Sections
 ## Chunks
 As the basis for all information encoding in Drasil, chunks have become an integral part of allowing us to use and maintain the current database of knowledge. At its core, a chunk is a data type specialized in holding a specific type of information for a specific purpose. For example, `NamedChunks` are often used for objects that have a unique identifier and an associated term. `ConceptChunks` mirror real-world concepts by including the idea, definition, and domain for a particular concept. Something like a `QuantityDict` can have an idea, the space in which it exists, units and a symbol. Many other chunks exist within Drasil that allow the program to hold the required information and its meaning so that knowledge may be used in generated models, definitions, and theories.
 
@@ -66,8 +65,14 @@ yourReferenceUID = yourReference ^. uid
 ```
 So the only lensing the user gets to do is the getter function (`^.`), which is much better than manually pattern matching on to a huge amount of possible record types.
 
+
+# TODO: Fill in Sections
+
 ## Recipes
 ## Information Encoding
+The use of chunks and recipes are vital to actually bringing information encoding to life, but it is not the only thing Drasil uses. Drasil's expression language (`Expr`) is a brilliant example of information encoding without explicitly using chunks in the same manner. It is an ever-growing language that takes real world mathematical concepts and brings those into a computer for use in calculations and generating programs. Of course, any expression language must be able to take in many different concepts. Drasil is able to hold numbers, strings, symbols, associative operators, derivatives, binary operators, unary operators, vector operators, and much more. It can handle everything from logic conjectures to for-loops in programming. 
+
+But attempting to do something like this (and including sanity checks along the way) is not something that is easy. In order to maintain a high level of semantics in our expressions, `Expr` is currently in the process of splitting up into specialized expressions, namely programming functions (`CodeExpr`), display oriented expressions (`DisplayExpr`), and mathematically oriented expressions (`Expr`). This way, we can include type checking for our equation derivations in documentation. For example, we want to make sure that an equation ending with Coulombs for units is not used to express acceleration (which should be m/s).
 ### Application of Information
 
 ## Other
