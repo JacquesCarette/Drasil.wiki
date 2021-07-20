@@ -6,7 +6,7 @@
   * [Creating Your Project in Drasil](https://github.com/JacquesCarette/Drasil/wiki/Creating-Your-Project-in-Drasil)
   * [Debugging](https://github.com/JacquesCarette/Drasil/wiki/Debugging-in-Drasil)
   * [Potential Projects](https://github.com/JacquesCarette/Drasil/wiki/Potential-Projects)
-* Documentation
+* Documentation (of Drasil specifics)
   * [Chunks](https://github.com/JacquesCarette/Drasil/wiki/Chunks)
   * [Combinators](https://github.com/JacquesCarette/Drasil/wiki/Combinator-Documentation)
   * [Datatypes](https://github.com/JacquesCarette/Drasil/wiki/Datatypes-in-Drasil)
@@ -25,6 +25,7 @@
   * [Purpose of Document](https://github.com/JacquesCarette/Drasil/wiki/Recipe-for-Purpose-of-Document-Section)
   * [How to Define Unitals](https://github.com/JacquesCarette/Drasil/wiki/WIP-How-to-define-Unitals)
 * Readings
+  * [Writing Documentation](https://github.com/JacquesCarette/Drasil/wiki/Writing-Documentation)
   * [Compression as a Means to Learn Structure](https://github.com/JacquesCarette/Drasil/wiki/Compression-as-a-means-to-learn-structure)
   * [Glossary, Taxonomy, Ontology](https://github.com/JacquesCarette/Drasil/wiki/Glossary,-Taxonomy,-Ontology)
   * [Grounded Theory](https://github.com/JacquesCarette/Drasil/wiki/Grounded-Theory)
