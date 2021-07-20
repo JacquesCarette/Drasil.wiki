@@ -1,0 +1,1 @@
+As far as code comments go, one of the best resources is [Best practices for writing code comments](https://stackoverflow.blog/2021/07/05/best-practices-for-writing-code-comments/).
