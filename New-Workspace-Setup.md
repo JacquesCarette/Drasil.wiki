@@ -8,6 +8,7 @@ In order, you should be installing:
 3. [VSCode](#vscode) + [Extensions](#extensions)
 4. [LaTeX](#latex)
 5. [Inkscape](#inkscape)
+6. [Graphviz](#graphviz)
 
 ## Git / Git Bash
 
@@ -315,6 +316,37 @@ Download the executable installer for Inkscape ([64-bit](https://inkscape.org/re
 
 #### Mac
 Download the [disk image for Inkscape](https://inkscape.org/release/inkscape-1.1/mac-os-x/1010-1015/dl/), run the file, and follow the on-screen instructions.
+
+## Graphviz
+In Drasil, Graphviz is used to render generated `dot` graphs. These are used in creating traceability graphs to parallel the traceability matrices of the generated SRS documents. In addition, they are used to create dependency graphs for Drasil's class, type, and module structure.
+
+### Installation Instructions
+Please visit the [Graphviz website](https://graphviz.org/download/) for more detailed instructions. For convenience, we have a summary for some Linux distributions, Windows, and Mac below.
+
+#### Linux
+For Ubuntu and Debian, you can use the following command to install graphviz:
+```
+sudo apt install graphviz
+```
+
+#### Windows
+Download and install the [executable file](https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/2.48.0/stable_windows_10_cmake_Release_x64_graphviz-install-2.48.0-win64.exe) for Graphviz and follow the on-screen instructions.
+
+Alternatively, if you have [`chocolatey`](https://chocolatey.org/install) installed, you can open up a new command line as an administrator and run the following command:
+```
+choco install graphviz
+```
+
+#### Mac
+If you use [homebrew](https://brew.sh/), you can install via the following command:
+```
+brew install graphviz
+```
+Or, you can use [MacPorts](https://www.macports.org/):
+```
+sudo port install graphviz
+```
+
 
 # Working with Drasil
 Congratulations! Now that you've successfully setup your workspace, you should move on to our [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
