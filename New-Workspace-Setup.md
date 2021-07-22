@@ -10,6 +10,8 @@ In order, you should be installing:
 5. [Inkscape](#inkscape)
 6. [Graphviz](#graphviz)
 
+**Note**: If you use the `nix` package manager and/or the `NixOS` operating system, you may alternatively use the `shell.nix` ad-hoc development environment provided, however, you should still install [VSCode](#vscode) + [Extensions](#extensions) and [install the `lmodern` and `lmmath` fonts](https://nixos.wiki/wiki/Fonts).
+
 ## Git / Git Bash
 
 Git is a version control system for collaboratively building software with others. Using git, you may distribute and contribute software source code, with a full version history of the source project. We use git for collaborating development efforts on Drasil. In addition to the bountiful publicly available [documentation](https://guides.github.com/introduction/git-handbook/) on using `git`, we also have our own primer [Git2Know](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil) document.
