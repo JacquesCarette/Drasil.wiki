@@ -194,6 +194,7 @@ For each of the following plugins/extensions, the same general installation proc
 4. Optional: [Insert Unicode](https://marketplace.visualstudio.com/items?itemName=brunnerh.insert-unicode) - We often use unicode symbols in Drasil, so having a quick way to search unicode symbols by name is very helpful.
 5. Optional: [Haskelly](https://marketplace.visualstudio.com/items?itemName=UCL.haskelly) - Some useful GHCi commands for Haskell among other things.
 6. Optional: [Graphviz support](https://marketplace.visualstudio.com/items?itemName=joaompinto.vscode-graphviz) - Sometimes deal with graphviz commands and .dot files, so the `CTRL+K V` command from here helps to view those files quickly.
+7. Optional: [Nix Environment Selector](https://marketplace.visualstudio.com/items?itemName=arrterian.nix-env-selector) - Automatically use the Drasil `shell.nix`!
 
 Despite most of these above being "optional", if you have a powerful computer, it's best to install all of them.
 
