@@ -211,7 +211,7 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 | Keybinding                         | Description                                         |
 |------------------------------------|-----------------------------------------------------|
 | `` CTRL+SHIFT+P ``                 | Show the command palette                            |
-| `` CTRL+k CTRL+T ``                | Show the lists of themes                            |
+| `` CTRL+K CTRL+T ``                | Show the lists of themes                            |
 | `` CTRL+T ``                       | Finding a class, function, or variable in all files |
 | `` CTRL+SHIFT+<Any arrow> ``       | Selects text by words in the direction given        |
 | `` CTRL+F ``                       | Open search bar                                     |
@@ -223,8 +223,8 @@ If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or
 | `` CTRL+K CTRL+Z ``                | Comment a block of code                             |
 | `` CTRL+K CTRL+U ``                | Uncomment a block of code                           |
 | `` CTRL+, ``                       | Go to user settings                                 |
-| `` CTRL+SHIFT+Enter ``             | Replace All                                         |
-| `` ALT+Enter ``                    | Select all occurrences of Find match                |
+| `` CTRL+SHIFT+ENTER ``             | Replace All                                         |
+| `` ALT+ENTER ``                    | Select all occurrences of Find match                |
 | `` CTRL+F2 ``                      | Select all occurrences of a word                    |
 
  
