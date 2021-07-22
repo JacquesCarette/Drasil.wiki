@@ -384,7 +384,7 @@ concIns = assumptions ++ goals
 
 11. Run `make` to build your program.
 
-Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your `refby` field where applicable. It will also be used for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use `refS` to refer to elements in your project. When using references, make sure to also include them in the last argument of your `symbMap` function, or else the program will not compile.
+Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your `refby` field where applicable. It will also be used for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use `refS` to refer to elements in your project.
 
 ## Adding Theoretical Models Section
 
@@ -733,8 +733,7 @@ refDB = rdb citations concIns
 usedDB :: ChunkDB
 usedDB = cdb ([] :: [QuantityDict]) (map nw acronymn ++ map nw symbols) ([] :: [ConceptChunk])([] :: [UnitDefn]) [] [] [] [] [] [] []
 ```
-6. Also, you will need to gather anything that is `Referable` into the last argument of `symbMap`. Map `ref` across any function of the following type: `Section`, `LabelledContent`, `Citation`, `DataDefintion`, `InstanceModel`, `GeneralDefinition`, `TheoryModel`, and `Reference`. Then, put every `Reference` you made into a list and then into `symbMap`.
-7. Your `mkSRS` and `si` functions should now look something like this example from Projectile:
+6. Your `mkSRS` and `si` functions should now look something like this example from Projectile:
 ```Haskell
 mkSRS :: SRSDecl
 mkSRS = [
