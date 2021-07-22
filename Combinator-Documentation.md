@@ -1,3 +1,15 @@
+# Table of Contents
+
+- [Introduction](#introduction)
+- [Naming](#naming)
+    - [Note for Users](#note-for-users)
+- [Sentence-level Combinators](#sentence-level-combinators)
+- [NounPhrase-level Combinators](#nounphrase-level-combinators)
+- [Concept-level Combinators](#concept-level-combinators)
+- [Higher-level Combinators](#higher-level-combinators)
+- [`NounPhrases` in Drasil](#nounphrases-in-drasil)
+- [Notes](#notes)
+
 # Introduction
 The purpose of this page is to help users and contributors easily see the combinators for English that currently exist in Drasil and are available for use. This will also help to keep all of the different combinators organized and to separate them by their English meanings. As brought up in issue [#2399](https://github.com/JacquesCarette/Drasil/issues/2399), we are trying to encapsulate the knowledge associated with common English combinators as a means to generalize Drasil's language while making readability of the code clearer. So far, we have separated these combinators into four levels:
 * [Level 1: `Sentence` level](#sentence-level-Combinators). These combinators can only be used to join two `Sentences`, and they do not hold any semantic meaning usable by Drasil. In other words, they are only surface level combinators and are unable to produce a sophisticated idea from two simpler ideas. When joining concepts, these should only be used when the relationship between the phrases is unable to be expressed with any higher-level combinators.
@@ -139,6 +151,7 @@ Future changes include:
     - append `T` to specify title case
     - append `Gen` for general case (no specified plural case)
 - [x] Remove duplicate titleized versions of combinators.
+- [ ] Eventually move to a richer language that can encompass semantics better, like the [Grammatical Framework](https://www.grammaticalframework.org/).
 
 
 
