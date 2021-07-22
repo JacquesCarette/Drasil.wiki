@@ -168,9 +168,15 @@ Other functions to watch out for that use the `+:+.` operator:
 - [`tAndDWSym`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:tAndDWSym)
 - [`tAndDOnly`](https://jacquescarette.github.io/Drasil/docs/full/drasil-utils-0.1.1.0/Utils-Drasil.html#v:tAndDOnly)
 ## Capitalization
-TODO
+The primary forms of capitalization within Drasil (aside from hard-coding capital letters) are to use the functions [`atStart`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:atStart), [`atStartNP`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:atStartNP), [`titleize`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:titleize) and [`titleizeNP`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:titleizeNP) (and their plural variants). Often, these work as expected: `atStart` will capitalize the first letter of a `Sentence` (as if it were at the start of a sentence), and `titleize` will capitalize all words in a `Sentence`. However, there are some specific cases where using these functions in Drasil may cause odd behaviour. Sometimes, capitalizing a term with symbols may cause that term to render with lowercase letters only. This is currently being addressed in [#2651](https://github.com/JacquesCarette/Drasil/issues/2651), but for more information on the way Drasil works with capitalization, see `drasil-lang/Drasil/NounPhrase.hs`. There were also some known issues with using combinators and capitalization, but were addressed in [#2635](https://github.com/JacquesCarette/Drasil/issues/2635) and [#2489](https://github.com/JacquesCarette/Drasil/issues/2489).
 ## Wrong Term Appearing
-TODO
+Often a rarer problem in Drasil, sometimes an unexpected term may pop up in an SRS. To investigate:
+
+1. Find the unuxpected term in the generated HTML or PDF document. Remember the section name (eg. Specific System Description, General System Description, etc.)
+2. Navigate through the example files to find the section where the term was used. If the section file is not obvious, try looking through `Body.hs` or the other sections around it. `CTRL+F` is your friend here.
+3. If you have found the problem, try and address a proper fix for it. This may often be caused by using a wrong term or hardcoded text in the wrong spot.
+4. If the problem has not been resolved, it may be have something to do with the files in `drasil-docLang`. Unfortunately, there is not really any good advice for this step other than to try and track where that term is used (using section names, `grep`, and `CTRL+F` should help some).
+5. If the problem persists, it could be that a `UID` is being used for two different things. Double check to make sure each UID is unique to a specific Chunk.
 
 # Notes for `Reference: not found in ReferenceMap` Errors
 This type of error can also be quite tricky to resolve, as there are many different and ever-changing parts of Drasil that rely on all the References being in a Reference Map. In order of likely cause or places to look through first:
