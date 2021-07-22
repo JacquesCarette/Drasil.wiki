@@ -330,7 +330,7 @@ sudo apt install graphviz
 ```
 
 #### Windows
-Download and install the [executable file](https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/2.48.0/stable_windows_10_cmake_Release_x64_graphviz-install-2.48.0-win64.exe) for Graphviz and follow the on-screen instructions.
+Download, run, and follow the on-screen instructions of the [official GraphViz Windows installer](https://graphviz.org/download/#windows).
 
 Alternatively, if you have [`chocolatey`](https://chocolatey.org/install) installed, you can open up a new command line as an administrator and run the following command:
 ```
