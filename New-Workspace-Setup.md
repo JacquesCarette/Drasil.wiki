@@ -10,6 +10,9 @@ In order, you should be installing:
 5. [Inkscape](#inkscape)
 6. [Graphviz](#graphviz)
 
+Optionally, some functions will be limited without:
+1. [Doxygen](#doxygen)
+
 **Note**: If you use the `nix` package manager and/or the `NixOS` operating system, you may alternatively use the `shell.nix` ad-hoc development environment provided, however, you should still install [VSCode](#vscode) + [Extensions](#extensions) and [install the `lmodern` and `lmmath` fonts](https://nixos.wiki/wiki/Fonts).
 
 ## Git / Git Bash
@@ -349,7 +352,26 @@ Or, you can use [MacPorts](https://www.macports.org/):
 ```
 sudo port install graphviz
 ```
+## Doxygen
 
+Doxygen is used for generating documentation from code. Detailed download instructions can be found [here](https://www.doxygen.nl/download.html).
+
+#### Linux
+You can install Doxygen on Linux by using the following command:
+```
+sudo apt-get install doxygen
+```
+
+#### Windows
+The [Doxygen download page](https://www.doxygen.nl/download.html) has a Windows executable download. Open it and follow the on-screen instructions. You will also need to add the Doxygen `bin` to your path:
+1. In the search bar at the bottom left of the screen, type in `Edit the system variables`.
+2. Click `Environment Variables`
+3. In the top list (labelled `User variables`), navigate to the `Path` variable. Click on it and then select `Edit`.
+4. Click `New` and add the installation path for Doxygen. By default, this path should be `C:\Program Files\doxygen\bin`
+5. Select `OK` and restart any open terminals. Your Doxygen setup should now be complete.
+
+#### Mac OS
+The [Doxygen download page](https://www.doxygen.nl/download.html) has a disk image download for Mac OS. Open it and follow the on-screen instructions.
 
 # Working with Drasil
 Congratulations! Now that you've successfully setup your workspace, you should move on to our [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
