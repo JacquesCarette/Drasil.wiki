@@ -1,4 +1,4 @@
-## Chunks
+
 As the basis for all information encoding in Drasil, chunks have become an integral part of allowing us to use and maintain the current database of knowledge. At its core, a chunk is a data type specialized in holding a specific type of information for a specific purpose. For example, `NamedChunks` are often used for objects that have a unique identifier and an associated term. `ConceptChunks` mirror real-world concepts by including the idea, definition, and domain for a particular concept. Something like a `QuantityDict` can have an idea, the space in which it exists, units and a symbol. Many other chunks exist within Drasil that allow the program to hold the required information and its meaning so that knowledge may be used in generated models, definitions, and theories.
 
 ### Structure
