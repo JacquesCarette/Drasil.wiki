@@ -4,4 +4,10 @@ For example, there are a handful of basic physics laws for rigid body movement. 
 
 The tricky part is to come up with an encoding for this information, so that the information is re-usable. If we represent `"F = ma"` as a string, the only thing we can do with that is print it. But if we know about force, mass, acceleration, equality, and multiplication, then this can be stored in ways that are more useful.
 
-We dubbed these units of information ``chunks'' (which is a bad name, in retrospect, but we started from ideas from [literate programming](http://www.literateprogramming.com/)). [Different kinds of chunks](Chunks) encode different kinds of information. These kinds form a hierarchy (well, a graph, but it's harmless to think of it as a hierarchy for now).
+There are different kinds of information. Some is more of a mathematical nature, what are often called *expressions* and *formulas*. These are represented as embedded languages, [Expr](Expr) and [ModelExpr](ModelExpr). `Expr` is for well-understood mathematical expressions that are translatable to both visual representations and code representations. `ModelExpr` are mathematical expressions that do not necessarily end up in code, but occur commonly in specifications. There is also [CodeExpr](CodeExpr) for representing of code.
+
+At a higher level, we have the kinds of information that is often the subject of things like [Ontologies](https://en.wikipedia.org/wiki/Ontology_(information_science)). We were unsure what information would be needed, so we built our own ``upper ontology'' in an ad hoc way as items arose. For example, things like *concepts*, *named ideas*, *quantities* and *unitals* (quantities with units) all arise naturally when encoding the information in research software.
+
+We dubbed these units of information ``chunks'' (which is a bad name, in retrospect, but we started from ideas from [literate programming](http://www.literateprogramming.com/)). The different [kinds of chunks](Chunks) encode different kinds of information. These kinds form a hierarchy (well, a graph, but it's harmless to think of it as a hierarchy for now).
+
+At a higher level still, we have **theories** and **models**.
