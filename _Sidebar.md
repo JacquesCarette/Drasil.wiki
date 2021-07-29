@@ -7,7 +7,7 @@
   * [Debugging](https://github.com/JacquesCarette/Drasil/wiki/Debugging-in-Drasil)
   * [Potential Projects](https://github.com/JacquesCarette/Drasil/wiki/Potential-Projects)
 * Documentation (of Drasil specifics)
-  * [Information Encoding]((https://github.com/JacquesCarette/Drasil/wiki/Information-Encoding)
+  * [Information Encoding](https://github.com/JacquesCarette/Drasil/wiki/Information-Encoding)
   * [Chunks](https://github.com/JacquesCarette/Drasil/wiki/Chunks)
   * [Combinators](https://github.com/JacquesCarette/Drasil/wiki/Combinator-Documentation)
   * [Datatypes](https://github.com/JacquesCarette/Drasil/wiki/Datatypes-in-Drasil)
