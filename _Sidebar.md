@@ -9,6 +9,7 @@
 * Documentation (of Drasil specifics)
   * [Information Encoding](Information-Encoding)
   * [Chunks](Chunks)
+  * [Lenses](Lenses)
   * [Combinators](Combinator-Documentation)
   * [Datatypes](Datatypes-in-Drasil)
   * [Types and Typeclasses](Types-and-Typeclasses-in-Drasil)
