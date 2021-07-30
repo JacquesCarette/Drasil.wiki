@@ -1,6 +1,6 @@
 Drasil is based on *information* as the principal 'unit of knowledge' being manipulated. Information needs to be 'encoded', otherwise it's basically just a bunch of binary data, with which little can be done. So we need to tag things so that we know what is being represented. Then we build up a database of such information that can be re-used. In particular, we strive very hard to ensure that information exists only once in our database. As a side-benefit, we obtain traceability, as we can see where various pieces come from.
 
-For example, there are a handful of basic physics laws for rigid body movement. Once these are captured, they can be re-used as often as needed. Thus our examples `Projective`, `Pendulum` and `GamePhysics` all use some of the same base physics knowledge.
+For example, there are a handful of basic physics laws for rigid body movement. Once these are captured, they can be re-used as often as needed. Thus our examples `Projectile`, `Pendulum` and `GamePhysics` all use some of the same base physics knowledge.
 
 The tricky part is to come up with an encoding for this information, so that the information is re-usable. If we represent `"F = ma"` as a string, the only thing we can do with that is print it. But if we know about force, mass, acceleration, equality, and multiplication, then this can be stored in ways that are more useful.
 
