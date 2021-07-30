@@ -11,6 +11,7 @@
   * [Chunks](Chunks)
   * [Lenses](Lenses)
   * [Recipes](Recipes)
+  * [Expr](Expr)
   * [Combinators](Combinator-Documentation)
   * [Datatypes](Datatypes-in-Drasil)
   * [Types and Typeclasses](Types-and-Typeclasses-in-Drasil)
