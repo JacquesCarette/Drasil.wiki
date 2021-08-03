@@ -37,6 +37,20 @@ By continuously wrapping the information needed, we can successfully encode rele
 
 Eventually, we build up relevant chunks through seeing common patterns in examples and actual documentation. We have various high-level chunks dedicated to units (`UnitDefn`, `UnitaryConceptDict`, `UnitaryChunk`, `UnitalChunk`), relations (`RelationConcept`), quantities (`QuantityDict`, `DefinedQuantityDict`), uncertainties (`UncertainChunk`, `UncertQ`), and much more. Our foundation of knowledge is built upon these chunks, and the strong typing of Haskell really emphasizes the semantic meaning that should be associated to each type. As Drasil grows, more and more chunks will be added with different chunk types, thereby allowing our database of knowledge to grow alongside it. For more information on the chunks currently available in Drasil, please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html).
 
+### Documentation of Chunks
+This section contains a list of the chunks currently defined in `drasil-lang` (as of August 3, 2021), along with a short description for each of them.
+| Chunk Name | Description | Example |
+| --- | --- | --- |
+| [`ConceptChunk`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:ConceptChunk) | Used to make a concept that has a term and definition. It may also be tagged with some domain of knowledge.| The concept of "Accuracy" may be defined as the quality or state of being correct or precise.|
+| [`CommonConcept`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:CommonConcept) | Similar to a `ConceptChunk`, but it must have an abbreviation. Not used widely across Drasil. | "HGHC" is defined as `dcc' "hghc" (cn "HGHC") "HGHC program" "HGHC"`. |
+| [`ConceptInstance`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:ConceptInstance) | Used for a concept that can be referred to. Often used in Goal Statements, Assumptions, Requirements, etc. | A concept that we would want to reference back to. Something like the assumption that gravity is 9.81 m/s. When we write our equations, we can then link this assumption so that we do not have to derive that assumption to verify our work. |
+| [`Citation`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:Citation) | A citation refers to other people's work. In Drasil, the reference address of a citation becomes the UID for that citation. It also contains other necessary information such as the kind of citation and citation fields. | A reference to a thesis paper like Koothoor's "Document driven approach to certifying scientific computing software" would include the affiliated university, publishing year, and city. |
+| [`CI`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:CI) | A common idea is something that is worth naming, similar to a `NamedChunk`. However, it also includes an abbreviation and the domains of knowledge in which it appears. | The term "Operating System" has the abbreviation "OS" and comes from the domain of computer science. |
+| [`ConstrainedChunk`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:ConstrainedChunk) | These are symbolic quantities with some constraints and maybe a reasonable value. | Measuring the length of a pendulum would have some reasonable value (between 1 cm and 2 m) and the constraint that the length cannot be a negative value.|
+|[`ConstrConcept`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:ConstrConcept) | Similar to a `ConstrainedChunk`, but is instead built off of a `DefinedQuantityDict`. This means that the value also has a definition an associated domain of knowledge. | We could use a similar example to the one for `ConstrainedChunk`, except we would know the definition of a pendulum arm and its domain (physics). |
+ 
+
+
 
 #### Analyzing Chunks
 
