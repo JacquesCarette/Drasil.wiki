@@ -1,0 +1,7 @@
+This page will document the results of following issue [#2776](https://github.com/JacquesCarette/Drasil/issues/2776).
+
+When discussing Drasil, we make claims that it is easier and more productive to use compared to lower level programs such as LaTeX or even Word. But proving such a claim is another matter. Results are not as easily measured as something like counting lines of code or time spent typing, as these types of measurements require some context to be meaningful. We cannot simply say that if we write 100 lines of code and generate 10,000 lines, our generative solution is better than someone who wrote 1000 lines to generate 2000 lines. If that were a case, one could simply write a small for-loop that outputs the numbers from 1 to 1,000,000 and claim that to be the ultimate solution. No, we cannot just rely on lines of code generated or hours sitting at a computer, because we also care about the quality of generated artifacts. Therefore our goal should not be to just generate as many lines of code as possible, but rather we should have another tool or method that can measure our progress comparatively to other programs. Unfortunately, finding one or creating one is not easy. We have created this page to start keeping track of the progress of quantifying meaningful productivity and ease of use. We will begin by examining various aspects of Drasil on a use-case basis, recording feedback on all parts of the process.
+
+# Examples
+## Creating the Drasil Website
+## Creating the Chunk Log Generator
