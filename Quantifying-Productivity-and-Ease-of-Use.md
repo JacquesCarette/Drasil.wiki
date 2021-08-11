@@ -6,8 +6,12 @@ When discussing Drasil, we make claims that it is easier and more productive to 
 By looking at some examples of using Drasil to complete various tasks, we might be able to get a better idea of exactly what we want to quantify.
 
 ## Creating the Drasil Website
+This subsection will detail the process of creating the new Drasil website (as of August 2021). Part of the goal of Drasil is to be able to gently introduce new collaborators and developers into the language and processes of Drasil. In order to gather written data regarding the productivity and ease of using Drasil, this section will record more of the experience part of creating a new type of document within Drasil rather than cold statistics and facts.
 
+### Why Change the Website?
+Before the summer of 2021, the Drasil website was made using the [Hakyll](https://jaspervdj.be/hakyll/) library along with an HTML template file that Hakyll would then use to create the website. The template file would include basic HTML code that could handle basic loops and if-statements in order to generate the desired HTML file. The script that used Hakyll would pass values (often as `Strings`) to the template, activating if-statements and loops accordingly. 
 
+Hakyll worked reasonably well for the job we needed it to do. We could link to other webpages, write text cleanly (without much boilerplate), pass values to the template file in order to activate the desired instructions, and display images from a given file link.
 
 ## Creating the Chunk Log Generator
 
