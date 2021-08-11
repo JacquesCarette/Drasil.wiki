@@ -9,9 +9,28 @@ By looking at some examples of using Drasil to complete various tasks, we might 
 This subsection will detail the process of creating the new Drasil website (as of August 2021). Part of the goal of Drasil is to be able to gently introduce new collaborators and developers into the language and processes of Drasil. In order to gather written data regarding the productivity and ease of using Drasil, this section will record more of the experience part of creating a new type of document within Drasil rather than cold statistics and facts.
 
 ### Why Change the Website?
-Before the summer of 2021, the Drasil website was made using the [Hakyll](https://jaspervdj.be/hakyll/) library along with an HTML template file that Hakyll would then use to create the website. The template file would include basic HTML code that could handle basic loops and if-statements in order to generate the desired HTML file. The script that used Hakyll would pass values (often as `Strings`) to the template, activating if-statements and loops accordingly. 
+Before the summer of 2021, the Drasil website was made using the [Hakyll](https://jaspervdj.be/hakyll/) library along with an HTML template file that Hakyll would then use to create the website. The template file would include basic HTML code that could handle basic loops and if-statements in order to generate the desired HTML file. The script that used Hakyll would pass values (often as `Strings`) to the template, activating if-statements and loops accordingly and using those `Strings` to display program names, links, etc. 
 
-Hakyll worked reasonably well for the job we needed it to do. We could link to other webpages, write text cleanly (without much boilerplate), pass values to the template file in order to activate the desired instructions, and display images from a given file link.
+#### Problems Working with Hakyll
+
+Hakyll worked reasonably well for the job we needed it to do. We could link to other webpages, write text cleanly (without much boilerplate), pass values to the template file in order to activate the desired instructions, and display images from a given file link. However, there were a couple small problems that kept cropping up through our use with it. We realized that under the Example section of the website, the links for the documentation of generated Swift code were broken. Swift is not currently supported by Doxygen, so we could not create the documentation files necessary to get the broken link back in working order.
+
+We then decided that the only way to fix the broken link was to remove it completely from the website. This would require changes in both the Hakyll code and the template file. Unfortunately, neither the setup of the Hakyll scripts nor the HTML template file were flexible enough to create a clean resolution to the issue. We had a few close solutions, but were much too hacky, painful to work with, and fragile against any future changes in the setup of generated code.
+
+#### Solution Attempts
+Although we would surely be able to work out a solution at some point, we eventually gave up on using Hakyll. Before we continue, I first wanted to detail the different solution attempts and their design. Specifically outlining the problem, we want to be able to remove broken links from the Drasil website.
+
+The first solution attempt was modifying the HTML template file. If there was some way that we could check the value of a variable, we could use an if-statement to block any occurrences of `Swift` under the documentation section. However, the HTML template language did not support complex if-statements. For example, the `==` and `!=` operators did not exist, so there was no way to compare a variable to something else. The language only allows for a single variable to be passed: if it contains information, it is True, if not, then False. Thus, we could not use the idea of comparing variables to change the HTML variable on the fly. Even if this solution worked out, the template file would still be extremely fragile to any future changes in displaying code generation.
+
+The second attempt at a solution was to find a way to send an empty variable to the HTML template whenever `Swift` appeared. This too had its fair share of troubles, as the ordering and organization of the Hakyll script was a little to static to be changed in such a manner. The variable itself could not be emptied from the way links were coded into the script. Any possible fixes either broke the website or were too hacky to allow through.
+
+After a weeks worth of effort, we decided to look for another soultion.
+
+#### A Different Approach
+We decided to think about making the website in a more flexible and versatile manner. Drasil has its own HTML generators, so we wanted to try making the website as one would do making a SRS. So we began to transfer the website from the Hakyll library to Drasil's own language. By imitating the process of creating an SRS using Drasil, we could make a document that acts like the website but internally functions like a Drasil example.
+
+First, we hardcoded all the information we wanted on to the new Drasil website, including all descriptions, tables, paragraphs, links, etc. At this point, we could generate a super hardcoded website using Drasil, but at least we had control over which links and terms we could include. This setup was very fragile, but left lots of room for improvement. See PR [#2524](https://github.com/JacquesCarette/Drasil/issues/2524) for more details.
+
 
 ## Creating the Chunk Log Generator
 
