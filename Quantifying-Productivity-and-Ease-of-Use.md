@@ -16,12 +16,47 @@ The [Chunk](Chunks) Log generator is a method of debugging some common problems 
 The procedure for creating such a printer was as follows:
 1. Gather all the information within the examples package. If the example is already generating SRS files, then this step should be done. Specifically, the information is usually gathered in the [`SystemInformation`](https://jacquescarette.github.io/Drasil/docs/full/drasil-database-0.1.1.0/Database-Drasil.html#t:SystemInformation) type (found in each example's `Body.hs` file).
 2. Extract the chunk database from that information. We usually want the database under `_sysinfodb`, as opposed to `_usedinfodb` since it is currently used only for the table of symbols in the SRS documents.
-3. Extract the necessary fields from that database (of type [`ChunkDB`](https://jacquescarette.github.io/Drasil/docs/full/drasil-database-0.1.1.0/Database-Drasil.html#t:ChunkDB)) using [lenses](Lenses). These are often in the form of [`Maps`](https://hackage.haskell.org/package/containers-0.4.0.0/docs/Data-Map.html#t:Map) and can be accessed through the [`assocs`](https://hackage.haskell.org/package/containers-0.4.0.0/docs/Data-Map.html#v:assocs) function.
+3. Extract the necessary fields from that database (of type [`ChunkDB`](https://jacquescarette.github.io/Drasil/docs/full/drasil-database-0.1.1.0/Database-Drasil.html#t:ChunkDB)) using [lenses](Lenses). These are often in the form of [`Maps`](https://hackage.haskell.org/package/containers-0.4.0.0/docs/Data-Map.html#t:Map) and can be accessed through the [`assocs`](https://hackage.haskell.org/package/containers-0.4.0.0/docs/Data-Map.html#v:assocs) function. For example, extracting all UIDs of concept-related chunks (chunks with a definition) could be done with the following:
+    ```Haskell
+    getConceptUIDs :: ChunkDB -> [UID]
+    getConceptUIDs db = map fst $ Map.assocs $ defTable db
+    ```
+    Getting the chunks themselves requires a small augmentation:
+    ```Haskell
+    getConceptUIDs :: ChunkDB -> [ConceptChunk]
+    getConceptUIDs db = map (fst.snd) $ Map.assocs $ defTable db
+    ```
 4. Decide what information is useful from the chunk types, and extract it from the list of that chunk type given from the `Maps` found in step 3.
 5. Now that you have all your information organized, we can start on the actual printer. For this, I used the [HughesPJ PrettyPrint](https://hackage.haskell.org/package/pretty-1.1.3.6/docs/Text-PrettyPrint.html) package to match the style of the other Drasil printers.
-6. Here, decide on what values or pieces of information you want your printer functions to take. They should match up with the same values that you decided upon in step 4. Then create a function that converts those pieces of information into what you want. For this specific example, I created a table that outputs the chunk [UID](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:UID), [term](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:term), and anything else that was worth printing (like definitions, titles, shortnames, reference addresses, etc.).
-7. Then map the above functions onto the fields you organized from step for.
-8. Once everything is formatted nicely in the [`Doc`](https://hackage.haskell.org/package/pretty-1.1.3.6/docs/Text-PrettyPrint.html#t:Doc) type, just [`render`](https://hackage.haskell.org/package/pretty-1.1.3.6/docs/Text-PrettyPrint.html#v:render) it.
+6. Here, decide on what values or pieces of information you want your printer functions to take. They should match up with the same values that you decided upon in step 4. Then create a function that converts those pieces of information into what you want. For this specific example, I created a table that outputs the chunk [UID](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:UID), [term](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#v:term), and anything else that was worth printing (like definitions, titles, shortnames, reference addresses, etc.):
+    ```Haskell
+    -- | General function to make the debugging tables. Takes in printing information, a function
+    -- that extracts a certain field from the printing information, a title, three column headers,
+    -- and three functions that sort the data from the printing information field into the 
+    -- required display formats (often 'UID's, terms, shortnames, definitions, etc.).
+    mkTableFromLenses :: PrintingInformation -> (ChunkDB -> UMap a)
+      -> String -> String -> String -> String -> (a -> Doc) -> (a -> Doc) -> (a -> Doc) -> Doc
+    mkTableFromLenses PI{_ckdb = db} tableLens ttle h1 h2 h3 l1 l2 l3 =
+      text ttle <> colon
+      $$ header (text h1 $$ nest nestNum (text h2) $$ nest (nestNum*3) (text h3))
+      $$ vcat (map chunkLayout chunks)
+      where
+        chunkLayout x = l1 x $$ nest nestNum (l2 x)
+          $$ nest (nestNum*3) (l3 x)
+        chunks = map (fst.snd) (Map.assocs $ tableLens db)
+        nestNum = 30
+    ```
+7. Then map the above functions onto the fields you organized from step for. The table of concepts, for example, would be created by calling the above function in this manner:
+    ```Haskell
+    -- | Makes a table with all concepts in the SRS.
+    mkTableConcepts :: PrintingInformation -> Doc
+    mkTableConcepts pinfo = mkTableFromLenses pinfo defTable
+      "Concepts" "UID" "Term" "Definition"
+        (text . view uid)
+          (sentenceDoc (pinfo ^. ckdb) (pinfo ^. stg) Nonlinear . phraseNP . view term)
+            (sentenceDoc (pinfo ^. ckdb) (pinfo ^. stg) Linear . view defn)
+    ```
+8. Once everything is formatted nicely in the [`Doc`](https://hackage.haskell.org/package/pretty-1.1.3.6/docs/Text-PrettyPrint.html#t:Doc) type, just [`render`](https://hackage.haskell.org/package/pretty-1.1.3.6/docs/Text-PrettyPrint.html#v:render) it in the `drasil-gen` package.
 
 This seems to be quite a complicated and in-depth process, but it was only a matter of learning what all the pretty print functions could do, then creating functions to use them. Compared to searching an SRS file for every piece of little information and documenting it in a log file, I would choose the above method every time. In total, I only ended up writing about 270 lines of code and received over 15,000 lines of logs in return. Not only that, but the log files carry enough meaning that two unnoticed issues were found and resolved only days after finishing this chunk log generator (for reference, [#2778](https://github.com/JacquesCarette/Drasil/issues/2778) and [#2779](https://github.com/JacquesCarette/Drasil/issues/2779) were the two solutions in question). And the creation of errors has a much smaller chance of happening with a much higher chance of appearing throughout the generated files, especially compared to doing all of this by hand.
 
