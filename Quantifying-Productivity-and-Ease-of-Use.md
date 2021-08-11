@@ -4,8 +4,13 @@ When discussing Drasil, we make claims that it is easier and more productive to 
 
 # Examples
 By looking at some examples of using Drasil to complete various tasks, we might be able to get a better idea of exactly what we want to quantify.
+
 ## Creating the Drasil Website
+
+
+
 ## Creating the Chunk Log Generator
+
 The [Chunk](Chunks) Log generator is a method of debugging some common problems found in the examples. Specifically, it aims to aid in solving problems regarding traceability between chunks, conflicting data between chunks with the same [UID](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:UID), and checking that all chunks are actually used (see [#2759](https://github.com/JacquesCarette/Drasil/issues/2759) and [#1541](https://github.com/JacquesCarette/Drasil/issues/1541) for more details). Creating a large list of all the available chunks in a given project is very unwieldly and for too time-consuming for a human to do by hand. But because of the generative and [information-gathering](Information-Encoding) nature of Drasil, this idea starts to become plausible. It is only a matter of finding the right information, collecting it, and then giving the program some instructions to output the required information. Thankfully, Drasil's tendency to favour the use of [recipes](Recipes) also contributes to this goal by completing the first two steps for us. The real work involved in implementing this solution comes from writing a printer that can take the gathered information and output it in an easy-to-read format.
 
 The procedure for creating such a printer was as follows:
@@ -21,6 +26,7 @@ The procedure for creating such a printer was as follows:
 This seems to be quite a complicated and in-depth process, but it was only a matter of learning what all the pretty print functions could do, then creating functions to use them. Compared to searching an SRS file for every piece of little information and documenting it in a log file, I would choose the above method every time. In total, I only ended up writing about 270 lines of code and received over 15,000 lines of logs in return. Not only that, but the log files carry enough meaning that two unnoticed issues were found and resolved only days after finishing this chunk log generator (for reference, [#2778](https://github.com/JacquesCarette/Drasil/issues/2778) and [#2779](https://github.com/JacquesCarette/Drasil/issues/2779) were the two solutions in question). And the creation of errors has a much smaller chance of happening with a much higher chance of appearing throughout the generated files, especially compared to doing all of this by hand.
 
 Breaking down the specifics in terms of lines of code written versus lines of code generated is as follows:
+
 Written lines of code:
 | `drasil-` package | Lines of code written |
 | --- | --- |
