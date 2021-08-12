@@ -29,7 +29,19 @@ After a weeks worth of effort, we decided to look for another soultion.
 #### A Different Approach
 We decided to think about making the website in a more flexible and versatile manner. Drasil has its own HTML generators, so we wanted to try making the website as one would do making a SRS. So we began to transfer the website from the Hakyll library to Drasil's own language. By imitating the process of creating an SRS using Drasil, we could make a document that acts like the website but internally functions like a Drasil example.
 
-First, we hardcoded all the information we wanted on to the new Drasil website, including all descriptions, tables, paragraphs, links, etc. At this point, we could generate a super hardcoded website using Drasil, but at least we had control over which links and terms we could include. This setup was very fragile, but left lots of room for improvement. See PR [#2524](https://github.com/JacquesCarette/Drasil/issues/2524) for more details.
+First, we hardcoded all the information we wanted on to the new Drasil website, including all descriptions, tables, paragraphs, links, etc. At this point, we could only generate a super hardcoded website using Drasil, but at least we had control over which links and terms we could include. This setup was very fragile, but left lots of room for improvement. See PR [#2524](https://github.com/JacquesCarette/Drasil/issues/2524) for more details.
+
+Next, we had to change all of the scripts to work with the new implementation of the website, including copying all of the required data files over to the new `drasil-website` folder. At this point, we had changed about 300 lines of code and generated about 500 in return. From here on, we only needed to worry about improving the website.
+
+#### Improving the Website
+The first step to cleaning up the website files was to separate all of the sections into different files and then gathering the important functions into one larger `Body.hs` file, following the same setup as the other examples. We then removed the hardcoded links so that the `Makefile` would be able to pass in the correct location. This allowed the website to function both locally and in deploys from the drasil-bot. Along the way, I also learned how to setup my own bot account to perform deploys on my forked repo, which was a nice bonus. Since we were now able to control the output of the website as if it were a Drasil document, we could do some of the following:
+- Access all of the datatypes within Drasil. This included the `Sentence` and `Section` types made in `drasil-lang`, along with valuable information types like `ChunkDB` and `SystemInformation`. We could now form tables, images, and links in a reliable way.
+- Create recipes that can generate each of the website's sections, making the website much more flexible. Organizing and moving around the various sections was much simpler as well (we actually switched the spots of the Case Studies and Examples section).
+- As another nice result, we could automate both the list of examples and the table of design choices for generated code, allowing the website to become much more flexible and open to new and different examples. Now, adding to the list of examples and the table of choices is as simple as putting the project's `SystemInformation` and `Choices` into a list and sending it through the existing recipes. The recipes will always work, no matter how many examples are put into Drasil.
+- Add Haddock Documentation as a part of the Drasil packages and modules.
+- Hook in Drasil analysis information. More specifically, included all of the generated artifacts from running `make analysis`.
+- Remove many manual references and let the existing Drasil recipes complete the database in order to reduce user overhead.
+- Could easily change folder names without breaking the website
 
 
 ## Creating the Chunk Log Generator
