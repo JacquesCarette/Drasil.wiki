@@ -1,13 +1,30 @@
 # Contents
-1. [Problem Analysis](#problem-analysis)
-    - [`grep` Summary](#grep-summary)
-2. [Example Problem](#example)
-    - [`ChunkDB` Information](#now-what-is-the-chunkdb)
-    - [Solution](#solution)
-3. [Spelling/Grammatical Problems](#spellinggrammatical-problems)
-4. [Errors of the form `Reference: not found in ReferenceMap`](#notes-for-reference-not-found-in-referencemap-errors)
+- [Issues related to `git`](#issues-related-to-git)
+- [Issues related to Drasil](#issues-related-to-drasil)
+    - [Problem Analysis](#problem-analysis)
+        - [`grep` Summary](#grep-summary)
+        - [`make test`](#using-make-test)
+        - [Generated Chunk Logs](#using-generated-chunk-logs)
+    - [Example Problem](#example)
+        - [`ChunkDB` Information](#now-what-is-the-chunkdb)
+        - [Solution](#solution)
+    - [Spelling/Grammatical Problems](#spellinggrammatical-problems)
+    - [Errors of the form `Reference: not found in ReferenceMap`](#notes-for-reference-not-found-in-referencemap-errors)
 
-# Problem Analysis
+# Issues related to `git`
+Below are some of the commonly encountered issues or errors when working on Drasil:
+Here are also some errors that have happened in the past but should be fixed (due to updates from stack, GHC, git, etc.):
+- I made changes to a file on my local branch and built, the build was successful but when I checked to see my changes in the .html file, the changes I made were not visible. What can I do?
+    - Make sure that your code change is valid and correct.
+    - run `make stackArgs=-force-dirty`, this command will your machine to recompile, using the packages on your local branch.
+- I made changes to the code and stable folder files on my local branch. The build build was successful. I staged and committed all changed files (in one pull request), but the GitHub Actions tests failed. What can I do?
+    - See the [`make test` section](#using-make-test)
+    - Also see this [comment](https://github.com/JacquesCarette/Drasil/pull/2151#issuecomment-635750650) on different types of Continuous Integration (CI) errors.
+
+
+# Issues related to Drasil
+
+## Problem Analysis
 When errors are thrown from Drasil programs, we will be given specific error messages in the logs. If the error message isn't familiar to you, it's best to generally search the entire code repository for that message to see what kind of error(s) could have occurred. Using [`grep`](https://linux.die.net/man/1/grep), we can search through the repo fairly easily!
 
 ### `grep` Summary
@@ -25,6 +42,17 @@ drasil-docLang/Drasil/DocumentLanguage.hs:mkTraceabilitySec (TraceabilityProg pr
 ```
 
 - `--color` will highlight the word searched in a different colour. This is useful for larger `grep` searches, where each occurrence is not instantly apparent. 
+
+### Using `make test`
+Running the following set of commands may help you debug any elusive errors:
+```
+make clean
+make test >& make.log
+```
+Check for any warnings or errors in the logs; these are treated as errors in GitHub Actions. Just remember to delete the log file once you are finished with it!
+
+### Using Generated Chunk Logs
+If a [chunk](Chunks) is not behaving as expected, try checking out the chunk logs (under `code/debug`) for the specific example. Specifically, keep an eye out for duplicate `UID`s attached to different terms or any other pieces of information. It may be a signal for a deeper problem. The first three tables contain traceability information from one chunk to the next, while the rest are listed from the fields of the `ChunkDB` type. `ChunkDB`s are usually stored in the `_sysinfodb` field of `SystemInformation`.
 
 # Example
 
