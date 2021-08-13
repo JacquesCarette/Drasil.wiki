@@ -22,8 +22,7 @@ If you have any requests or suggestions, please contact us.
    - Make and Drasil Package Specifics
 8. [Desired Workflow](#desired-workflow)
    - Desired Workflow Specifics
-9. [Issue/Error Fixes](#issueerror-fixes)
-    - see this for common error fixes
+9. [Issues/Errors and Debugging](Debugging-in-Drasil)
 10. [Workspace Setup](New-Workspace-Setup)
 11. [Drasil Papers and Documents](Drasil-Papers-and-Documents)
     - A Wiki page with a list of texts and conceptual information related to the background of the Drasil framework.
@@ -126,29 +125,11 @@ var = "Hello"
        3. View the log files and any non-empty files will show you were there are discrepancies between the stable & build files.
 
     - Place a copy of a specific build file (the one the logs showed there was a problem with) into the stable folder to replace the file. Commit and push these changes before a PR. This will help avoid Travis build failures or errors.
- 
-- **Important Tips:**
-    - Remember, you can do multiple ```git add``` (staging changed files) before doing a single commit
-    - This is especially good for pull requests involving changes to multiple files (e.g. Haskell scripts and stable folder files); this will help avoid Travis build failures or errors (see above Updating stable folder files section)
 
-### Issue/Error Fixes
-- Below are some of the commonly encountered issues or errors while coding in Drasil
-1. I made changes to a file on my local branch and built, the build was successful but when I checked to see my changes in the .html file, the changes I made were not visible.
-     - Try the following:
-       - Make sure that your code change is valid and correct
-       - run 'make stackArgs=-force-dirty, this command will your machine to recompile, using the packages on your local branch.
-2. I made changes to Haskell and stable folder files on my local branch and built, the build was successfully, staged and committed all changed files (in one pull request), but Travis build tests failed
-     - Try the following:
-       - run the following commands to push possible compilation errors/warnings to make.log file (in /code/ folder):
-        ```
-       make clean
-       make test >& make.log
-       ```
-       - check for errors/warnings in make.log file; remember that warnings are treated as errors in Travis builds, and must be corrected to pass the Travis build tests
-       - refer to [#2151 Comment](https://github.com/JacquesCarette/Drasil/pull/2151#issuecomment-635750650) for further clarification on the types of Travis build errors (and how to address them)
-3. I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue
+
+- I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue
      - this can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762)
-4. I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
+- I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
      - Ensure that you are on your out-of-date branch:
        - refer to Item 2 in [Quick Start (in Quick Start Guide)](https://github.com/JacquesCarette/Drasil#quick-start) to change your working directory to ./Drasil/
        - run the command `git branch` to check that you are on the correct branch (current branch should be highlighted)
@@ -166,3 +147,8 @@ var = "Hello"
        git rebase origin/master
        ```
        - running these commands should make your current branch up-to-date with the master branch
+ 
+- **Important Tips:**
+    - Remember, you can do multiple ```git add``` (staging changed files) before doing a single commit
+    - This is especially good for pull requests involving changes to multiple files (e.g. Haskell scripts and stable folder files); this will help avoid Travis build failures or errors (see above Updating stable folder files section)
+
