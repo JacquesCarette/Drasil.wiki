@@ -1,12 +1,12 @@
 
 As the basis for all information encoding in Drasil, chunks have become an integral part of allowing us to use and maintain the current database of knowledge. At its core, a chunk is a data type specialized in holding a specific type of information for a specific purpose. For example, [`NamedChunks`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:NamedChunk) are often used for objects that have a unique identifier and an associated term. [`ConceptChunks`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:ConceptChunk) mirror real-world concepts by including the idea, definition, and domain for a particular concept. Something like a [`QuantityDict`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:QuantityDict) can have an [idea](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:Idea), the [space](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:Space) in which it exists, [units](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:UnitDefn) and a [symbol](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:Symbol). Many other chunks exist within Drasil that allow the program to hold the required information and its meaning so that knowledge may be used in generated models, definitions, and theories.
 
-### Structure
+## Structure
 Chunks are usually made up of lower-level types with different purposes. A chunk whose purpose is to hold all the information needed for a mathematical variable would need a symbol, description/definition, and units (as shown below). This particular example gives a name to the concept which is built from a quantity and its units. The structure of a chunk can be thought of as a wrapper of sorts. It encases only the necessary information to perform its job, but its contents may be unwrapped and used one at a time. The wrapper itself may be wrapped again with more things added to it (like an abbreviation or a domain). This is primarily how one idea can be built upon in Drasil.
 
 ![ChunkDiagram](https://user-images.githubusercontent.com/69334555/126186580-4e763924-969e-47b2-aac9-42063efdb7c3.png)
 
-### Implementation
+## Implementation
 
 So, how do we represent this in code? Conveniently, we can use Haskell's record-type syntax along with [lenses](Lenses) to define, set, and get the information we need from within the chunk wrapper. This way, we can wrap wrappers without worrying about the "level" of wrapping around one particular identifier. Using this, one [`UID`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:UID) can be represented in a hierarchy of chunks, with no information loss when upgrading to a larger chunk. A straightforward example of this is the progression from a lower-levelled [`NamedChunk`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:NamedChunk) to something much larger like a [`TheoryModel`](https://jacquescarette.github.io/Drasil/docs/full/drasil-theory-0.1.0.0/Theory-Drasil.html#t:TheoryModel). One of the smallest chunks (`NamedChunk`) is defined as follows:
 ```Haskell
@@ -37,7 +37,7 @@ By continuously wrapping the information needed, we can successfully encode rele
 
 Eventually, we build up relevant chunks through seeing common patterns in examples and actual documentation. We have various high-level chunks dedicated to units (`UnitDefn`, `UnitaryConceptDict`, `UnitaryChunk`, `UnitalChunk`), relations (`RelationConcept`), quantities (`QuantityDict`, `DefinedQuantityDict`), uncertainties (`UncertainChunk`, `UncertQ`), and much more. Our foundation of knowledge is built upon these chunks, and the strong typing of Haskell really emphasizes the semantic meaning that should be associated to each type. As Drasil grows, more and more chunks will be added with different chunk types, thereby allowing our database of knowledge to grow alongside it. For more information on the chunks currently available in Drasil, please see the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html).
 
-### Documentation of Chunks
+## Documentation of Chunks
 This section contains a list of the chunks currently defined in `drasil-lang` (as of August 3, 2021), along with a short description for each of them.
 | Chunk Name | Description | Example |
 | --- | --- | --- |
@@ -64,14 +64,6 @@ This section contains a list of the chunks currently defined in `drasil-lang` (a
 
 
  
-
-
-
-#### Analyzing Chunks
+### Analyzing Chunks
 
 It can be quite difficult to see the dependencies of each chunk, so making graphs and data tables (by running `make analysis`) can help us to fine-tune which chunks should exist and which chunks need to be modified.
-
-##### Jotting down ideas, not currently used but may be relevant
-These are all very important aspects needed to keep programs relevant and usable. This also means that Drasil should be able to adapt to new knowledge while still holding on to older information. As users input knowledge needed to complete their goals or projects, Drasil should be able to absorb information and consistently generate reliable artifacts dependent on that information. Of course, there will be many steps in between giving Drasil information and it giving back meaningful documentation, but the idea of Drasil constantly gaining knowledge should be present any time we choose to work with it.
-
-For example, a concept can be stored in a `ConceptChunk`, which holds the unique identifier, term, maybe an abbreviation, a definition, and a domain for a real-world concept in physics, mathematics, or computer science.
