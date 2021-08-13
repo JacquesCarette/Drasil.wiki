@@ -17,7 +17,7 @@ Last Updated: July 15th, 2021
     - [Other Commands](#other-commands)
     - [Helpful VS Code Shortcuts](#helpful-vs-code-shortcuts)
 - [Things to Avoid](#things-to-avoid)
-- [Issues/Errors in `git`](Debugging)
+- [Issues/Errors in `git`](Debugging-in-Drasil)
 
 # Working with `git`
 `git` is a software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development (Credit: [Wikipedia](https://en.wikipedia.org/wiki/Git)). This guide will walk through some common steps that contributors will need to know involving `git`.
