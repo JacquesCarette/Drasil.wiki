@@ -1,6 +1,6 @@
 To see a more in-depth list of all documents about Drasil, visit the [`Presentations`](https://github.com/JacquesCarette/Drasil/tree/master/Presentations), [`People`](https://github.com/JacquesCarette/Drasil/tree/master/People), or [`Papers`](https://github.com/JacquesCarette/Drasil/tree/master/Papers) folders. Also check out some of the other Wiki pages for more programming-oriented documentation. The following is a list of all papers and documents written about Drasil, gathered for convenience:
 - [Position Paper: A Knowledge-Based Approach to Scientific Software Development](https://github.com/JacquesCarette/Drasil/blob/master/People/Dan/ICSE%20Workshop%20-%20SE4Science/ICSE_LiterateFrameworkForSCSoftware_LSS.pdf)
-- [GOOL: A Generic Object-Oriented Language](https://github.com/JacquesCarette/Drasil/blob/master/Papers/GOOL/GOOL.pdf)
+- [GOOL: A Generic Object-Oriented Language](https://github.com/JacquesCarette/Drasil/blob/master/Papers/GOOL/GOOL.pdf) or download an extended version [here](https://arxiv.org/abs/1911.11824)
 - A Rational Document Driven Design Process for Scientific Software
 - A manual version of one of the examples used in Drasil (SWHS): [Manual Case Study for a Solar Water Heating System](https://github.com/smiths/swhs)
 - Manual versions for some of the other examples within Drasil: [Manual Case Studies of Documentation for Scientific Computing Software](https://github.com/smiths/caseStudies)
