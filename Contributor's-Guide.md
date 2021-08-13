@@ -24,8 +24,7 @@ If you have any requests or suggestions, please contact us.
    - Desired Workflow Specifics
 9. [Issue/Error Fixes](#issueerror-fixes)
     - see this for common error fixes
-10. [LaTeX](#latex)
-    - Latex Installation/Setup Instructions + Tutorials + Free Online Editor
+10. [Workspace Setup](New-Workspace-Setup)
 11. [Drasil Papers and Documents](Drasil-Papers-and-Documents)
     - A Wiki page with a list of texts and conceptual information related to the background of the Drasil framework.
 
@@ -167,10 +166,3 @@ var = "Hello"
        git rebase origin/master
        ```
        - running these commands should make your current branch up-to-date with the master branch
-
-        
-### LaTeX
-- [Install LaTex](https://www.latex-project.org/get/)
-- Like most technology, it is best learnt by using it, [these tutorials for using LaTeX are great for this](https://www.latex-tutorial.com/tutorials/)
-- Here is another [LaTeX tutorial (and online Editor)](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes) (Note: at least a free account is needed to use the online editor)
-- [Table Generator](https://www.tablesgenerator.com/#)
