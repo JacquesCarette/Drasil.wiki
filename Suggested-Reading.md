@@ -8,3 +8,5 @@
 > https://gitlab.cas.mcmaster.ca/smiths/pub/-/blob/master/Smith2018.pdf 
 
 Courtesy of Spencer Smith, taken from issue [#630](https://github.com/JacquesCarette/Drasil/issues/630)
+
+Also check out: [Learn You a Physics For Great Good!](https://dslsofmath.github.io/BScProj2018/index.html)
