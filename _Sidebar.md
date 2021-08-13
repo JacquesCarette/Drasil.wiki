@@ -30,6 +30,7 @@
   * [Purpose of Document](Recipe-for-Purpose-of-Document-Section)
   * [How to Define Unitals](WIP-How-to-define-Unitals)
 * Readings
+  * [Drasil Papers and Documents](Drasil-Papers-and-Documents)
   * [Writing Documentation](Writing-Documentation)
   * [Compression as a Means to Learn Structure](Compression-as-a-means-to-learn-structure)
   * [Glossary, Taxonomy, Ontology](Glossary,-Taxonomy,-Ontology)
