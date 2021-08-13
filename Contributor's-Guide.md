@@ -26,8 +26,8 @@ If you have any requests or suggestions, please contact us.
     - see this for common error fixes
 10. [LaTeX](#latex)
     - Latex Installation/Setup Instructions + Tutorials + Free Online Editor
-11. [Papers and Other Reads](#papers-and-other-reads)
-    - texts related to the Drasil framework
+11. [Drasil Papers and Documents](Drasil-Papers-and-Documents)
+    - A Wiki page with a list of texts and conceptual information related to the background of the Drasil framework.
 
 ### Getting Started
 - follow the README's [Quick Start](https://github.com/JacquesCarette/Drasil#quick-start) instructions
@@ -174,9 +174,3 @@ var = "Hello"
 - Like most technology, it is best learnt by using it, [these tutorials for using LaTeX are great for this](https://www.latex-tutorial.com/tutorials/)
 - Here is another [LaTeX tutorial (and online Editor)](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes) (Note: at least a free account is needed to use the online editor)
 - [Table Generator](https://www.tablesgenerator.com/#)
-
-### Papers and Other Reads
-- Paper describing the Drasil framework: [Position Paper: A Knowledge-Based Approach to Scientific Software Development](https://github.com/JacquesCarette/Drasil/blob/master/Dan/ICSE%20Workshop%20-%20SE4Science/ICSE_LiterateFrameworkForSCSoftware_LSS.pdf)
-- [Overview of rational documentation for scientific software](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/git-svn/Writing/SoftEngForScienceBook/SoftEngForScienceBook.pdf)
-- Cool ongoing project: [Learn You a Physics for Great Good!](https://dslsofmath.github.io/BScProj2018/index.html)
-- Paper describing GOOL: [GOOL: A Generic Object-Oriented Language (extended version)](https://arxiv.org/abs/1911.11824)
