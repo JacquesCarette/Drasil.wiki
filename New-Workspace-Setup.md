@@ -239,7 +239,7 @@ Switch out CTRL for CMD if you’re using MacOS.
 
 ## LaTeX
 
-LaTeX is a language for typesetting documents, similar to Word and PowerPoint but with much more flexibility.
+LaTeX is a language for typesetting documents, similar to Word and PowerPoint but with much more flexibility. While you might not often handle LaTeX manually while working with Drasil, it may still be a useful piece of software to learn. Feel free to check out some [tutorials](https://latex-tutorial.com/tutorials/), or a [different tutorial with an online editor](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes), or even a [table generator](https://www.tablesgenerator.com/#).
 
 [`MiKTeX`](https://miktex.org/) is an easy to use modern TeX distribution and package manager. It allows you to compile your TeX files with it's tools (e.g., `pdflatex`) and download packages and dependencies on-the-fly (from [CTAN](https://ctan.org/?lang=en) & [it's package list](https://miktex.org/packages)). `MiKTeX` is only one of many possible solutions you may use.
 
