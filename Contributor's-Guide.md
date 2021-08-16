@@ -20,8 +20,7 @@ If you have any requests or suggestions, please contact us.
    - Preferred Coding Style Specifics for Contributions
 7. [Make and Drasil Packages](#make-and-drasil-packages)
    - Make and Drasil Package Specifics
-8. [Desired Workflow](#desired-workflow)
-   - Desired Workflow Specifics
+8. [Desired Workflow](Workflow)
 9. [Issues/Errors and Debugging](Debugging-in-Drasil)
 10. [Workspace Setup](New-Workspace-Setup)
 11. [Drasil Papers and Documents](Drasil-Papers-and-Documents)
@@ -100,55 +99,3 @@ var = "Hello"
     - The version number should be bumped up only by +0.0.1 in most circumstances.
     - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to Language.Drasil.hs, or a change to the signature of any function that is exported there.
     - Please then also bump up the dependencies of the other packages, so that they will pick up the new version.
-
-### Desired Workflow
-- Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
-- Keep PRs as small as possible.
-- Always make sure you're up to date with `master` when starting a new branch.
-- Continuously keep your branch up to date with master, to keep merge conflicts to a minimum.
-- **Making changes**
-    - **All** changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
-- **Renaming functions**
-    - When renaming a function, it is best to find all instances of the function in the ```code``` directory and its subdirectories. Rename all instances and make sure that the ```make``` rule compiles.
-- **Updating functions**
-    - When updating a function's implementation, a good idea is to rename all original instances to something that is easily searchable, such as ```oldFunction```.
-    - Then slowly integrate your new function by replacing old instances with new ones.
-    - Make a few replacements, and then check to make sure nothing is broken, make any necessary updates to stable (as long as they are correct.)
-- When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
-- **Updating stable folder files**
-    - The 'build' folder contains 'SRS' and 'Website' subfolders for each Drasil example, which contain the generated SRS in .tex and .html formats, respectively. Some examples also have a 'src' subfolder containing the generated source code for the example. After a successful build, the files in each example subfolder are updated to reflect the new changes. Ensure that any changed files are manually copied into the corresponding subfolders in the 'stable' folder to replace the old files. This is to ensure that 'stable' has the latest version of the build files. Here's how to go about this:
-     - You will find any existing problems in the logs:
-       1. Run `make` in your terminal.
-
-       2. Look for; `diff --strip-trailing-cr -r -X ../.gitignore -x '*.txt' stable/<FileName> build/<FileName>/ > "logs/FileName"`
-
-       3. View the log files and any non-empty files will show you were there are discrepancies between the stable & build files.
-
-    - Place a copy of a specific build file (the one the logs showed there was a problem with) into the stable folder to replace the file. Commit and push these changes before a PR. This will help avoid Travis build failures or errors.
-
-
-- I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue
-     - this can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762)
-- I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
-     - Ensure that you are on your out-of-date branch:
-       - refer to Item 2 in [Quick Start (in Quick Start Guide)](https://github.com/JacquesCarette/Drasil#quick-start) to change your working directory to ./Drasil/
-       - run the command `git branch` to check that you are on the correct branch (current branch should be highlighted)
-       - run the command `git switch branchName` (replacing branchName with your out-of-date branch name) to switch onto the correct branch
-
-     - Has the out-of-date branch ever been pushed beforehand?
-       - If yes, run the following commands:
-       	```
-       git fetch
-       git merge master
-       ```
-       - If no, run the following commands:
-        ```
-       git fetch
-       git rebase origin/master
-       ```
-       - running these commands should make your current branch up-to-date with the master branch
- 
-- **Important Tips:**
-    - Remember, you can do multiple ```git add``` (staging changed files) before doing a single commit
-    - This is especially good for pull requests involving changes to multiple files (e.g. Haskell scripts and stable folder files); this will help avoid Travis build failures or errors (see above Updating stable folder files section)
-
