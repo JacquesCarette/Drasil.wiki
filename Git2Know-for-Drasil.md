@@ -200,3 +200,4 @@ Follow these steps:
 ## Avoidable Issues 
 I’ve made changes to the code, but the program says there’s nothing to commit? 
 - might seem obvious but don’t forget to save your changes! `CTRL+S`
+- or, if you are trying to change the capitalization of a file, see this [Stack Overflow page](https://stackoverflow.com/questions/10523849/changing-capitalization-of-filenames-in-git)
