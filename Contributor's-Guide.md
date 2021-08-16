@@ -1,38 +1,41 @@
-### Introduction
+# Introduction
 Welcome to the Contributor's Guide. This wiki lays out some guidelines and advice for contributing to Drasil. Take a look at these pages to get a feel for how Drasil's contributions should work. This page specifically is meant to be a gentle introduction to working with Drasil. For more information, check out the rest of the articles under the Getting Started tab. If you have any questions, feel free to reach out to either [Dr. Carette](https://github.com/JacquesCarette) or [Dr. Smith](https://github.com/smiths), the supervisors.
 
 We're looking to expand this page to be a useful guide for all contributors. If you have any requests or suggestions, please contact us.
 
-### Table of Contents
-1. [Getting Started](#getting-started)
-2. [Haskell](#haskell)
-3. [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
-   - Information on Git Bash App
-4. [Learn About Git and GitHub](Git2Know)
-5. [Issue Tracking](#issue-tracking)
-   - Issue Tracking Specifics
-6. [Coding Style](#coding-style)
-   - Preferred Coding Style Specifics for Contributions
-7. [Using Drasil with a Makefile](Makefile)
-8. [Desired Workflow](Workflow)
-9. [Issues/Errors and Debugging](Debugging-in-Drasil)
-10. [Workspace Setup](New-Workspace-Setup)
-11. [Drasil Papers and Documents](Drasil-Papers-and-Documents)
+If you are new to GitHub, a summer student, or want more in-depth instructions, please read the [articles]() listed below in addition to the contributor's guide.
+
+## Table of Contents
+- Contributor's Guide(#contributors-guide)
+  - [Getting Started](#getting-started)
+  - [Haskell](#haskell)
+  - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
+  - [Issue Tracking](#issue-tracking)
+  - [Coding Style](#coding-style)
+- Summer Student Instructions
+  - [Learn About Git and GitHub](Git2Know)
+  - [Compiling Drasil](Makefile)
+  - [Desired Workflow](Workflow)
+  - [Issues/Errors and Debugging](Debugging-in-Drasil)
+  - [Workspace Setup](New-Workspace-Setup)
+  - [Drasil Papers and Documents](Drasil-Papers-and-Documents)
     - A Wiki page with a list of texts and conceptual information related to the background of the Drasil framework.
 
-### Getting Started
+# Contributor's Guide
+
+## Getting Started
 - Follow the README's [Quick Start](https://github.com/JacquesCarette/Drasil#quick-start) instructions
 - Once you've looked at all of the contents under the Getting Started tab, take this [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to gauge your understanding of git and other Drasil-related topics (**highly recommended** for future contributors). Use this to learn the skills and knowledge needed for working with the software development infrastructure around Drasil.
 
-### Haskell
+## Haskell
 - If you haven't already done so, you should install the latest version of the Haskell Platform from https://www.haskell.org/platform/.
 - An excellent introductory text for Haskell is available at http://learnyouahaskell.com/
 - Lensing is used throughout Drasil, and since it is a very new and complex, the following link provides a great summary of the subject: [Basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing)
 
-### Important Notes (Windows Users read this!)
+## Important Notes (Windows Users read this!)
 - if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
 
-### Issue Tracking
+## Issue Tracking
 - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
     - Include excerpts of PDF/HTML documentation, especially annotated excerpts, when referring to output (desired or generated).
     - Highlighting specific portions of such screenshots helps text/discrepancies stand out to the reader.
@@ -46,7 +49,7 @@ We're looking to expand this page to be a useful guide for all contributors. If 
 - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes. For instance, when something is considered fixed, please give a pointer to the fix, so that others can inspect your fixes.
 - In GitHub, Markdown can be used to annotate Issues, Pull Requests, Comments, Wiki pages, and any other documents. Here is a useful [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet).
 
-### Coding Style
+## Coding Style
 - Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
 - Please don't add too many blank lines, 1 to 2 are enough!
 - Bumping up version numbers in the `package.yaml` files:
