@@ -1,17 +1,20 @@
 
 # Desired Workflow In Drasil
-- Wait until something is "complete" in a branch before making a pull request (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
+- Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
 - Keep PRs as small as possible.
-- Always make sure you're up to date with `master` when starting a new branch.
-- Continuously keep your branch up to date with master, to keep merge conflicts to a minimum. This can be done by using `git pull` on the `master branch`.
+- Continuously keep your branch up to date with master to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch.
+
 ## Making changes
 **All** changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
+
 ### Renaming Functions
-- When renaming a function, it is best to find all instances of the function in the `code` directory and its subdirectories. Rename all instances and make sure that the `make` rule compiles.
+- When renaming a function, it is best to find all instances of the function in the `code` directory and its subdirectories. Rename all instances and make sure that the [`make`](Makefile) rule compiles.
+
 ### Updating functions
 - When updating a function's implementation, a good idea is to rename all original instances to something that is easily searchable, such as `oldFunction`.
 - Then slowly integrate your new function by replacing old instances with new ones.
-- Make a few replacements, and then check to make sure nothing is broken, make any necessary updates to stable (as long as they are correct.)
+- Make a few replacements, and then check to make sure nothing is broken, make any necessary updates to stable (as long as they are correct).
+
 ### Implementation Details
 When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
 
