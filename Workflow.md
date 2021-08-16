@@ -1,10 +1,56 @@
 
 # Desired Workflow In Drasil
+## GitHub Workflow
 - Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
 - Keep PRs as small as possible.
 - Continuously keep your branch up to date with master to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch.
 
-## Making changes
+### Cherry-picking
+Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch. Please see this [Stack Overflow article](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit) for more details.
+
+### Branching
+#### Creating a new branch
+As you will be working with multiple branches, ensure you are on the master branch before creating a new branch. Execute the following commands in sequence:
+```
+git checkout master
+git pull
+git checkout -b <yourNewBranchName>
+```
+This ensures your new branch is created from an up-to-date master branch. Please see [`git2know`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#starting-a-new-branch) for more details.
+- For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request.
+- For changes that are likely to conflict, make small edits, update stable, commit, then [merge master](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#merge-conflicts) to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master to minimize conflicts.
+
+#### Pruning branches
+`git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed.
+
+#### Deleting commits
+From your local machine, use `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed).
+
+### Pull Requests
+- You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
+- Remember to also link related issues, so that others can know what is motivating the pull request.
+- However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
+    - "contributes to Issue #HASH" or "contributes to #HASH" -> links issue to PR, but doesn't close issue when PR is merged (required keywords: #HASH).
+    - "closes Issue #HASH" or "closes #HASH" -> links issue to PR, and closes issue when PR is merged (required keywords: closes, #HASH).
+
+### Merging Pull Requests
+- **(Who should do it)** Please allow one of the supervisors to do the actual merge.
+- **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master` (i.e. when creating multiple pull requests that are dependent on one another), refer to [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762) and [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637108852) for further clarification regarding how it should be done.
+- **(Independent changes)** Independent changes should each get their own branch and pull request.
+
+### Common GitHub Commands
+Below are some of the github commands you will often use while working on Drasil
+  - `git push --set-upstream origin <new branch name>`: This is used to push your local branch if a corresponding branch does not already exist on the upstream repo.
+  - `git reset --hard origin/master`: If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
+
+## Continuous Integration (CI) - GitHub Actions / Builds & Tests
+We use GitHub Actions as a means of testing PRs to ensure that changes do not break our stable `master` branch.
+- When you create a PR, GitHub Actions will automatically create a build for your branch at time of PR creation, and will also create a build/test for each commit you created on your source branch after PR creation.
+- Alternatively, you may include `[workflow-trigger]` anywhere in a commit message to your source branch to have the GitHub Actions build & test script run on your source branch without having a PR around to automatically test it. 
+- If you would like to manually run or re-run a workflow script, please visit the ["Actions"](https://github.com/JacquesCarette/Drasil/actions) tab's workflow dispatch area.
+- Workflow runs are logged under the "Actions" tab. You may view your workflow run logs there for information about why your build succeeded/failed. These workflow runs will also be noted next to your commits in commit histories on GitHub and on related PRs.
+
+## Making Changes
 **All** changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
 
 ### Renaming Functions
