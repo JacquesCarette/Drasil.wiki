@@ -14,7 +14,6 @@
   * [Recipes](Recipes)
   * [Expr](Expr)
   * [Combinators](Combinator-Documentation)
-  * [Datatypes](Datatypes-in-Drasil)
   * [Types and Typeclasses](Types-and-Typeclasses-in-Drasil)
   * [References](Reference-Design-and-Documentation)
   * [Functions to Generate SRS Documents](Functions-to-Generate-SRS-Documents)
