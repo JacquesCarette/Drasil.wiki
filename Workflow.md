@@ -1,21 +1,20 @@
 # Contents
-- GitHub Workflow
-    - Branches
-        - New Branch
-        - Pruning
-        - Cherry-picking
-        - Deleting Commits
-    - Pull Requests
-    - Merging Pull Requests
-    - Also see Git2Know
-- Continuous Integration (CI)
-- Making Changes
-    - Renaming Functions
-    - Updating Functions
-    - Implementation Details
-- Updating Stable Folder
-- Pull Requests
-- Important Tips
+- [GitHub Workflow](#github-workflow)
+    - [Branches](#branches)
+        - [New Branch](#creating-a-new-branch)
+        - [Pruning](#pruning-branches)
+        - [Cherry-picking](#cherry-picking)
+        - [Deleting Commits](#deleting-commits)
+    - [Pull Requests](#pull-requests)
+    - [Merging Pull Requests](#merging-pull-requests)
+    - Also see [Git2Know](Git2Know)
+- [Continuous Integration (CI)](#continuous-integration-ci---github-actions--builds--tests)
+- [Making Changes](#making-changes)
+    - [Renaming Functions](#renaming-functions)
+    - [Updating Functions](#updating-functions)
+    - [Implementation Details](#implementation-details)
+- [Updating Stable Folder](#updating-stable-folder)
+- [Important Tips](#important-tips)
 
 # Desired Workflow In Drasil
 ## GitHub Workflow
@@ -88,7 +87,7 @@ We use GitHub Actions as a means of testing PRs to ensure that changes do not br
 ### Renaming Functions
 When renaming a function, it is best to find all instances of the function in the `code` directory and its subdirectories. Rename all instances and make sure that the [`make`](Makefile) rule compiles.
 
-### Updating functions
+### Updating Functions
 When updating a function's implementation, a good idea is to rename all original instances to something that is easily searchable, such as `oldFunction`. Then slowly integrate your new function by replacing old instances with new ones. Follow these steps:
 1. Implement a few replacements
 2. Check to make sure nothing is broken
