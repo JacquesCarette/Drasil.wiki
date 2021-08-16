@@ -3,6 +3,7 @@
   * [New Workspace Setup](New-Workspace-Setup)
   * [Git2Know](Git2Know-for-Drasil)
   * [Contributor's Guide](Contributor's-Guide)
+  * [Workflow](Workflow)
   * [Creating Your Project in Drasil](Creating-Your-Project-in-Drasil)
   * [Debugging](Debugging-in-Drasil)
   * [Potential Projects](Potential-Projects)
