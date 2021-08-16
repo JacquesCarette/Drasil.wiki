@@ -1,5 +1,6 @@
 # Contents
 - [Issues related to `git`](#issues-related-to-git)
+    - Also see [`git2know`](Git2Know)
 - [Issues related to Drasil](#issues-related-to-drasil)
     - [Problem Analysis](#problem-analysis)
         - [`grep` Summary](#grep-summary)
