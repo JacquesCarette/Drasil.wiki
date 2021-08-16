@@ -160,9 +160,10 @@ Most of the commands using git bash are similar to that of Unix style operating 
 ## Additional `git` information
 
 ### Starting a new branch
-- git checkout master
-- git pull 
-- git checkout -b (your new branch name)
+Follow these steps:
+- `git checkout master`
+- `git pull`
+- `git checkout -b <yourNewBranchName>`
 
 ### Renaming a branch you already pushed to master
 Follow these steps:
