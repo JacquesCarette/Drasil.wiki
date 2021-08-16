@@ -6,7 +6,7 @@ We're looking to expand this page to be a useful guide for all contributors. If 
 If you are new to GitHub, a summer student, or want more in-depth instructions, please read the [articles]() listed below in addition to the contributor's guide.
 
 ## Table of Contents
-- Contributor's Guide(#contributors-guide)
+- [Contributor's Guide](#contributors-guide)
   - [Getting Started](#getting-started)
   - [Haskell](#haskell)
   - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
