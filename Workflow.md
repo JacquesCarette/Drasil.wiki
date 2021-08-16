@@ -1,14 +1,25 @@
+# Contents
+- GitHub Workflow
+    - Branches
+        - New Branch
+        - Pruning
+        - Cherry-picking
+        - Deleting Commits
+    - Pull Requests
+    - Merging Pull Requests
+    - Also see Git2Know
+- Continuous Integration (CI)
+- Making Changes
+    - Renaming Functions
+    - Updating Functions
+    - Implementation Details
+- Updating Stable Folder
+- Pull Requests
+- Important Tips
 
 # Desired Workflow In Drasil
 ## GitHub Workflow
-- Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
-- Keep PRs as small as possible.
-- Continuously keep your branch up to date with master to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch.
-
-### Cherry-picking
-Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch. Please see this [Stack Overflow article](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit) for more details.
-
-### Branching
+### Branches
 #### Creating a new branch
 As you will be working with multiple branches, ensure you are on the master branch before creating a new branch. Execute the following commands in sequence:
 ```
@@ -23,25 +34,46 @@ This ensures your new branch is created from an up-to-date master branch. Please
 #### Pruning branches
 `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed.
 
+#### Cherry-picking
+Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch. Please see this [Stack Overflow article](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit) for more details.
+
 #### Deleting commits
 From your local machine, use `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed).
 
 ### Pull Requests
+- Continuously keep your branch up to date with `master` to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch.
+- Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
+- Keep PRs as small as possible.
 - You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
-- Remember to also link related issues, so that others can know what is motivating the pull request.
-- However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
+- Remember to also link related issues, so that others can know what is motivating the pull request. However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
     - "contributes to Issue #HASH" or "contributes to #HASH" -> links issue to PR, but doesn't close issue when PR is merged (required keywords: #HASH).
     - "closes Issue #HASH" or "closes #HASH" -> links issue to PR, and closes issue when PR is merged (required keywords: closes, #HASH).
+- I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue.
+    - This can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762). In summary, create a new branch for each PR to avoid confusion.
+- I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
+    1. First, ensure that you are on your out-of-date branch:
+       - Change your working directory to `./Drasil/`. For info on how to do this, refer to the second step in the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start).
+       - Run the command `git branch` to check that you are on the correct branch (current branch should be highlighted).
+       - Run the command `git switch branchName` (replacing branchName with your out-of-date branch name) to switch onto the correct branch.
+
+    2. Has the out-of-date branch ever been pushed beforehand? For more info on pushing commits, see step 3 of this [wiki article](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#commits).
+       - If yes, run the following commands:
+       	```
+       git fetch
+       git merge master
+       ```
+       - If no, run the following commands:
+        ```
+       git fetch
+       git rebase origin/master
+       ```
+    3. Running these commands should make your current branch up-to-date with the master branch.
+- Please see this wiki article on [PRs](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) for more details.
 
 ### Merging Pull Requests
 - **(Who should do it)** Please allow one of the supervisors to do the actual merge.
 - **(Dependent changes)** If your work requires the changes made to a branch that has not yet been merged into `master` (i.e. when creating multiple pull requests that are dependent on one another), refer to [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762) and [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637108852) for further clarification regarding how it should be done.
 - **(Independent changes)** Independent changes should each get their own branch and pull request.
-
-### Common GitHub Commands
-Below are some of the github commands you will often use while working on Drasil
-  - `git push --set-upstream origin <new branch name>`: This is used to push your local branch if a corresponding branch does not already exist on the upstream repo.
-  - `git reset --hard origin/master`: If your master branch is out of sync with upstream, run this command on your master branch to reset to upstream master.
 
 ## Continuous Integration (CI) - GitHub Actions / Builds & Tests
 We use GitHub Actions as a means of testing PRs to ensure that changes do not break our stable `master` branch.
@@ -54,17 +86,18 @@ We use GitHub Actions as a means of testing PRs to ensure that changes do not br
 **All** changes made to the files in this repo should be "physics knowledge preserving". We have had issues where the easiest solution to get some particular knowledge into the DSLs for Drasil was to simplify the knowledge by removing assumptions, sources, derivations and links to other definitions (to name a few examples). There is some "filler" information in the manual documentation, but almost everything in there is there for a reason. It might not always be a good reason, but changes that remove physics should not be made unilaterally. A discussion is necessary in all cases, which is best documented in an issue tracker.
 
 ### Renaming Functions
-- When renaming a function, it is best to find all instances of the function in the `code` directory and its subdirectories. Rename all instances and make sure that the [`make`](Makefile) rule compiles.
+When renaming a function, it is best to find all instances of the function in the `code` directory and its subdirectories. Rename all instances and make sure that the [`make`](Makefile) rule compiles.
 
 ### Updating functions
-- When updating a function's implementation, a good idea is to rename all original instances to something that is easily searchable, such as `oldFunction`.
-- Then slowly integrate your new function by replacing old instances with new ones.
-- Make a few replacements, and then check to make sure nothing is broken, make any necessary updates to stable (as long as they are correct).
+When updating a function's implementation, a good idea is to rename all original instances to something that is easily searchable, such as `oldFunction`. Then slowly integrate your new function by replacing old instances with new ones. Follow these steps:
+1. Implement a few replacements
+2. Check to make sure nothing is broken
+3. Make any necessary updates to stable (as long as they are correct).
 
 ### Implementation Details
 When coming up with an implementation of a feature/fix, the implementation details, as much as possible, should be hidden from the user. For example, instead of having a singular constructor that can take a `Nothing` value for an intentionally empty list or a `(Just xs)` for the list `xs`, (which lets the user input `(Just [])` which could be intentionally empty or not), it's a better idea to implement two constructors, one that doesn't take a list (and passes in `[]` behind the scenes), and one that takes a list and throws an error if its empty. This prevents the user from making a low-level mistake, when it should be enforced by Drasil.
 
-## Updating stable folder files
+## Updating Stable Folder
 The SRS artifacts generated by Drasil will appear in the `build` folder. For each example folder within `build`, there are `TraceyGraphs`, `SRS/PDF`, and `SRS/HTML` subfolders. Some examples also have a `src` subfolder containing the generated source code for the example. After a successful compilation and execution of Drasil (by running `make`), the files in each example subfolder are updated to reflect any new changes made to the code. To ensure that we do not have any unwanted changes, we compare each newly generated `build` folder against its previous version. The previous version's files can be found in the `stable` folder, and mirrors the layout of the `build` folder. In order to avoid any errors or 'breakage' of `stable`, we need to manually copy changed files into the corresponding subfolders in the `stable` folder, replacing the old files. This is to ensure that `stable` has the latest version of the build files. Note that you should always check whether your `build` version of the SRS is correct before overwriting the files in `stable`. Here's how to go about this:
 - Find any existing problems in the logs generated by comparing the differences between the `build` folder and the `stable` folder:
     1. Run `make` in your terminal.
@@ -72,28 +105,6 @@ The SRS artifacts generated by Drasil will appear in the `build` folder. For eac
     3. View the log files in the `logs` folder. Any non-empty files will display the discrepancies between the stable & build files.
 - After checking to make sure the changes in `build` are correct and wanted, place a copy of the specific build file (the one the logs showed there was a problem with) into the stable folder, overwriting the existing one in stable. Commit and push these changes before a PR. This will help avoid Continuous Integration (CI) build failures or errors.
 - The above can also be done by using `make stabilize`, or for a specific example X, `make X_stabilize`.
-
-## Pull Requests
-- I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue
-    - This can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762). In summary, create a new branch for each PR to avoid confusion.
-- I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
-    1. First, ensure that you are on your out-of-date branch:
-       - Change your working directory to `./Drasil/`. For info on how to do this, refer to the second step in the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start).
-       - Run the command `git branch` to check that you are on the correct branch (current branch should be highlighted).
-       - Run the command `git switch branchName` (replacing branchName with your out-of-date branch name) to switch onto the correct branch.
-
-    2. Has the out-of-date branch ever been pushed beforehand? For more info on pushing commits, see step 3 of this [wiki article](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#commits)
-       - If yes, run the following commands:
-       	```
-       git fetch
-       git merge master
-       ```
-       - If no, run the following commands:
-        ```
-       git fetch
-       git rebase origin/master
-       ```
-    3. Running these commands should make your current branch up-to-date with the master branch.
  
 ### Important Tips
 - Remember, you can do multiple [`git add`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#commits) (staging changed files) before doing a single commit
