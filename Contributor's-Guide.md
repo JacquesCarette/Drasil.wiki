@@ -18,8 +18,7 @@ If you have any requests or suggestions, please contact us.
    - Issue Tracking Specifics
 6. [Coding Style](#coding-style)
    - Preferred Coding Style Specifics for Contributions
-7. [Make and Drasil Packages](#make-and-drasil-packages)
-   - Make and Drasil Package Specifics
+7. [Using Drasil with a Makefile](Makefile)
 8. [Desired Workflow](Workflow)
 9. [Issues/Errors and Debugging](Debugging-in-Drasil)
 10. [Workspace Setup](New-Workspace-Setup)
@@ -78,24 +77,17 @@ We use GitHub Actions as a means of testing PRs to ensure that changes do not br
     - Highlighting specific portions of such screenshots helps text/discrepancies stand out to the reader.
     - Linking to related issues, pull requests, comments, and commit hashes is also really helpful for easy navigation through related and significant content and discussion in the repo.
     - If there are certain code segments you want to link to an issue, instead of copy-pasting it, permalink is another option. Please see [Creating a Permanent Link to a Code Snippet](https://help.github.com/articles/creating-a-permanent-link-to-a-code-snippet/) for more information.
-    - Familiarizing yourself with working with markdown will be useful in allowing text in your issues to be easier to read. For instance, when recommending a solution (or otherwise inserting multiline code), mentioning the language of the code allows for syntax highlighting (e.g. in Haskell below:
-``` Haskell
-var :: String
-var = "Hello"
-```
-)
+    - Familiarizing yourself with working with markdown will be useful in allowing text in your issues to be easier to read. For instance, when recommending a solution (or otherwise inserting multiline code), mentioning the language of the code allows for syntax highlighting. Click on `Edit` to see the source code for this Haskell excerpt below:
+    ``` Haskell
+    var :: String
+    var = "Hello"
+    ```
 - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes. For instance, when something is considered fixed, please give a pointer to the fix, so that others can inspect your fixes.
 
 ### Coding Style
 - Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
 - Please don't add too many blank lines, 1 to 2 are enough!
-
-### Make and Drasil Packages
-- `make clean` allows for make to be run from scratch (by running `stack clean` in all the directories)
-- `make cleanArtifacts` (or `make clean_artifacts`) will clean your workspace, deleting all generated artifacts
-- `make stabilize` lets you rapidly copy over any stable-breaking changes from the `build/` folder (`make <example>_stabilize` will allow you to do this for a specific example too)
-- `make docs` builds the Haddock documentation for the full Drasil suite. Notably, it creates 2 folders `code/docs` and `code/docs/full`, respectively containing the external Haddock documentation and internal Haddock documentation (with all modules fully exposed). If you would like to preview what your documentation changes look like, you should open up the related `code/docs/index.html` or `code/docs/full/index.html` file in your web browser and navigate to the areas you're interested in.
 - Bumping up version numbers in the `package.yaml` files:
     - The version number should be bumped up only by +0.0.1 in most circumstances.
-    - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to Language.Drasil.hs, or a change to the signature of any function that is exported there.
+    - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to `Language/Drasil.hs`, or a change to the signature of any function that is exported there.
     - Please then also bump up the dependencies of the other packages, so that they will pick up the new version.
