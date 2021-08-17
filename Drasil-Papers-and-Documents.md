@@ -6,5 +6,7 @@ To see a more in-depth list of all documents about Drasil, visit the [`Presentat
 - Manual versions for some of the other examples within Drasil: [Manual Case Studies of Documentation for Scientific Computing Software](https://github.com/smiths/caseStudies)
 
 And other interesting papers:
+- [Drasil: A Framework for Scientific Knowledge Capture and Artifact Generation](https://github.com/JacquesCarette/Drasil/blob/master/Presentations/SE-CSE_SE-CoDeSE2017/SzymczakEtAl2017.pdf)
 - [Knowledge is Power (and Everything Else) Supporting Knowledge-Centric Software Engineering](https://github.com/JacquesCarette/Drasil/blob/master/People/Dan/FASE2018/SzymczakEtAl2018.pdf)
 - [FIXME: Memoirs of a Code Plumber](https://github.com/JacquesCarette/Drasil/blob/master/People/Gabe/report.pdf)
+- [Sustainable Software via Generation](https://github.com/JacquesCarette/Drasil/blob/master/Presentations/BRIC_2021/BRIC_2021.pdf)
