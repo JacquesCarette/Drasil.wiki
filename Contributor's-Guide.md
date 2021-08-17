@@ -3,7 +3,7 @@ Welcome to the Contributor's Guide. This wiki lays out some guidelines and advic
 
 We're looking to expand this page to be a useful guide for all contributors. If you have any requests or suggestions, please contact us.
 
-If you are new to GitHub, a summer student, or want more in-depth instructions, please read the [articles]() listed below in addition to the contributor's guide.
+If you are new to GitHub, a summer student, or want more in-depth instructions, please read the [articles](#in-depth-guide-to-drasil) listed below in addition to the contributor's guide.
 
 ## Table of Contents
 - [Contributor's Guide](#contributors-guide)
@@ -12,7 +12,8 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
   - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
   - [Issue Tracking](#issue-tracking)
   - [Coding Style](#coding-style)
-- Summer Student Instructions
+  - [Workflow](#workflow)
+- In-Depth Guide to Drasil
   - [Learn About Git and GitHub](Git2Know)
   - [Compiling Drasil](Makefile)
   - [Desired Workflow](Workflow)
@@ -25,7 +26,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
 
 ## Getting Started
 - Follow the README's [Quick Start](https://github.com/JacquesCarette/Drasil#quick-start) instructions
-- Once you've looked at all of the contents under the Getting Started tab, take this [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to gauge your understanding of git and other Drasil-related topics (**highly recommended** for future contributors). Use this to learn the skills and knowledge needed for working with the software development infrastructure around Drasil.
+- Once you've looked at all of the contents of the Contributor's Guide, take this [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to gauge your understanding of git and other Drasil-related topics (**highly recommended** for future contributors). Use this to learn the skills and knowledge needed for working with the software development infrastructure around Drasil.
 
 ## Haskell
 - If you haven't already done so, you should install the latest version of the Haskell Platform from https://www.haskell.org/platform/.
@@ -56,3 +57,8 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
     - The version number should be bumped up only by +0.0.1 in most circumstances.
     - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to `Language/Drasil.hs`, or a change to the signature of any function that is exported there.
     - Please then also bump up the dependencies of the other packages, so that they will pick up the new version.
+
+## Workflow
+This section will serve as a roadmap for the [Workflow](Workflow) article. Please view it for more details and specifics regarding the workflow of Drasil. The below paragraph will detail the sections of that article for easy reference. This information is also included on the self-examined [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to check all the required skills and knowledge for working with Drasil.
+
+In the [Workflow](Workflow) article, there is a section detailing the [GitHub Workflow](https://github.com/JacquesCarette/Drasil/wiki/Workflow#github-workflow) including branches, pull requests, and merging to `master`. There are also some notes about [Continuous Integration (CI)](https://github.com/JacquesCarette/Drasil/wiki/Workflow#continuous-integration-ci---github-actions--builds--tests) as a system for automating checks on GitHub to make sure Drasil compiles after any changes. In addition, the article details the process of [making changes](https://github.com/JacquesCarette/Drasil/wiki/Workflow#making-changes) to the Drasil repo, and [updating the stable folder](https://github.com/JacquesCarette/Drasil/wiki/Workflow#updating-stable-folder) to reflect any changes in generated artifacts.
