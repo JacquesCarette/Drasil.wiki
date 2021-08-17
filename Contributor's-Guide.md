@@ -8,11 +8,11 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
 ## Table of Contents
 - [Contributor's Guide](#contributors-guide)
   - [Getting Started](#getting-started)
-  - [Haskell](#haskell)
-  - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
+  - [Setting Up Your Workspace](#setting-up-your-workspace)
   - [Issue Tracking](#issue-tracking)
   - [Coding Style](#coding-style)
   - [Workflow](#workflow)
+  - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
 - In-Depth Guide to Drasil
   - [Learn About Git and GitHub](Git2Know)
   - [Compiling Drasil](Makefile)
@@ -25,16 +25,11 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
 # Contributor's Guide
 
 ## Getting Started
-- Follow the README's [Quick Start](https://github.com/JacquesCarette/Drasil#quick-start) instructions
+- Follow the README's [Quick Start](https://github.com/JacquesCarette/Drasil#quick-start) instructions to see what Drasil can do.
 - Once you've looked at all of the contents of the Contributor's Guide, take this [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to gauge your understanding of git and other Drasil-related topics (**highly recommended** for future contributors). Use this to learn the skills and knowledge needed for working with the software development infrastructure around Drasil.
 
-## Haskell
-- If you haven't already done so, you should install the latest version of the Haskell Platform from https://www.haskell.org/platform/.
-- An excellent introductory text for Haskell is available at http://learnyouahaskell.com/
-- Lensing is used throughout Drasil, and since it is a very new and complex, the following link provides a great summary of the subject: [Basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing)
-
-## Important Notes (Windows Users read this!)
-- if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
+## Setting Up Your Workspace
+- View our [New Workspace Setup](New-Workspace-Setup) for all the steps and dependencies required to run Drasil. To get all of the features of Drasil, you will need Git to get this repository locally, Haskell (stack) to compile Drasil's code, LaTeX to compile some generated artifacts, VSCode (or any IDE) for working on Drasil, Inkscape for traceability graphs, and Graphviz also for generating traceability graphs.
 
 ## Issue Tracking
 - Please include enough information in your issue so that the reader can respond to the issue without having to track down multiple sources. Some tips on how to do that include the following: 
@@ -62,3 +57,9 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
 This section will serve as a roadmap for the [Workflow](Workflow) article. Please view it for more details and specifics regarding the workflow of Drasil. The below paragraph will detail the sections of that article for easy reference. This information is also included on the self-examined [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to check all the required skills and knowledge for working with Drasil.
 
 In the [Workflow](Workflow) article, there is a section detailing the [GitHub Workflow](https://github.com/JacquesCarette/Drasil/wiki/Workflow#github-workflow) including branches, pull requests, and merging to `master`. There are also some notes about [Continuous Integration (CI)](https://github.com/JacquesCarette/Drasil/wiki/Workflow#continuous-integration-ci---github-actions--builds--tests) as a system for automating checks on GitHub to make sure Drasil compiles after any changes. In addition, the article details the process of [making changes](https://github.com/JacquesCarette/Drasil/wiki/Workflow#making-changes) to the Drasil repo, and [updating the stable folder](https://github.com/JacquesCarette/Drasil/wiki/Workflow#updating-stable-folder) to reflect any changes in generated artifacts.
+
+## Important Notes (Windows Users read this!)
+- if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
+
+# In-Depth Guide to Drasil
+- An excellent introductory text for Haskell is available [here](http://learnyouahaskell.com/)
