@@ -10,3 +10,11 @@
 Courtesy of Spencer Smith, taken from issue [#630](https://github.com/JacquesCarette/Drasil/issues/630)
 
 Also check out: [Learn You a Physics For Great Good!](https://dslsofmath.github.io/BScProj2018/index.html)
+
+Grammatical Frameworks also have some potential in Drasil (see [#2607](https://github.com/JacquesCarette/Drasil/issues/2607) for more details):
+- [GitHub](https://github.com/GrammaticalFramework/)
+- [Website](https://www.grammaticalframework.org/)
+- [Tutorials](http://www.grammaticalframework.org/doc/tutorial/gf-tutorial.html)
+- [GFILF example](https://kwarc.info/people/mkohlhase/submit/lfmtp-19.pdf)
+- [Alfa example](https://cth.altocumulus.org/~hallgren/Alfa/Tutorial/GFplugin.html)
+- [GF Kernel](https://github.com/kwarc/gf_kernel)
