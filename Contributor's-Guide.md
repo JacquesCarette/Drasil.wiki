@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the Contributor's Guide. This wiki lays out some guidelines and advice for contributing to Drasil. Take a look at these pages to get a feel for how Drasil's contributions should work. This page specifically is meant to be a gentle introduction to working with Drasil. For more information, check out the rest of the articles under the Getting Started tab. If you have any questions, feel free to reach out to either [Dr. Carette](https://github.com/JacquesCarette) or [Dr. Smith](https://github.com/smiths), the supervisors.
+Welcome to the Contributor's Guide! This wiki lays out some guidelines and advice for contributing to Drasil. Take a look at these pages to get a feel for how Drasil's contributions should work. This page specifically is meant to be a gentle introduction to working with Drasil. For more information, check out the rest of the articles under the Getting Started tab. If you have any questions, feel free to reach out to either [Dr. Carette](https://github.com/JacquesCarette) or [Dr. Smith](https://github.com/smiths), the supervisors.
 
 We're looking to expand this page to be a useful guide for all contributors. If you have any requests or suggestions, please contact us.
 
@@ -13,7 +13,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
   - [Coding Style](#coding-style)
   - [Workflow](#workflow)
   - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
-- In-Depth Guide to Drasil
+- [In-Depth Guide to Drasil](#in-depth-guide-to-drasil)
   - [Learn About Git and GitHub](Git2Know)
   - [Compiling Drasil](Makefile)
   - [Desired Workflow](Workflow)
@@ -62,4 +62,19 @@ In the [Workflow](Workflow) article, there is a section detailing the [GitHub Wo
 - if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
 
 # In-Depth Guide to Drasil
-- An excellent introductory text for Haskell is available [here](http://learnyouahaskell.com/)
+
+- An excellent introductory text for Haskell: [Learn You a Haskell for Great Good](http://learnyouahaskell.com/)
+# Note to Future Summer Research Students
+On behalf of the Drasil team, we would like to extend a warm welcome to all future summer students. For the past few years, Drasil has been a home of sorts for Undergraduate Researchers, especially those in first year. This contributor's guide is a product of all of the students working on Drasil, leaving advice, instructions, and tips whenever possible to help any future students who decide to work here. We personally had a great experience working on this project, and would like to leave some things we learned along the way to ensure that future students have a great experience as well. To future students, when you have finished your work on this repo, feel free to add your bits of advice at the bottom of this letter, and sign it with the year you worked here. We think it would be amazing to see all of the helpful tips and lessons passed on to new students, especially the accumulation of advice to advance this project even further.
+
+One of the first lessons we learned here was to **always** be ready to ask for help. Often, especially when starting, the sheer volume of Drasil's code base can overwhelm new students. Thankfully, Dr. Carette, Dr. Smith, graduate students, and any other members of the Drasil team were always willing to help. If you ever get stuck on a tricky bit of code or a complex concept, drop a message in the Issue tracker. There will always be someone ready to help, so long as you ask for it. There are a lot of conceptual ideas within Drasil that might be hard to grasp, so we definitely recommend asking one of the professors or more experienced students about it.
+
+When solving a problem, it is also a really good habit to come up with a solid design plan so that other contributor's can check your work. There are a lot of issues involving the design of Drasil, so communicating all steps of the problem-solving process helps to avoid conflicts within the code. Especially for more complex issues, make sure to clearly state your problem, possible solution designs, and then possible implementation of a solution.
+
+Make this work your own! Some of the most satisfying work comes from solving problems that you found within Drasil. Actively seeking out issues that interest you helps you to learn more about the problem areas of Drasil, and gives you plenty of choice for things to work on. Treat it as you would a heavily-weighted school assignment, where you constantly look for possible improvements at all times. This also helps in learning more about software and programming in general. For example, I personally did not know the first thing about lensing, or that it even existed, but now I am able to use them comfortably because some of the issues I found required me to learn about them. Creating your own issues brings about a new kind of motivation to solve them and in my opinion made for a very enjoyable work experience. Furthermore, if you tend to gravitate to a certain kind of problem, try and find other problems similar to it! Drasil is a massive repo and its almost impossible to solve different kinds of issues at once. You can find more math-related issues like working with `Expr`, information related ones that deal with `Chunks`, or even documentation related ones (like writing this Wiki page). As an added bonus, working on similar things means you can have a central idea for a possible poster when the Annual Summer Undergraduate Research Poster Showcase rolls around in August. Actively progressing Drasil is really what contributions are all about.
+
+The internet is your friend. Back on the topic of seeking help, you will also find yourself scrolling through various forums, documentation, and papers in order to understand the correct way to solve a problem. Fortunately, there are a wide variety of articles available, the closest being the Wiki. Side note: if you don't find what you are looking for in this wiki and feel that it should be added, feel free to do so, especially if it is Drasil related! Learning how to use the internet to effectively search for a certain topic is one skill that will definitely be used throughout the work term. There are plenty of free and independent resources available, so if something doesn't work out, try looking online. [Stack overflow](https://stackoverflow.com/) (and various other forums), [Hoogle](https://hoogle.haskell.org/), [Hackage](https://hackage.haskell.org/), and [Learn you a Haskell](http://learnyouahaskell.com/) will be super helpful throughout your work term.
+
+<!-- Add any more advice here and remove this comment when done -->
+
+Sincerely, the students of Summer 2021.
