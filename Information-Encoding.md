@@ -11,3 +11,8 @@ At a higher level, we have the kinds of information that is often the subject of
 We dubbed these units of information ``chunks'' (which is a bad name, in retrospect, but we started from ideas from [literate programming](http://www.literateprogramming.com/)). The different [kinds of chunks](Chunks) encode different kinds of information. These kinds form a hierarchy (well, a graph, but it's harmless to think of it as a hierarchy for now).
 
 At a higher level still, we have **theories** and **models**.
+
+## Example
+It can be difficult to see the volume of information we are communicating from our encoded databases to our generated artifacts. To help visualize just how much information is repeated in a software project, we took a snippet of each section of generated artifacts from GlassBR and organized them in the figure below. The figure itself is meant to look almost chaotic and disorganized, because that is how software tends to organically grow. Each shape/colour represents a section of information that is pulled from the Drasil source (top left box).
+
+![image](https://user-images.githubusercontent.com/69334555/129775028-56b17d61-1ae2-4487-83c4-d1bb54ba8e80.png)
