@@ -6,6 +6,10 @@ Chunks are usually made up of lower-level types with different purposes. A chunk
 
 ![ChunkDiagram](https://user-images.githubusercontent.com/69334555/126186580-4e763924-969e-47b2-aac9-42063efdb7c3.png)
 
+Alternatively, here is a diagram of the 'wrapping' analogy. We first start with an identifier, then build up to an idea with a name, then a concept, so on and so forth:
+
+![image](https://user-images.githubusercontent.com/69334555/129757553-d2ae6f57-f95c-4d4d-bc27-cbf080d4dd02.png)
+
 ## Implementation
 
 So, how do we represent this in code? Conveniently, we can use Haskell's record-type syntax along with [lenses](Lenses) to define, set, and get the information we need from within the chunk wrapper. This way, we can wrap wrappers without worrying about the "level" of wrapping around one particular identifier. Using this, one [`UID`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:UID) can be represented in a hierarchy of chunks, with no information loss when upgrading to a larger chunk. A straightforward example of this is the progression from a lower-levelled [`NamedChunk`](https://jacquescarette.github.io/Drasil/docs/full/drasil-lang-0.1.60.0/Language-Drasil.html#t:NamedChunk) to something much larger like a [`TheoryModel`](https://jacquescarette.github.io/Drasil/docs/full/drasil-theory-0.1.0.0/Theory-Drasil.html#t:TheoryModel). One of the smallest chunks (`NamedChunk`) is defined as follows:
