@@ -20,20 +20,22 @@ There are a lot of folders in Drasil, and it can be especially confusing to a fi
 | `drasil-utils`     | Various utility functions. |
 | `drasil-website`   | Website generator for Drasil. |
 | `scripts`          | General scripts used to help compile and analyze the Drasil framework. |
-| `stable`           | Contains stable versions of all generated example SRSs and code. Changes should only be made to this folder if both the generated versions contain the change and the new change is correct. Essentially, changes should only be made by using `make stabilize` or by copying and pasting complete files from the generated `build` folder to this one. Otherwise, manually changing something here will break the Continuous Integration. |
+| `stable`           | Contains stable versions of all generated example SRSs and code. Changes should only be made to this folder if both the generated versions contain the change and the new change is correct. Essentially, changes should only be made by using `make stabilize` or by copying and pasting complete files from the generated `build` folder to this one. Otherwise, **manually changing something here will break the Continuous Integration**. |
 | `Makefile` and other files | Holds information to compile Drasil and  |
 
 Any of the above files/folders can be changed manually except for `stable`. For more information about `stable`, see the [Workflow wiki](Workflow#updating-stable-folder). All of the `drasil-` prefixed folders are the source code for generating files. Any changes meant to fix an issue with the generated SRS or code artifacts should be made there.
 
-## Generated Folders - TODO
+## Generated Folders
 | Folder | Description |
 | --- | --- |
-| `analysis` | |
-| `build` | |
-| `debug` | |
-| `deploy` | |
-| `docs` | |
-| `graphs` | |
-| `logs`  | |
-| `traceygraphs` | |
-| `website` | |
+| `analysis` | Generates dot graphs and a data table to analyze the Drasil framework. |
+| `build` | Examples and example code generates here. Running `make tex` will also put the fully rendered PDFs in this folder. |
+| `debug` | Automatic logs generate here from the examples with a list of all UIDs and some other knowledge that may be helpful in debugging.|
+| `deploy` | Gathers all files needed to test deployment of the Drasil website locally. These include `analysis`, some parts of `build`, `docs`, `graphs`, `traceygraphs`, and `website |
+| `docs` | Generates the Haddock documentation for Drasil in two variants: one with fully exposed modules and the other with some hidden modules. If you can't find what you are looking for in the normal version, take a look at the full version (under the `full` folder within `docs`).|
+| `graphs` | Holds module dependency graphs. See `make graphs` for more details. |
+| `logs`  | Automatic tests compare the contents of `build` against those in `stable`. The `diff` logs are then placed here. |
+| `traceygraphs` | Generates dot graphs to mirror the traceability matrices found on each SRS. |
+| `website` | Holds the HTML files needed to produce the website.|
+
+These folders shouldn't be changed manually, as any changes will be overwritten by the `make` targets.
