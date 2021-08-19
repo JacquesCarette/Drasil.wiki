@@ -20,6 +20,7 @@
   * [Functions to Generate SRS Documents](Functions-to-Generate-SRS-Documents)
   * [Printing Information](Printing-Information-Guide)
   * [Sub-packages](SubPackages)
+  * [Folders](Folder-layout)
   * [Quantifying Productivity and Ease of Use](Quantifying-Productivity-and-Ease-of-Use)
 * Design
   * [Attributes of Datatypes](Attributes-of-Data-Types)
