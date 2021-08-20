@@ -10,3 +10,4 @@ And other interesting papers:
 - [Knowledge is Power (and Everything Else) Supporting Knowledge-Centric Software Engineering](https://github.com/JacquesCarette/Drasil/blob/master/People/Dan/FASE2018/SzymczakEtAl2018.pdf)
 - [FIXME: Memoirs of a Code Plumber](https://github.com/JacquesCarette/Drasil/blob/master/People/Gabe/report.pdf)
 - [Sustainable Software via Generation](https://github.com/JacquesCarette/Drasil/blob/master/Presentations/BRIC_2021/BRIC_2021.pdf)
+- [Long-term Productivity for Long-term Impact](https://arxiv.org/abs/2009.14015)
