@@ -1,5 +1,25 @@
 # Drasil
-Welcome to the Drasil wiki! For more information about Drasil, check out our [project website](https://jacquescarette.github.io/Drasil/).
+Welcome to the Drasil wiki! For more information about Drasil, check out our [project website](https://jacquescarette.github.io/Drasil/) or continue reading our [introduction to Drasil](#what-is-drasil-cont).
+
+## Table of Contents
+- [Getting Started with Drasil](#getting-started-with-drasil)
+- [Contributing to Drasil](#contributing-to-drasil)
+- [Building with Drasil](#building-with-drasil)
+- [What is Drasil? (cont.)](#what-is-drasil-cont)
+- [Issues we would like to return to](#issues-we-would-like-to-return-to)
+
+## Getting Started with Drasil
+Want to see what Drasil can do? Check out the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start), or navigate to `Drasil/code` and use `make help` for a list of available commands!
+
+To get the full features of Drasil, check out the instructions listed in the [New Workspace Setup](New-Workspace-Setup).
+
+## Contributing to Drasil
+If you're looking to contribute to Drasil, please have a look at the [Contributor's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
+
+## Building with Drasil
+If you're looking to build your project with Drasil, please have a look at the [Creating Your Project in Drasil Guide](https://github.com/JacquesCarette/Drasil/wiki/Creating-Your-Project-in-Drasil).
+
+<!-- TODO: At some point we should document the requirements for Drasil and its design. -->
 
 ## What is Drasil? (cont.)
 *Note: Please see the brief description in the [README](https://github.com/JacquesCarette/Drasil) before reading this.*
@@ -17,19 +37,6 @@ In a sense, the process outlined for the development of Drasil could be likened 
 Drasil, in a way, follows a similar process. We start with our examples, analyze some patterns within them, and then write a program to strictly follow those patterns. From there, we can extend the abilities of the program by giving it more information and more knowledge about usable patterns. Eventually, we can start generating artifacts by giving the computer recipes (many complex patterns) so that it can create documentation itself. Then, we give it a recipe for code, modules, requirements specifications, other forms of documents, etc., until it reaches the point where we only need to give knowledge and let the Drasil recipes give us all the desired artifacts. This is the current 'step' that Drasil is on. By increasing the automation of our recipes, we can extend to solve more complex problems all while maintaining that document-driven aspect. We transform the developers focus from telling the computer to do something to teaching the computer to do something. Eventually, we would like to reach the point where we can make Drasil by using Drasil, in the same way a robot in a factory could make other robots. All that would be needed is a solid base of well-understood knowledge and a domain-specific recipe powerful enough to fully use that knowledge.
 
 To learn more about Drasil, please read our [collection of papers](Drasil-Papers-and-Documents) and take a look at our [Contributor's Guide](Contributor's-Guide)
-
-## Getting Started with Drasil
-Want to see what Drasil can do? Check out the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start), or navigate to `Drasil/code` and use `make help` for a list of available commands!
-
-To get the full features of Drasil, check out the instructions listed in the [New Workspace Setup](New-Workspace-Setup).
-
-## Contributing to Drasil
-If you're looking to contribute to Drasil, please have a look at the [Contributor's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
-
-## Building with Drasil
-If you're looking to build your project with Drasil, please have a look at the [Creating Your Project in Drasil Guide](https://github.com/JacquesCarette/Drasil/wiki/Creating-Your-Project-in-Drasil).
-
-<!-- TODO: At some point we should document the requirements for Drasil and its design. -->
 
 ## Issues we would like to return to
 
