@@ -46,8 +46,23 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
 - In GitHub, Markdown can be used to annotate Issues, Pull Requests, Comments, Wiki pages, and any other documents. Here is a useful [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet).
 
 ## Coding Style
+- Use spaces instead of tabs. Preferably 2 spaces per indent level. Ex:
+    ```Haskell
+    top level
+      indent level 1
+        indent level 2
+    ```
+- Use camel case for naming. Ex: `someFunctionFoo`
+- Make names meaningful. Ex: `htTransCladFuel` as opposed to `hG`
+- One blank line between top-level definitions. No blank lines between type signatures and function definitions. Please don't add too many blank lines, 1 to 2 are enough!
+- Surround binary operators with a single space on either side. Ex: `x ^. term`
+- Do not break operations across lines, unless they are sentence combinators (`:+:`, `+:+`, `(sC)`, etc.). Ex: 
+    ```Haskell
+      S "The" +:+ (phrase $ heatTrans ^. term) +:+ 
+      S "is the"
+      ...
+    ```
 - Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
-- Please don't add too many blank lines, 1 to 2 are enough!
 - Bumping up version numbers in the `package.yaml` files:
     - The version number should be bumped up only by +0.0.1 in most circumstances.
     - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to `Language/Drasil.hs`, or a change to the signature of any function that is exported there.
