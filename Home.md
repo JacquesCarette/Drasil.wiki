@@ -4,7 +4,7 @@ Welcome to the Drasil wiki! For more information about Drasil, check out our [pr
 <!-- TODO: Give a description of Drasil -->
 
 ## Getting Started with Drasil
-Want to see what Drasil can do? Check out the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start)!
+Want to see what Drasil can do? Check out the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start), or navigate to `Drasil/code` and use `make help` for a list of available commands!
 
 To get the full features of Drasil, check out the instructions listed in the [New Workspace Setup](New-Workspace-Setup).
 
