@@ -36,7 +36,7 @@ In a sense, the process outlined for the development of Drasil could be likened 
 
 Drasil, in a way, follows a similar process. We start with our examples, analyze some patterns within them, and then write a program to strictly follow those patterns. From there, we can extend the abilities of the program by giving it more information and more knowledge about usable patterns. Eventually, we can start generating artifacts by giving the computer recipes (many complex patterns) so that it can create documentation itself. Then, we give it a recipe for code, modules, requirements specifications, other forms of documents, etc., until it reaches the point where we only need to give knowledge and let the Drasil recipes give us all the desired artifacts. This is the current 'step' that Drasil is on. By increasing the automation of our recipes, we can extend to solve more complex problems all while maintaining that document-driven aspect. We transform the developers focus from telling the computer to do something to teaching the computer to do something. Eventually, we would like to reach the point where we can make Drasil by using Drasil, in the same way a robot in a factory could make other robots. All that would be needed is a solid base of well-understood knowledge and a domain-specific recipe powerful enough to fully use that knowledge.
 
-To learn more about Drasil, please read our [collection of papers](Drasil-Papers-and-Documents) and take a look at our [Contributor's Guide](Contributor's-Guide)
+To learn more about Drasil, please read our [collection of papers](Drasil-Papers-and-Documents) and take a look at our [Contributor's Guide](Contributor's-Guide).
 
 ## Issues we would like to return to
 
