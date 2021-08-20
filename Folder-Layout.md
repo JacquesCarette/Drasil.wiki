@@ -39,3 +39,5 @@ Any of the above files/folders can be changed manually except for `stable`. For 
 | `website` | Holds the HTML files needed to produce the website.|
 
 These folders shouldn't be changed manually, as any changes will be overwritten by the `make` targets.
+
+**Note:** `cabal` files should not be manually changed, only use `package.yaml` for configuration settings.
