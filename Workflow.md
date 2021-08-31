@@ -1,5 +1,5 @@
 # Contents
-- [GitHub Workflow](#github-workflow)
+- [Git Workflow](#git-workflow)
     - [Branches](#branches)
         - [New Branch](#creating-a-new-branch)
         - [Pruning](#pruning-branches)
@@ -17,16 +17,20 @@
 - [Important Tips](#important-tips)
 
 # Desired Workflow In Drasil
-## GitHub Workflow
+## Git Workflow
 ### Branches
 #### Creating a new branch
-As you will be working with multiple branches, ensure you are on the master branch before creating a new branch. Execute the following commands in sequence:
-```
-git checkout master
+One of the most common first tasks when starting new work is creating a new branch to house your work. Generally, you will always be branching off of the `master` branch. However, at times, others will be working on similar or related things which may have code conflicts with your soon-to-be work. As such, when you would like to start new work, you should first check if anyone is doing related and/or conflicting work. If there is existing work that heavily changes what you would be writing, you should discuss with the maintainers of that conflicting work and the project maintainers to decide if you should be branching off of `master` or off their branch.
+ 
+Regardless of which branch you will be branching off of, the commands you will run are as follows:
+```bash
+git checkout <master/yourPreferredBaseBranch>
 git pull
 git checkout -b <yourNewBranchName>
 ```
-This ensures your new branch is created from an up-to-date master branch. Please see [`git2know`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#starting-a-new-branch) for more details.
+(note: please omit the `<>`)
+
+This ensures your new branch is created from an up-to-date base branch branch. Please see [`git2know`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#starting-a-new-branch) for more details.
 - For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request.
 - For changes that are likely to conflict, make small edits, update stable, commit, then [merge master](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#merge-conflicts) to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master to minimize conflicts.
 
@@ -45,8 +49,8 @@ From your local machine, use `git reset --hard x` where `x` is the commit id of 
 - Keep PRs as small as possible.
 - You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
 - Remember to also link related issues, so that others can know what is motivating the pull request. However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
-    - "contributes to Issue #HASH" or "contributes to #HASH" -> links issue to PR, but doesn't close issue when PR is merged (required keywords: #HASH).
-    - "closes Issue #HASH" or "closes #HASH" -> links issue to PR, and closes issue when PR is merged (required keywords: closes, #HASH).
+    - "Contributes to issue #HASH" or "contributes to #HASH" -> links issue to PR, but doesn't close issue when PR is merged (required keywords: #HASH).
+    - "Closes issue #HASH" or "Closes #HASH" -> links issue to PR, and closes issue when PR is merged (required keywords: closes, #HASH).
 - I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue.
     - This can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762). In summary, create a new branch for each PR to avoid confusion.
 - I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
