@@ -22,7 +22,7 @@
 #### Creating a new branch
 One of the most common first tasks when starting new work is creating a new branch to house your work. Generally, you will always be branching off of the `master` branch. However, at times, others will be working on similar or related things which may have code conflicts with your soon-to-be work. As such, when you would like to start new work, you should first check if anyone is doing related and/or conflicting work. If there is existing work that heavily changes what you would be writing, you should discuss with the maintainers of that conflicting work and the project maintainers to decide if you should be branching off of `master` or off their branch.
  
-Regardless of which branch you will be branching off of, the commands you will run are as follows:
+When you've decided which branch to start writing your code on top of, the commands you will run are as follows:
 ```bash
 git checkout <master/yourPreferredBaseBranch>
 git pull
