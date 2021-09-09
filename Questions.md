@@ -16,4 +16,5 @@ This is a question-driven exploration of future work on Drasil.
 7. How to store a 'database' of such information so that it can be reused?
 8. How does one specify a set of transformations that makes up a 'recipe' from information to artifacts?
 9. How does one make that set of transformation modular?
+10. Observation: a software system (like Drasil) is itself a software project - could Drasil be encoded in Drasil?
     - inspired by compilers, micro-passes is probably a good way to go
