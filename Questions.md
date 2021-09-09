@@ -23,7 +23,7 @@ Stuff to add to above:
 - new backends (Matlab, C, Rust, ...)
 - testing as a cross-cutting approach
 - version control
-- workflow
+- workflow, idealized (Drasil) process
 - very different domains
 - embedded computational knowledge
 - best practices
