@@ -27,3 +27,4 @@ Stuff to add to above:
 - very different domains
 - embedded computational knowledge
 - best practices
+- [generalized definition of developer productivity](https://arxiv.org/abs/2009.14015)
