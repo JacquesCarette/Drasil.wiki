@@ -47,3 +47,4 @@
   * [Miscellaneous Ideas](Miscellaneous-ideas)
   * [Open Science](Open-Science)
   * [Projectile Example](Projectile-Example)
+  * [Forking Drasil & Deploying to your GitHub Pages](https://github.com/JacquesCarette/Drasil/wiki/Forking-Drasil-&-Deploying-to-your-GitHub-Pages)
