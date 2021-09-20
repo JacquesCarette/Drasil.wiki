@@ -154,7 +154,7 @@ Warning: Installation path /Users/YOUR_USERNAME/.local/bin
          not found on the PATH environment variable.
 ```
 1. (MacOS)You may need to add the path listed above to your [`$PATH` environment](https://apple.stackexchange.com/questions/358687/right-way-to-add-paths-to-path-in-mojave/358873#358873).
-2. (Linux-Ubuntu)You may need to add the path listed above to your [`$PATH` environment](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path).
+2. (Linux-Ubuntu)After install stack, it is necessary to restart the terminal or run ```source ~/.profile```. You can manually add the path listed above to your [`$PATH` environment](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path).
 
 #### Linux
 For Linux users, please run:
