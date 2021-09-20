@@ -147,13 +147,14 @@ However, the homebrew Stack package is unofficial and may not be up-to-date.
 ##### Confirm Installation
 To confirm you've successfully installed stack, you should run ```stack --help``` in your terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
 
-#### Important Note for Mac Users
+#### Important Note about PATH environment variable
 If you later find errors in your `make` logs similar to:
 ```
 Warning: Installation path /Users/YOUR_USERNAME/.local/bin
          not found on the PATH environment variable.
 ```
-You may need to add the path listed above to your [`$PATH` environment](https://apple.stackexchange.com/questions/358687/right-way-to-add-paths-to-path-in-mojave/358873#358873).
+1. (MacOS)You may need to add the path listed above to your [`$PATH` environment](https://apple.stackexchange.com/questions/358687/right-way-to-add-paths-to-path-in-mojave/358873#358873).
+2. (Linux-Ubuntu)You may need to add the path listed above to your [`$PATH` environment](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path).
 
 #### Linux
 For Linux users, please run:
