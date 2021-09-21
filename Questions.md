@@ -28,20 +28,33 @@ This is a question-driven exploration of future work on Drasil.
 5. When taking all the information in a set of of artifacts as a coherent whole,
     - what is the joint information?
     - what is the unique information?
+        - how connected? [Need more information about the question to answer]
+        - what can we learn from these connections? [ditto]
 6. How does one transform encoded information into the form it appears in final artifacts?
     - i.e. this is a reverse operation to the encoding step(s) above
+        - final artifact form? **A**: this is defined by each of the artifacts. Ex: latex SRS, ASCII README.md, plain (unicode) text Java, etc
+        - how is it encoded? decoded? **A**: answering this question is core to the research itself
+        - what are the current best practices? **A**: roughly speaking, this is no current practice, beyond Drasil and org-mode, and even then, it isn't really well specified.
+        - novel ways? **A**: yes please!
 7. How to store a 'database' of such information so that it can be reused?
+        - how categorized? links? relationships?  what can we learn? how can we take advantage? can we extract more information? **A**: these are good generic questions, but too generic to be meaningfully answered. A decent answer will depend on the exact details of the answer to some of the questions above.
 8. How does one specify a set of transformations that makes up a 'recipe' from information to artifacts?
+        - relationship between transformations? type of data? **A**: roughly speaking, same as above: good generic question, but not easily answerable on its own.
 9. How does one make that set of transformation modular?
 10. Observation: a software system (like Drasil) is itself a software project - could Drasil be encoded in Drasil?
     - inspired by compilers, micro-passes is probably a good way to go
+        - where are we? **A**: a working prototype that contains *de facto* partial answers to many of the above questions, embedded in Drasil itself.
+        - what are the current goals? **A**: understand Drasil's own design, at a high level, enough to document it all.
+        - where to start? **A**: read the original vision paper; read the draft white paper; read the wiki articles describing the current knowledge; read the code itself
+        - what do we need to know? **A**: don't knows. Partial answers to some of the questions above will help.
 
 Stuff to add to above:
 - new backends (Matlab, C, Rust, ...)
-- testing as a cross-cutting approach
-- version control
+- testing as a cross-cutting approach, i.e. the information that is contained in a test case (input, calling a function/feature, expected behaviour/output, how to check that expected behaviour did happen / expected output was produced, how to understand and report unexpected behaviour) is related to information in many other artifacts (thus the cross-cutting)
+- version control of software as a generic activity
 - workflow, idealized (Drasil) process
-- very different domains
-- embedded computational knowledge
-- best practices
+- very different domains, i.e. software is made up of many different domains, all of which need a common encoding
+- embedded computational knowledge, i.e. a description (pseudo-code) of 'algorithms' done in such a way that a Drasil recipe can weave together domain information and computational knowledge into something like high-level GOOL, from which actual code can be generated
+- best practices (of software engineering), to guide us to what to aim for
+- common practice (of software engineering, to guide us to what parts people find most useful *today*
 - [generalized definition of developer productivity](https://arxiv.org/abs/2009.14015)
