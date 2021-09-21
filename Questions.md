@@ -2,6 +2,12 @@ This is a question-driven exploration of future work on Drasil.
 
 1. What artifacts occur in **software projects**?
     - it would be useful to know the relative frequency, as a very crude means of prioritization
+        - what kinds of software projects? **A:** for the purposes of artifacts, 'any'. The more popular the project, the higher weight it can be given.
+        - where to find software projects? **A:** github (and gitlab and ...)
+        - how many projects in sample? **A:** as many as automated tools will support
+        - projects may be missing important artifacts/ infrequent important artifacts, even in large sample? **A:** how *important* can an artifact be if it's rare? As an artifact, it can't be. Note that the information that ought to be in such artifacts (example: requirements) really could be missing.
+        - does frequency in the sample truly reflect best practice? **A**: absolutely not. It reflects common practice only.
+        - what can we do with this information? **A**: get a sample of artifacts used in common practice, and reverse-engineer from them the information that they contain.
 2. What information is contained in those artifacts?
     - more precisely, how can the information be classified into different kinds?
 3. How would one encode those different kinds information (so as to be re-usable)?
