@@ -201,7 +201,7 @@ For each of the following plugins/extensions, the same general installation proc
 2. [Haskelly](https://marketplace.visualstudio.com/items?itemName=UCL.haskelly) - Some useful GHCi commands for Haskell among other things.
 3. [Graphviz support](https://marketplace.visualstudio.com/items?itemName=joaompinto.vscode-graphviz) - Sometimes deal with graphviz commands and .dot files, so the `CTRL+K V` command from here helps to view those files quickly.
 4. [Nix Environment Selector](https://marketplace.visualstudio.com/items?itemName=arrterian.nix-env-selector) - Automatically use the Drasil `shell.nix`!
-5. If you're interested in using a font that mimics unicode characters for Haskell, consider using the [FiraCode](https://github.com/tonsky/FiraCode) font ([installation instructions](https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions))
+5. If you're interested in using a font that mimics unicode characters for Haskell, consider using the [FiraCode](https://github.com/tonsky/FiraCode) font with ligatures enabled ([installation instructions](https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions)). It makes reading Haskell more like reading hand-written simple type theory works.
 
 Despite most of these above being "optional", if you have a powerful computer, it's best to install all of them.
 
