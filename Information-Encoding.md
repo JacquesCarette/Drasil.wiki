@@ -6,7 +6,13 @@ For example, there are a handful of basic physics laws for rigid body movement. 
 
 The tricky part is to come up with an encoding for this information, so that the information is re-usable. If we represent `"F = ma"` as a string, the only thing we can do with that is print it. But if we know about force, mass, acceleration, equality, and multiplication, then this can be stored in ways that are more useful.
 
-There ends up being multiple layers of information, all of which we want to structure. At the bottom, we want words, expressions, formulas and some form of code. These need to be organized, basically adding various tagging of the kinds of information we have. Some of the most important information for research software comes in the form of *theories*, which assemble a lot of disparate information into a coherent unit. Eventually, we want to produce various artifacts (such as specification documents), and so we use the same idea, and we encode the *recipes* for making various documents too.
+There ends up being multiple different kinds of information, all of which we want to structure. We need to be able to output text (in English, for now), mathematical expressions and code. We want all of these to be assembled *compositionally* as much as possible.
+
+It is useful to recall that, as we learn from linguistics, philosophy and logic, that language is relative. Said differently, 'words' are an agreed upon convention, sufficiently well-known and well-shared to be useful as a means of communication. The most important conclusion from this is that we don't need to go "all the way down" to some atomic representation of everything. We too can simply use 'words' as encoding certain knowledge without necessarily having the system itself "understand" them beyond being simply words (or symbols or ...).
+
+We know what we want to eventually generate: words, sentences, paragraphs, even whole documents with headings, table of contents and references, also containing formulas, tables and graphs. We'll also want to generate code of various kinds, including 'code' in DSLs such as Makefiles, configuration files, and the like. We have chosen to do this by trying to understand the basic 'units' of all of these artifacts, and the methods of compositions of these units into larger pieces.
+
+Most importantly, we have chosen to approach this from a **bottom up** perspective: put in just enough structure as is useful to generate the artifacts while minimizing duplication. This is done iteratively, where duplication-full, simplistic versions are iteratively abstracted to remove duplication. Duplication removal is the principal source of 'clever encoding'.
 
 ### `Expr` and `Sentence` and all that
 
