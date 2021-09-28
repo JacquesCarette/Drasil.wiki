@@ -173,6 +173,7 @@ Follow these steps:
 
 ### Other commands
 - Add file `.gitignore` to the repository to tell git what file paths to ignore. Mac OS users might have to unhide files beginning with a “.”. 
+- `git log --follow <file>` - Follow the history of changes of a file, looking for potential areas where a file might have been moved around from a location.
 - `git status` - Displays paths with differences between the current repo and last commit. Shows all files with changes made after last commit/push and if they are staged for a commit.
 - `git branch` - Shows a list of all the current branches in your local repo. 
 - `git cherry-pick <commit-hash>` - Move a specific commit to a new branch.
