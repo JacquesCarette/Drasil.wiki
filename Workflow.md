@@ -45,7 +45,8 @@ From your local machine, use `git reset --hard x` where `x` is the commit id of 
 
 ### Pull Requests
 - Continuously keep your branch up to date with `master` to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch.
-- Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master.
+- Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master. Before making a PR, you should check `make pr_ready` to ensure that it will pass the automated tests necessary to get your code merged in right away.
+- If you would like to draft your code, please convert your PRs to Draft PRs before creating them so that maintainers know that the code is not yet ready for merging, and is pending more work/discussion.
 - Keep PRs as small as possible.
 - You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
 - Remember to also link related issues, so that others can know what is motivating the pull request. However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
