@@ -3,6 +3,8 @@ To get started with Drasil, try running `make`. You can also run `make help` in 
 # Make and Drasil Packages
 The most commonly used targets are listed here:
 - `make` runs `make test`. Generates each example and tests against a stable version of the generated artifacts.
+- `make hlint`/`make hot_hlint` tests the linter against your codebase, checking for code that can be cleaned up.
+- `make pr_ready` runs `make all` and `make hot_hlint`, testing your artifact diffs and checking lint tests. If it runs successfully, then your should be a bit closer to being "Pull Request Ready" (up to your judgment).
 - `make clean` allows for make to be run from scratch (by running `stack clean` in all the directories)
 - `make cleanArtifacts` (or `make clean_artifacts`) will clean your workspace, deleting all generated artifacts
 - `make stabilize` lets you rapidly copy over any stable-breaking changes from the `build/` folder (`make <example>_stabilize` will allow you to do this for a specific example too). See this [Wiki article](https://github.com/JacquesCarette/Drasil/wiki/Workflow#updating-stable-folder-files) for more details.
