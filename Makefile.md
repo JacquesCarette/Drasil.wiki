@@ -2,6 +2,7 @@ To get started with Drasil, try running `make`. You can also run `make help` in 
 
 # Make and Drasil Packages
 The most commonly used targets are listed here:
+- `make help` will show you a list of available commands. Alternatively, if your terminal shell supports tab-complete, you should also be able to type a few characters towards a target and hit TAB to see a list of available targets that start with what you wrote.
 - `make` runs `make test`. Generates each example and tests against a stable version of the generated artifacts.
 - `make hlint`/`make hot_hlint` tests the linter against your codebase, checking for code that can be cleaned up.
 - `make pr_ready` runs `make all` and `make hot_hlint`, testing your artifact diffs and checking lint tests. If it runs successfully, then your should be a bit closer to being "Pull Request Ready" (up to your judgment).
