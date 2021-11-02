@@ -42,6 +42,11 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
     var :: String
     var = "Hello"
     ```
+- Create issues that are useful for the present, and for the future, but following these guidelines:
+  - Search the other issues to see if your issue has already been covered.
+  - Use a meaningful title for your issue (this is what people will be reading when they search the issues in the future).
+  - Do not introduce new issues within an existing issue.  We should keep the discussion focused so that it relates to the current issue.  Once an issue is resolved, it should be closed.  Related issues should be created as separate issues, rather than being incorporated into the discussion. (Related issues can be linked to the current issue via a hashtag `#` followed by the number of the other issue.)
+  - Make your issue as specific as possible.  Ideally, closing an issue should be possible with a few days of effort.  This doesn't always happen, but it is something to strive for.
 - When **closing** an issue, please provide rationale and relevant links to other issues, PRs, or specific commit hashes. For instance, when something is considered fixed, please give a pointer to the fix, so that others can inspect your fixes.
 - In GitHub, Markdown can be used to annotate Issues, Pull Requests, Comments, Wiki pages, and any other documents. Here is a useful [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet).
 
