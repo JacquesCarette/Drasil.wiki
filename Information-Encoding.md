@@ -29,19 +29,23 @@ For concreteness, a few examples:
 - a **common idea** is a named idea that has a (standard) abbreviation, like "one-dimensional" abbreviated as "1D"
 - a **ConceptDomain** is a list of ideas; this can be seen as a relation, like "one-dimensional" being tagged as belonging to mathematics and physics.
 - a **Definition** is regarded as a `Sentence` that somehow 'defines' an idea; for example "acceleration" is defined to be "the rate of change of a body's velocity".
-The full set is documented at .
+The full set is documented at [[Chunks]].
 
-In Drasil, this information occurs in two different guises: concrete representations and abstract interface. 
+However, it is also important to not that, in Drasil, this information occurs in two different guises: concrete representations and abstract interface. 
 
 #### Concrete representation
 
 We call the concrete representation "chunks" (which is a bad name, in retrospect, but we started from ideas from [literate programming](http://www.literateprogramming.com/)) captures *information that we have*. The different [kinds of chunks](Chunks) encode different kinds of information. These form a hierarchy (well, a graph, but it's harmless to think of it as a hierarchy for now), via more or less literal containment. We use Haskell records to implement them.
 
+This representation is fragile because knowledge hierarchies are frequently complex lattices, and most programming languages don't support the kind of 'containment' that we'd really like.
+
 #### Abstract interface
 
-When we want to use information, frequently we have specific requirements as to what information must be present, and we don't care if the concrete representation turns out to have more information. In other words, we would like to be *polymorphic* over the concrete representation, as long as our needs are fulfilled. Thus we need a set of interfaces to the information. To represent this knowledge, we use the **classy lenses** approach
+In actual usage patterns, we rarely care that our representation has exactly the information we need: it could have more. Of course, we care very much that it has **all** the information that is needed. Some level of polymorphism over concrete representations would thus be convenient.
 
-(to finish)
+This classic problem has a classic solution: interfaces. If our encoding offers the needed interface, then it can be used. In Haskell, interfaces are done via **type classes**.  To get the kind of representational polymorphism we want, we need to use *lenses* on top of that (getters are often sufficient, but we use full lenses nevertheless).  This particular combination of features goes by the name **classy lenses**.
+
+Our abstract interfaces are documented at ????.
 
 ### Higher: Theories
 
