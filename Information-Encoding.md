@@ -14,13 +14,22 @@ We know what we want to eventually generate: words, sentences, paragraphs, even 
 
 Most importantly, we have chosen to approach this from a **bottom up** perspective: put in just enough structure as is useful to generate the artifacts while minimizing duplication. This is done iteratively, where duplication-full, simplistic versions are iteratively abstracted to remove duplication. Duplication removal is the principal source of 'clever encoding'.
 
-### `Expr` and `Sentence` and all that
+### The bottom: math and English.
 
 There are different kinds of information. Some is more of a mathematical nature, what are often called *expressions* and *formulas*. These are represented as embedded languages, [Expr](Expr) and [ModelExpr](ModelExpr). `Expr` is for well-understood mathematical expressions that are translatable to both visual representations and code representations. `ModelExpr` are mathematical expressions that do not necessarily end up in code, but occur commonly in specifications. There is also [CodeExpr](CodeExpr) for representing of code.
 
-### Chunks and Classes
+### The lower middle: small-scale tagging.
 
-At a higher level, we have the kinds of information that is often the subject of things like [Ontologies](https://en.wikipedia.org/wiki/Ontology_(information_science)). We were unsure what information would be needed, so we built our own ``upper ontology'' in an ad hoc way as items arose. For example, things like *concepts*, *named ideas*, *quantities* and *unitals* (quantities with units) all arise naturally when encoding the information contained in research software.
+Next comes the kinds of information that is often the subject of things like [Ontologies](https://en.wikipedia.org/wiki/Ontology_(information_science)). We were unsure what information would be needed, so we built our own ``upper ontology'' in an ad hoc way as items arose. For example, things like *concepts*, *named ideas*, *quantities* and *unitals* (quantities with units) all arise naturally when encoding the information contained in research software.
+
+First and foremost, all data at this level has a unique identifier (UID) which we can compare for equality.
+
+For concreteness, a few examples:
+- a **named idea** is simply a phrase (in English), like *Physics*, that we do not further define.
+- a **common idea** is a named idea that has a (standard) abbreviation, like "one-dimensional" abbreviated as "1D"
+- a **ConceptDomain** is a list of ideas; this can be seen as a relation, like "one-dimensional" being tagged as belonging to mathematics and physics.
+- a **Definition** is regarded as a `Sentence` that somehow 'defines' an idea; for example "acceleration" is defined to be "the rate of change of a body's velocity".
+The full set is documented at .
 
 In Drasil, this information occurs in two different guises: concrete representations and abstract interface. 
 
@@ -34,7 +43,7 @@ When we want to use information, frequently we have specific requirements as to 
 
 (to finish)
 
-### Theories
+### Higher: Theories
 
 At a higher level still, we have **theories** and **models**.
 
