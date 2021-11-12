@@ -72,6 +72,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
     - The version number should be bumped up only by +0.0.1 in most circumstances.
     - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to `Language/Drasil.hs`, or a change to the signature of any function that is exported there.
     - Please then also bump up the dependencies of the other packages, so that they will pick up the new version.
+- Leave a single trailing newline character at the end of each file.
 
 ## Workflow
 This section will serve as a roadmap for the [Workflow](Workflow) article. Please view it for more details and specifics regarding the workflow of Drasil. The below paragraph will detail the sections of that article for easy reference. This information is also included on the self-examined [Contributor's Test](https://github.com/JacquesCarette/Drasil/blob/master/doc/Contributor's%20Test/ContributorTest.pdf) to check all the required skills and knowledge for working with Drasil.
