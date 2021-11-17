@@ -4,7 +4,7 @@ The point of this page is to continue the evolution of those ideas.
 
 One of the odd things is the measure of output: user-satisfaction and knowledge created. What are the units? And is the unit of output correct? Current conclusion: no.
 
-New thinking: the measure of output should be 'value produced'. Value for users and values for producers. How to combine these into overall value is also tricky -- multiplication is not good.
+New thinking: the measure of output should be 'value produced'. Value for users and values for producers. How to combine these into overall value is also tricky -- multiplication is not good.  ([Brynjolfsson and Hitt (1998)](https://www.researchgate.net/publication/262253744_Beyond_the_IT_Productivity_Paradox) say the same thing about value: "Properly measured, output should include not just the number of widgets coming out of a factory, or the lines of code produced by a programming team, but rather the value created for consumers.")
 
 Note that 'value' should not be equated with money. Money is a proxy for tradable-value in some kind of market. It has severe bounds as a unit. The simplest example in software is open source projects, where often no money at all is directly involved. This is the reason that the proxy for value for users was originally chosen as 'satisfaction'.
 
