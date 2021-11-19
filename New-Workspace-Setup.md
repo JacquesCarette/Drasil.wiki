@@ -194,7 +194,8 @@ For each of the following plugins/extensions, the same general installation proc
 **Recommended Extensions**:
 1. [Haskell](https://marketplace.visualstudio.com/items?itemName=haskell.haskell) - Please see the [Haskell support section](#haskell-support).
 2. [LaTeX Language Support](https://marketplace.visualstudio.com/items?itemName=torn4dom4n.latex-support)
-3. [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+3. [Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+4. [Git Support](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - It's particularly helpful to see how a specific line of code (not just file!) came to be, and observe the history of the repository (often, this is more useful than using GitHub's interface because GitHub has restrictions on many things -- e.g., '--follow' is never enabled!).
 
 **Helpful Extensions/Configurations (all optional):**
 1. [Insert Unicode](https://marketplace.visualstudio.com/items?itemName=brunnerh.insert-unicode) - We often use unicode symbols in Drasil, so having a quick way to search unicode symbols by name is very helpful.
