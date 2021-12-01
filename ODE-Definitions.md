@@ -15,6 +15,15 @@
 - Ordinary Differential Equations are equations with an unknown function(only depends on a single independent variable) and one or more of its derivatives. Or, the relation between an unknown function(only depends on a single independent variable) and its derivatives.
 - Partial Differential Equations are equations with an unknown function(depends on several independent variables) and one or more of its derivatives. Or, the relation between an unknown function(depends on several independent variables) and its derivatives.
 - Systems of Differential Equations are multiple differential equations that describe the relationship between multiple unknown functions and their derivatives, each differential equation with multiple unknown functions and one or more of its derivatives.
+  - Solving a second-order system of ODE with one dependent variable
+    - In order to do it, we can reform it into two first-order odes.
+      - [Example of solving a system ODE with one dependent variable](https://tutorial.math.lamar.edu/classes/de/systemsde.aspx)
+      - Example in Drasil, [PDController](https://jacquescarette.github.io/Drasil/examples/pdcontroller/SRS/srs/PDController_SRS.html#Sec:IMs)
+  - Solving a system of ODE with two dependent variables
+    - Usually, with two dependent variables, we will have at least two DEs. To take the rising population with the number of prey and predators as an example, a system of ODEs contains two equations, and the increasing number of prey and predators depends on the current number of prey and the current number of predators. 
+      - [Double pendulum, Example of solving a system ODE with two dependent variable](https://www.myphysicslab.com/pendulum/double-pendulum-en.html) Eventually, we get two second-order ODEs. In order to solve it, each second-order ode reformed to two equations, and together, we get four equations. 
+      - [Solve a system ODE with two dependent variables in Python - scipy](https://scipython.com/blog/the-double-pendulum/)
+      - [More examples of Solve an ODE via Python - scipy](https://apmonitor.com/pdc/index.php/Main/SolveDifferentialEquations)
 
 ### First Order Differential Equations
 - First Order Differential Equations: `dy/dx = f(x, y)`, where `dy/dx` is the first order derivative, `f(x, y)` can be any function of the independent variable x and the dependent variable y. y is a variable that depends on x.
