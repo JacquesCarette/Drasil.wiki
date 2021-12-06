@@ -40,6 +40,7 @@
   * [Model Driven Scrapbook](Model-Driven-Scrapbook)
   * [Model Transformation Languages](Model-Transformation-Languages)
   * [ODE Definitions](ODE-Definitions)
+  * [The ODE Solver](The-ODE-Solver)
   * [Suggested Reading](Suggested-Reading)
   * [Sustainability](Sustainability)
   * [Productivity](Productivity)
