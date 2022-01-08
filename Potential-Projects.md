@@ -294,3 +294,32 @@ how to capture that knowledge, and what recipes to reproduce those softifacts wo
 parts of the work. Some of the meta-structure of the code in drasil-lang, i.e. what's a data-structure, what is a class, would
 require some very careful thinking. The wonderful thing about that is that all that information is **design information**, something
 that we don't have enough of right now.
+
+## Check Drasil and Generated Projects with Checklists
+
+We should eventually check Drasil against existing checklists.  Using checklists we may find some ways to improve our artifacts and infrastructure.  For instance, I don’t think we explicitly mention known bugs (or in our case, explicitly state the current scope/limitations of Drasil).  I also don’t think we have test coverage metric.  Maybe Haskell tell us what lines of Haskell are exercised when we generate all of our examples?  If there are files that aren’t used, that would be useful information.
+
+Checklists can also be applied to our generated programs.  We could look to see what is existing from our complete examples, like GlassBR.  This might give us some "low hanging" fruit that will improve the relevance of our examples.  For instance, we could likely easily add an AUTHORS file and similar artifacts.  It would be more work to add a design document, but GlassBR does have an assumed design that we could roughly document.
+
+If we go through the exercise of “grading” Drasil and one of our generated case studies, we could get a nice “to do” list.
+
+Here are some good checklists to start with, in rough order of preference:
+
+[CLARIAH](https://github.com/CLARIAH/software-quality-guidelines/blob/v1.0/softwareguidelines.pdf)
+
+[Software Sustainability Institute Form](https://docs.google.com/forms/d/e/1FAIpQLSf0ccsVdN-nXJCHLluJ-hANZlp8rDKgprJa0oTYiLZSDxh3DA/viewform)
+
+[Eurise checklist](https://github.com/eurise-network/technical-reference/blob/v0.1/quality/software-checklist.rst)
+
+[Scottish Covid Response Modelling Software Checklist](https://github.com/ScottishCovidResponse/modelling-software-checklist/blob/main/software-checklist.md)
+
+[DLR Software Engineering Guidelines](https://zenodo.org/record/1344612#.YdXihRPMJm8)
+
+We also have a list of more [checklists](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/wikis/Advice-and-Checklists-for-Repos-(source-of-recommended-artifacts)).
+
+This project can be split into sub-projects:
+
+- grade Drasil
+- grade Drasil output
+- analyze/prioritize each of the above; priority should weight both ease of implementation and ‘impact’
+- create tasks to fix the highest priority items
