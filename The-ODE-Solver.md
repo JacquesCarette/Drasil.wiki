@@ -32,5 +32,5 @@ the giant system information collects a multitude of pieces of information, when
 
 ##### Mod
 It holds module information. if their program requires modules that Drasil can not yet generate automatically, the user can specify those modules themselves. For example,
-    - ReadTable Module: Reads glass ASTM data from a file with the given filename
-    - Interpolation Module: provides functions for linear interpolation on three-dimensional data
+- ReadTable Module: Reads glass ASTM data from a file with the given filename
+- Interpolation Module: provides functions for linear interpolation on three-dimensional data
