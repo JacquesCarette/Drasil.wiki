@@ -13,6 +13,7 @@ genCode takes Choices and CodeSpec as parameters and returns IO (). Eventually, 
 #### Choices 
 In short, Choices is global design choices/specifications, the following is a chart showing properties in Choices
 
+From Brook Thesis, need to be updated
 ![FeatureDiagram](https://user-images.githubusercontent.com/16947266/149639873-10f76110-a381-451b-b03c-625b4ab9c910.png)
 
 It has **[ODELibPckg]** and **[ODEInfo]**.
