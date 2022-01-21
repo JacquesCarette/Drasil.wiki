@@ -2,17 +2,11 @@ The design and implementation of Drasil are not complete, but we suspect that th
 
 Our goal is to learn the following from non-public research software developers:
 
-1. How do they use computing? What kind of code, scripts or spreadsheets do they create?
+1. asdf
+2. asdf
 
-2. How much documentation is needed with their code?
-
-3. Who is the audience for their code?  Personal use?  Internal use?  External use?
-
-4. Does their software, or a subset of their software, form a program family?
-
-5. What are their pain points with computing?
-
-6. Is there something we could add to Drasil that would enable us to help them?
+1. Ho
+1. How do they use computing? What kind of code, scripts or spreadsheets do they create?2. How much documentation is needed with their code?3. Who is the audience for their code?  Personal use?  Internal use?  External use?4. Does their software, or a subset of their software, form a program family?5. What are their pain points with computing?6. Is there something we could add to Drasil that would enable us to help them?
 
 As a starting point we would like to meet with some non-public research software developers (like faculty colleagues) and ask them an initial question to see if they might benefit from a tool like Drasil:
 
