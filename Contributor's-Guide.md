@@ -12,6 +12,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
   - [Issue Tracking](#issue-tracking)
   - [Coding Style](#coding-style)
   - [Workflow](#workflow)
+  - [Editing this Wiki](#editing-this-wiki)
   - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
 - [In-Depth Guide to Drasil](#in-depth-guide-to-drasil)
   - [Learn About Git and GitHub](Git2Know)
