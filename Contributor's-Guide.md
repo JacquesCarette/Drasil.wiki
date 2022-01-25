@@ -79,6 +79,16 @@ This section will serve as a roadmap for the [Workflow](Workflow) article. Pleas
 
 In the [Workflow](Workflow) article, there is a section detailing the [GitHub Workflow](https://github.com/JacquesCarette/Drasil/wiki/Workflow#github-workflow) including branches, pull requests, and merging to `master`. There are also some notes about [Continuous Integration (CI)](https://github.com/JacquesCarette/Drasil/wiki/Workflow#continuous-integration-ci---github-actions--builds--tests) as a system for automating checks on GitHub to make sure Drasil compiles after any changes. In addition, the article details the process of [making changes](https://github.com/JacquesCarette/Drasil/wiki/Workflow#making-changes) to the Drasil repo, and [updating the stable folder](https://github.com/JacquesCarette/Drasil/wiki/Workflow#updating-stable-folder) to reflect any changes in generated artifacts.
 
+## Editing this Wiki
+You can either use GitHub's webpage to update the wiki, or, like Drasil, you can clone the wiki project locally, and edit it with your preferred code editor; simply run the following in your shell:
+
+```
+git clone git@github.com:JacquesCarette/Drasil.wiki.git
+```
+(note: the extra `.wiki`!)
+
+Afterwards, you can edit and commit as you would normally with git.
+
 ## Important Notes (Windows Users read this!)
 - if you are using the Git Bash App (on Windows), remember to **always** run the command `chcp.com 65001` or `chcp 65001` each time you open an instance of git bash. This will set the encoding of the terminal to UTF-8. This is required because unicode symbols are in the Drasil source code. This is how Drasil handles Greek letters.
 
