@@ -4,7 +4,6 @@ Collaboratively working on any software, you generally need a few things; a comp
 
 In order, you should be installing:
 1. [Basic Development Tools](#basic-development-tools)
-1. [Git](#git--git-bash) (all) + Shell environment (Windows only)
 2. [Stack](#stack)
 3. [VSCode](#vscode) + [Extensions](#extensions)
 4. [LaTeX](#latex)
@@ -14,9 +13,9 @@ In order, you should be installing:
 Optionally, some functions will be limited without:
 1. [Doxygen](#doxygen)
 
-**Note**: 
+**Notes**: 
 1. If you use the `nix` package manager and/or the `NixOS` operating system, you may alternatively use the `shell.nix` ad-hoc development environment provided, however, you should still install [VSCode](#vscode) + [Extensions](#extensions) and [install the `lmodern` and `lmmath` fonts](https://nixos.wiki/wiki/Fonts).
-2. If you prefer using Linux on Windows (Windows WSL), you might want to use the steps provided for `apt`-based Linux distributions to install the various tools on your Ubuntu installation (Windows WSL).
+2. If you prefer using Linux on Windows (Windows WSL), you might want to use the steps provided for `apt`-based Linux distributions to install the various tools on your Ubuntu installation (Windows WSL). From experience, it appears that a Linux on Windows (Windows WSL) installation will provide a better overall experience than native Windows installers and shells. This is [**recommended**](https://github.com/JacquesCarette/Drasil/issues/2913#issuecomment-987300398).
 
 ## Basic Development Tools
 
