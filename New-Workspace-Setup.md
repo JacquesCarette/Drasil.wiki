@@ -1,8 +1,9 @@
 # System Prerequisites
 
-Collaboratively working on any software, you generally need a few things; a compiler, terminal + generally available system tools, version control system, and an IDE. In addition to this, we often construct TeX documents alongside our software, requiring you also have a working LaTeX installation. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit), VSCode (an IDE), and a basic LaTeX toolkit. Windows users will need to also install `Git Bash` if they don't already have it so that they can have a good BASH shell + Git client.
+Collaboratively working on any software, you generally need a few things; a compiler, shell + generally available system tools, version control system, and an IDE. In addition to this, we often construct TeX documents alongside our software, requiring you also have a working LaTeX installation. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit), VSCode (an IDE), and a basic LaTeX toolkit. Windows users will need to also install `Cygwin` and `Git Bash` if they don't already have them so that they can have a good BASH shell + Git client.
 
 In order, you should be installing:
+1. [Basic Development Tools](#basic-development-tools)
 1. [Git](#git--git-bash) (all) + Shell environment (Windows only)
 2. [Stack](#stack)
 3. [VSCode](#vscode) + [Extensions](#extensions)
@@ -13,13 +14,17 @@ In order, you should be installing:
 Optionally, some functions will be limited without:
 1. [Doxygen](#doxygen)
 
-**Note**: If you use the `nix` package manager and/or the `NixOS` operating system, you may alternatively use the `shell.nix` ad-hoc development environment provided, however, you should still install [VSCode](#vscode) + [Extensions](#extensions) and [install the `lmodern` and `lmmath` fonts](https://nixos.wiki/wiki/Fonts).
+**Note**: 
+1. If you use the `nix` package manager and/or the `NixOS` operating system, you may alternatively use the `shell.nix` ad-hoc development environment provided, however, you should still install [VSCode](#vscode) + [Extensions](#extensions) and [install the `lmodern` and `lmmath` fonts](https://nixos.wiki/wiki/Fonts).
+2. If you prefer using Linux on Windows (Windows WSL), you might want to use the steps provided for `apt`-based Linux distributions to install the various tools on your Ubuntu installation (Windows WSL).
 
-## Git / Git Bash
+## Basic Development Tools
+
+We commonly use [`GNU Make`](https://www.gnu.org/software/make/) to simplify many of our common compilation and testing steps for Drasil. Additionally, we use `git` for source code management.
 
 Git is a version control system for collaboratively building software with others. Using git, you may distribute and contribute software source code, with a full version history of the source project. We use git for collaborating development efforts on Drasil. In addition to the bountiful publicly available [documentation](https://guides.github.com/introduction/git-handbook/) on using `git`, we also have our own primer [Git2Know](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil) document.
 
-If you're using a Mac or Linux based computer, you will already have a terminal. Mac users may press `Apple Logo+SPACE` and search for "Terminal" to use it. Linux users may use their terminal and shell of their choice, but should use something that is compatible with BASH.
+If you're using a Mac or Linux based computer, you will likely already have a terminal. Mac users may press `Apple Logo + SPACE` and search for "Terminal" to use it. Linux users may use their terminal and shell of their choice, but should use something that is compatible with BASH or ZSH.
 
 ### Installation
 
@@ -27,10 +32,16 @@ Please follow the instructions related to your operating system.
 
 #### Windows
 
-If you're on Windows, you will need some sort of bash shell and a git client. [Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. The installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. The installer will give you a series of steps, please go through them, leaving all options shown default, unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). The rest of the steps in this guide will assume that you are using Git Bash as your preferred Windows terminal.
+If you're on Windows, you will need some sort of bash shell, a git client, and common development tools (e.g., GNU Make, rm, sort, rev, etc).
+
+[Git Bash](https://git-scm.com/downloads) is a custom terminal for Windows users packaged with `git` and other various generally used *nix system tools. The installation is process is fairly simple; you will need to download their [Git Bash installer](https://git-scm.com/downloads) and run it. The installer will give you a series of steps, please go through them, leaving all options shown default, unless you specifically know what each option does. Once it's been installed, you can open it by pressing the four-flagged Windows key and searching for "Git Bash", clicking on the "Git Bash" application showing up (this will open up a black terminal window which you can use). From there, you should be able to run "git --version" and get output displaying the Git version of your installation.
+
+[Cygwin](https://cygwin.com/) provides a suite of commonly used GNU and Open Source tools in many development workflows. It provides shell tool functionality similar to many Unix-like systems. You should download the [Cygwin Installer](https://cygwin.com/install.html) and run it. It will guide you through your Cygwin installation, where you might need to pick a download mirror. Try to pick a mirror with the same TLD as your country (e.g., '.ca' preferred for Canadians -- this will likely give you a lower latency and generally faster download), but it might still end up taking a bit of time. Once it's been installed, you can access the installed tools by pressing the four-flagged Windows key and searching for "Cygwin", clicking on the "Cygwin" application showing up (this will open up a black terminal window which you can use). From there, you should be able to run "git --version" and get output displaying the Git version of your installation. Additionally, you should also be able to access other common tools, such as "rm", "rev", "sort", and [more](https://cygwin.com/packages/package_list.html).
+
+The rest of the steps in this guide will assume that you are using Cygwin as your preferred Windows terminal. Git Bash is also very safe to use, but there have been problems in the [past](https://github.com/JacquesCarette/Drasil/issues/2642#issuecomment-883759371) with it.
 
 ##### Unicode Support (Important)
-Unfortunately, it seems that Git Bash and Windows still has issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Git Bash window. To resolve this issue, each time you open up Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
+Unfortunately, it seems that Cygwin, Git Bash, and Windows still have issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Cygwin/Git Bash shell windows. To resolve this issue, each time you open up Cygwin/Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
 
 #### Mac
 
@@ -40,31 +51,16 @@ If you're using a recent version of Mac (> Mavericks/10.9), please open up a ter
 
 #### Linux
 
-It's very likely that your operating system came with an installation of `git`, however, if it didn't, you will be able to use your package manager to install it.
+It's very likely that your operating system came with an installation of `git` and many common development tools, however, if it didn't, you will be able to use your package manager to install it.
 
 *Apt*-based distributions:
 ```
-sudo apt install git
-```
-
-*pacman*-based distributions:
-```
-sudo pacman -S git
-```
-
-*dnf*-based distributions:
-```
-sudo dnf install git-all
-```
-
-*Portage*-based distributions:
-```
-emerge --ask dev-vcs/git
+sudo apt install git build-essential
 ```
 
 *Nix*:
 
-Add `git` to your system packages list.
+Add `git` and `gnumake` to your system packages list. Most other common utilities should come pre-installed.
 
 
 ### Configuring `git`
@@ -209,11 +205,11 @@ Despite most of these above being "optional", if you have a powerful computer, i
 #### Haskell Support
 VSCode with the Haskell Language Server plugin creates a very smooth and powerful IDE for Haskell developers. However, the Haskell Language Server is still fairly new and under heavy development, so there will likely be issues that arise while using it. As Drasil is split into multiple packages (each `drasil-*` is a package), we end up with a multi-root software suite. Unfortunately, we are not able to use HLS efficiently under our multi-root software suite, resulting in an instance of HLS opening for each package. This also results in the lack of updates of cross package changes until we re-open HLS/VSCode. For example, if we update a component of `drasil-lang`, using an HLS tool in any of the packages that rely on `drasil-lang` will not "see" the changes you had already made to `drasil-lang`. This often makes refactoring large things across packages a bit difficult due to the HLS plugin showing you false errors. To resolve this issue, you may either restart your HLS plugin, or restart VSCode entirely.
 
-## Using the terminal/PowerShell/Git Bash in VSCode
+## Using the terminal/PowerShell/Cygwin/Git Bash in VSCode
 With VSCode open, please press `` CTRL+SHIFT+` `` (or alternatively, press `Terminal > New Terminal`). It will open up a terminal window in the bottom of your screen.
 
 ### Using an alternative Shell
-If you prefer to use a different shell (e.g., Git Bash instead of PowerShell, or bash instead of zsh) as your default in VSCode, after opening a shell, you may [select an alternative shell environment](https://stackoverflow.com/a/50527994) as your default using the dropdown on the right-hand side of the shell window that opens up.
+If you prefer to use a different shell (e.g., Cygwin or Git Bash instead of PowerShell, or bash instead of zsh) as your default in VSCode, after opening a shell, you may [select an alternative shell environment](https://stackoverflow.com/a/50527994) as your default using the dropdown on the right-hand side of the shell window that opens up.
 
 ### General helpful VSCode shortcuts
 
@@ -292,7 +288,7 @@ Please see the discussion from [issue 2347](https://github.com/JacquesCarette/Dr
 4. Go to the "Packages" tab
 5. Search for "lm-" and an `lm-math` item should pop up
 6. Install `lm-math`
-7. Close all open git bash terminals you have, and re-open them
+7. Close all open Cygwin/Git Bash terminals you have, and re-open them
 8. `cd Drasil/code`
 9. `make tex`
 
