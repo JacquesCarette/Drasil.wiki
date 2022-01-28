@@ -1,6 +1,6 @@
 # System Prerequisites
 
-Collaboratively working on any software, you generally need a few things; a compiler, shell + generally available system tools, version control system, and an IDE. In addition to this, we often construct TeX documents alongside our software, requiring you also have a working LaTeX installation. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit), VSCode (an IDE), and a basic LaTeX toolkit. Windows users will need to also install `Cygwin` and `Git Bash` if they don't already have them so that they can have a good BASH shell + Git client.
+Collaboratively working on any software, you generally need a few things; a compiler, shell + generally available system tools, version control system, and an IDE. In addition to this, we often construct TeX documents alongside our software, requiring you also have a working LaTeX installation. This guide will give you a simple workspace recommendation for installing Stack (a Haskell development toolkit), VSCode (an IDE), and a basic LaTeX toolkit. Windows users will need to either use Windows WSL (preferred), or install `Cygwin` and `Git` if they don't already have them so that they can have a good BASH shell, common dev utilities, and a Git client.
 
 In order, you should be installing:
 1. [Basic Development Tools](#basic-development-tools)
@@ -15,7 +15,7 @@ Optionally, some functions will be limited without:
 
 **Notes**: 
 1. If you use the `nix` package manager and/or the `NixOS` operating system, you may alternatively use the `shell.nix` ad-hoc development environment provided, however, you should still install [VSCode](#vscode) + [Extensions](#extensions) and [install the `lmodern` and `lmmath` fonts](https://nixos.wiki/wiki/Fonts).
-2. If you prefer using Linux on Windows (Windows WSL), you might want to use the steps provided for `apt`-based Linux distributions to install the various tools on your Ubuntu installation (Windows WSL). From experience, it appears that a Linux on Windows (Windows WSL) installation will provide a better overall experience than native Windows installers and shells. This is [**recommended**](https://github.com/JacquesCarette/Drasil/issues/2913#issuecomment-987300398).
+2. If you prefer using Linux on Windows (Windows WSL), you might want to use the steps provided for `apt`-based Linux distributions (ignoring all Windows installation notes, except for that regarding Unicode support) to install the various tools on your Ubuntu installation (Windows WSL). From experience, it appears that a Linux on Windows (Windows WSL) installation will provide a better overall experience than native Windows installers and shells. This is [**recommended**](https://github.com/JacquesCarette/Drasil/issues/2913#issuecomment-987300398).
 
 ## Basic Development Tools
 
