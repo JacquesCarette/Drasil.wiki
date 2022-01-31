@@ -192,9 +192,8 @@ For each of the following plugins/extensions, the same general installation proc
 
 **Recommended Extensions**:
 1. [Haskell](https://marketplace.visualstudio.com/items?itemName=haskell.haskell) - Please see the [Haskell support section](#haskell-support).
-2. [LaTeX Language Support](https://marketplace.visualstudio.com/items?itemName=torn4dom4n.latex-support)
-3. [Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
-4. [Git Support](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - It's particularly helpful to see how a specific line of code (not just file!) came to be, and observe the history of the repository (often, this is more useful than using GitHub's interface because GitHub has restrictions on many things -- e.g., '--follow' is never enabled!).
+2. [Language Support (LaTeX, MD, etc)](https://open-vsx.org/extension/valentjn/vscode-ltex)
+3. [Git Support](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - It's particularly helpful to see how a specific line of code (not just file!) came to be, and observe the history of the repository (often, this is more useful than using GitHub's interface because GitHub has restrictions on many things -- e.g., '--follow' is never enabled!).
 
 **Helpful Extensions/Configurations (all optional):**
 1. [Insert Unicode](https://marketplace.visualstudio.com/items?itemName=brunnerh.insert-unicode) - We often use unicode symbols in Drasil, so having a quick way to search unicode symbols by name is very helpful.
@@ -202,6 +201,7 @@ For each of the following plugins/extensions, the same general installation proc
 3. [Graphviz support](https://marketplace.visualstudio.com/items?itemName=joaompinto.vscode-graphviz) - Sometimes deal with graphviz commands and .dot files, so the `CTRL+K V` command from here helps to view those files quickly.
 4. [Nix Environment Selector](https://marketplace.visualstudio.com/items?itemName=arrterian.nix-env-selector) - Automatically use the Drasil `shell.nix`!
 5. If you're interested in using a font that mimics unicode characters for Haskell, consider using the [FiraCode](https://github.com/tonsky/FiraCode) font with ligatures enabled ([installation instructions](https://github.com/tonsky/FiraCode/wiki/VS-Code-Instructions)). It makes reading Haskell more like reading hand-written simple type theory works.
+6. [TODO Tree](https://open-vsx.org/extension/Gruntfuggly/todo-tree) - Gather your code's TODO notes together in one nice VSCode panel. You need `ripgrep` installed on your machine for this plugin to work. For making sure TODO notes in Haskell source code are gathered correctly, you might need to add "--" to the regular expression used in searching for "TODO" notes in the TODO Tree extension settings.
 
 Despite most of these above being "optional", if you have a powerful computer, it's best to install all of them.
 
