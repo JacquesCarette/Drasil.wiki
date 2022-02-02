@@ -1,20 +1,21 @@
-# Contents
-- [Git Workflow](#git-workflow)
+# Table of Content
+- [Table of Content](#table-of-content)
+- [Desired Workflow In Drasil](#desired-workflow-in-drasil)
+  - [Git Workflow](#git-workflow)
     - [Branches](#branches)
-        - [New Branch](#creating-a-new-branch)
-        - [Pruning](#pruning-branches)
-        - [Cherry-picking](#cherry-picking)
-        - [Deleting Commits](#deleting-commits)
+      - [Creating a new branch](#creating-a-new-branch)
+      - [Pruning branches](#pruning-branches)
+      - [Cherry-picking](#cherry-picking)
+      - [Deleting commits](#deleting-commits)
     - [Pull Requests](#pull-requests)
     - [Merging Pull Requests](#merging-pull-requests)
-    - Also see [Git2Know](Git2Know)
-- [Continuous Integration (CI)](#continuous-integration-ci---github-actions--builds--tests)
-- [Making Changes](#making-changes)
+  - [Continuous Integration (CI) - GitHub Actions / Builds & Tests](#continuous-integration-ci---github-actions--builds--tests)
+  - [Making Changes](#making-changes)
     - [Renaming Functions](#renaming-functions)
     - [Updating Functions](#updating-functions)
     - [Implementation Details](#implementation-details)
-- [Updating Stable Folder](#updating-stable-folder)
-- [Important Tips](#important-tips)
+  - [Updating Stable Folder](#updating-stable-folder)
+    - [Important Tips](#important-tips)
 
 # Desired Workflow In Drasil
 ## Git Workflow
@@ -30,35 +31,35 @@ git checkout -b <yourNewBranchName>
 ```
 (note: please omit the `<>`)
 
-This ensures your new branch is created from an up-to-date base branch branch. Please see [`git2know`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#starting-a-new-branch) for more details.
-- For changes that are unlikely to break anything, it's ok to have a "long lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request.
+This ensures your new branch is created from an up-to-date base branch. Please see [`git2know`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#starting-a-new-branch) for more details.
+- For changes that are unlikely to break anything, it's ok to have a "long-lived" branch (2-3 days) that accumulate commits. Once you're done, you then submit a pull request. To make sure your code will pass the Pull Request tests performed, you should run `make pr_ready` and resolve any errors (if any) locally first.
 - For changes that are likely to conflict, make small edits, update stable, commit, then [merge master](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#merge-conflicts) to your branch. Make sure to separate non-cohesive changes in different commits, in order to document what changed where. Constantly keep your branch up to date with master to minimize conflicts.
 
 #### Pruning branches
 `git remote prune origin` deletes the refs to the branches that don't exist on the remote; by adding the `--dry-run` flag, one can view all the branches that will be pruned before the action is completed.
 
 #### Cherry-picking
-Make sure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch. Please see this [Stack Overflow article](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit) for more details.
+Ensure you are on the branch you want to apply the commit to using `git checkout` and execute `git cherry-pick <commit-hash>`, where `commit-hash` is the commit you'd like to move to the new branch. Please see this [Stack Overflow article](https://stackoverflow.com/questions/34027850/how-to-pull-request-a-specific-commit) for more details.
 
 #### Deleting commits
-From your local machine, use `git reset --hard x` where `x` is the commit id of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed).
+From your local machine, use `git reset --hard x` where `x` is the commit hash of the commit you want to restore your local repo to (i.e. everything after commit `x` will be removed).
 
 ### Pull Requests
-- Continuously keep your branch up to date with `master` to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch.
+- Continuously keep your branch up to date with `master` to keep merge conflicts to a minimum, especially before starting a new branch. This can be done by using `git pull` on the `master` branch, or `git pull origin master` if you'd like to make sure your working branch is mergeable into master.
 - Wait until something is "complete" in a branch before making a [pull request](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#pull-requests) (PR). It's fine to have lots of work that is incomplete in a branch (even multiple branches), but PRs should be done when it is expected that they can be incorporated "right away" into master. Before making a PR, you should check `make pr_ready` to ensure that it will pass the automated tests necessary to get your code merged in right away.
 - If you would like to draft your code, please convert your PRs to Draft PRs before creating them so that maintainers know that the code is not yet ready for merging, and is pending more work/discussion.
 - Keep PRs as small as possible.
 - You should avoid submitting a pull request then keep adding commits to it. You should be doing that work locally instead, and submit a pull request when it is ready to be merged.
-- Remember to also link related issues, so that others can know what is motivating the pull request. However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #HASH with the issue hash):
-    - "Contributes to issue #HASH" or "contributes to #HASH" -> links issue to PR, but doesn't close issue when PR is merged (required keywords: #HASH).
-    - "Closes issue #HASH" or "Closes #HASH" -> links issue to PR, and closes issue when PR is merged (required keywords: closes, #HASH).
+- Remember to also link related issues, so that others can know what is motivating the pull request. However, **do not** manually link issues to pull requests; rather, in the PR description, write (at minimum, the required keywords, replacing #ID with the issue ID):
+    - "Contributes to issue #ID" or "contributes to #ID" → links issue to PR, but doesn't close issue when PR is merged (required keywords: #ID).
+    - "Closes issue #ID" or "Closes #ID" → links issue to PR, and closes issue when PR is merged (required keywords: closes, #ID).
 - I am working on an issue that requires multiple pull requests to complete, some of which are dependent on others. I have created one branch that I intend to use for my multiple pull requests for the same issue.
     - This can be done; however, it is problematic, as outlined in [this comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762); instead, follow the advice given in the [same comment](https://github.com/JacquesCarette/Drasil/pull/2157#issuecomment-637079762). In summary, create a new branch for each PR to avoid confusion.
 - I am working on an issue that has resulted in a long-lived branch with many accumulated commits; now this branch is out-of-date with the master branch. How do I update my branch to be up-to-date with the master branch without losing my commits?
     1. First, ensure that you are on your out-of-date branch:
        - Change your working directory to `./Drasil/`. For info on how to do this, refer to the second step in the [Quick Start Guide](https://github.com/JacquesCarette/Drasil#quick-start).
        - Run the command `git branch` to check that you are on the correct branch (current branch should be highlighted).
-       - Run the command `git switch branchName` (replacing branchName with your out-of-date branch name) to switch onto the correct branch.
+       - Run the command `git switch branchName` (replacing `branchName` with your out-of-date branch name) to switch onto the correct branch.
 
     2. Has the out-of-date branch ever been pushed beforehand? For more info on pushing commits, see step 3 of this [wiki article](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#commits).
        - If yes, run the following commands:
@@ -81,7 +82,7 @@ From your local machine, use `git reset --hard x` where `x` is the commit id of 
 
 ## Continuous Integration (CI) - GitHub Actions / Builds & Tests
 We use GitHub Actions as a means of testing PRs to ensure that changes do not break our stable `master` branch.
-- When you create a PR, GitHub Actions will automatically create a build for your branch at time of PR creation, and will also create a build/test for each commit you created on your source branch after PR creation.
+- When you create a PR, GitHub Actions will automatically create a build for your branch at time of PR creation, and will also create a build/test for each commit you created on your source branch after PR creation. It might result in a "build failure", but don't worry (!), you can grab the logs and see what went awry. To ensure your code won't fail the CI tests, you should run `make pr_ready` and resolve any automatically found errors before creating your pull request.
 - Alternatively, you may include `[workflow-trigger]` anywhere in a commit message to your source branch to have the GitHub Actions build & test script run on your source branch without having a PR around to automatically test it. 
 - If you would like to manually run or re-run a workflow script, please visit the ["Actions"](https://github.com/JacquesCarette/Drasil/actions) tab's workflow dispatch area.
 - Workflow runs are logged under the "Actions" tab. You may view your workflow run logs there for information about why your build succeeded/failed. These workflow runs will also be noted next to your commits in commit histories on GitHub and on related PRs.
@@ -108,7 +109,7 @@ The SRS artifacts generated by Drasil will appear in the `build` folder. For eac
     2. Look for `diff --strip-trailing-cr -r -X ../.gitignore -x '*.txt' stable/<FileName> build/<FileName>/ > "logs/FileName"`
     3. View the log files in the `logs` folder. Any non-empty files will display the discrepancies between the stable & build files.
 - After checking to make sure the changes in `build` are correct and wanted, place a copy of the specific build file (the one the logs showed there was a problem with) into the stable folder, overwriting the existing one in stable. Commit and push these changes before a PR. This will help avoid Continuous Integration (CI) build failures or errors.
-- The above can also be done by using `make stabilize`, or for a specific example X, `make X_stabilize`.
+- The above can also be done by using `make stabilize`, or for a specific example `X`, `make X_stabilize`.
  
 ### Important Tips
 - Remember, you can do multiple [`git add`](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil#commits) (staging changed files) before doing a single commit
