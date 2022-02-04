@@ -11,20 +11,98 @@ genCode :: Choices -> CodeSpec -> IO ()
 genCode takes Choices and CodeSpec as parameters and returns IO (). Eventually, we want to generate code, so the files get written to the user’s file system.
 
 #### Choices 
-In short, Choices is global design choices/specifications, the following is a chart showing properties in Choices
+In short, Choices is global design choices/specifications, the following is a detail showing properties in Choices
 
-From Brook Thesis, need to be updated
-![FeatureDiagram](https://user-images.githubusercontent.com/16947266/149639873-10f76110-a381-451b-b03c-625b4ab9c910.png)
+1. lang: [Lang]
+    - Cpp
+    - CSharp
+    - Java
+    - Python
+    - Swift
+2. modularity: Modularity
+    - Modular
+        - Modular Combined
+        - Modular Separated
+    - Unmodular
+3. inputStructure: Structure
+    - Unbundled
+    - Bundled
+4. constStructure: ConstantStructure
+    - Inline
+    - WithInputs
+    - Store Unbundled  (using Structure)
+    - Store Bundled (using Structure)
+5. constRepr: ConstantRepr
+    - Var
+    - Const
+6. conceptMatch: ConceptMatchMap (type)
+
+7. spaceMatch: SpaceMatch (type)
+    
+8. impType: ImplementationType
+    - Library
+    - Program
+    
+9. odeLib: [ODELibPckg]
+    - ODELib
+        - libName: Name
+        - libVers: Version
+        - libSpec: ExternalLibrary
+        - libCall: ODEInfo -> ExternalLibraryCall
+        - libPath: Maybe FilePath
+        - compatibleLangs: [Lang]
+        
+10. odes: [ODEInfo]
+    - ODEInfo
+        - indepVar: CodeVarChunk
+        - depVar: CodeVarChunk
+        - otherVars: [CodeVarChunk]
+        - tInit: CodeExpr
+        - tFinal: CodeExpr
+        - initVal: [CodeExpr]
+        - odeSyst: [CodeExpr],
+        - ODEOptions: ODEOptions
+        
+11. onSfwrConstraint: ConstraintBehaviour
+    - Warning
+    - Exception
+    
+12. onPhysConstraint: ConstraintBehaviour
+    - Warning
+    - Exception
+    
+13. comments: [Comments]
+    - CommentFunc
+    - CommentClass
+    - CommentMod
+    
+14. doxVerbosity: Verbosity
+    - Verbose
+    - Quiet
+    
+15. dates: Visibility
+    - Show
+    - Hide
+    
+16. logging: [Logging]
+    - LogFunc
+    - LogVar
+    
+17. logFile: FilePath
+
+18. auxFiles: [AuxFile]
+    - SampleInput FilePath 
+    - ReadME
+
+## Fix-me New Chart present choices 
 
 It has **[ODELibPckg]** and **[ODEInfo]**.
-- ODELibPckg: is a definition of an external library for solving ODEs. For example,
+- ODELibPckg: is a definition of an external library for solving ODEs. Support
      - SciPy Library (Python)
      - Oslo Library (C#)
      - Apache Commons (Java)
      - Odeint (C++)
-- ODEInfo: contains the information about the specific ODE to solve. For exmaple,
-    - Independent variable
-    - Dependent variable
+- ODEInfo: contains the information about the specific ODE to solve.
 
 #### CodeSpec
 the codeSpec is “code specification” stores the information needed by the code generator about the scientific problem being solved, in a format that is useful to the generator. 
