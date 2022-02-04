@@ -95,6 +95,7 @@ In short, Choices is global design choices/specifications, the following is a de
     - ReadME
 
 ## Fix-me New Chart present choices 
+<img width="800" src="https://user-images.githubusercontent.com/16947266/152574108-93b60157-1b44-4904-9b99-da3d63a2c4b2.png">
 
 It has **[ODELibPckg]** and **[ODEInfo]**.
 - ODELibPckg: is a definition of an external library for solving ODEs. Support
@@ -134,8 +135,7 @@ CodeSpec and Choices combine into one structure, it called Drasil State.
 
 - The following chart explains how the result of genPackage is processed by generateCode to generate files in the user’s system.
     - fix me, ask the question about how to understand this chart
-
-![generateCode](https://user-images.githubusercontent.com/16947266/150193578-58c2a370-343f-4720-a70d-9f726abc0232.png)
+    - <img width="300" src="https://user-images.githubusercontent.com/16947266/150193578-58c2a370-343f-4720-a70d-9f726abc0232.png">
 
 - genPackage
     - fix me, read 7.4.5
