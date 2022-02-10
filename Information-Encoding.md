@@ -61,3 +61,6 @@ At a higher level still, we have **theories** and **models**.
 It can be difficult to see the volume of information we are communicating from our encoded databases to our generated artifacts. To help visualize just how much information is repeated in a software project, we took a snippet of each section of generated artifacts from GlassBR and organized them in the figure below. The figure itself is meant to look almost chaotic and disorganized, because that is how software tends to organically grow. Each shape/colour represents a section of information that is pulled from the Drasil source (top left box).
 
 ![image](https://user-images.githubusercontent.com/69334555/129775028-56b17d61-1ae2-4487-83c4-d1bb54ba8e80.png)
+
+## In Practice
+Please follow the guide as discussed in [Guidelines for Adding New Types and Typeclasses](Guidelines-for-Adding-New-Types-and-Typeclasses-in-Drasil#Using_Haskell_types_for_Drasil)
