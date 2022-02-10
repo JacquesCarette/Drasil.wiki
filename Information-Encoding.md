@@ -63,4 +63,4 @@ It can be difficult to see the volume of information we are communicating from o
 ![image](https://user-images.githubusercontent.com/69334555/129775028-56b17d61-1ae2-4487-83c4-d1bb54ba8e80.png)
 
 ## In Practice
-Please follow the guide as discussed in [Guidelines for Adding New Types and Typeclasses](Guidelines-for-Adding-New-Types-and-Typeclasses-in-Drasil#Using_Haskell_types_for_Drasil)
+Please follow the guide as discussed in [Guidelines for Adding New Types and Typeclasses](Guidelines-for-Adding-New-Types-and-Typeclasses-in-Drasil#Using_Haskell_types_for_Drasil).
