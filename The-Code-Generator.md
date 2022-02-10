@@ -62,11 +62,14 @@ the design decisions affect the whole program. (Note: most documentation is base
         type SpaceMatch = Space -> [CodeType]
       ```
     
+### Local
+the design decisions affect only a part of the program.
+
 8. impType: ImplementationType
-    - Library
-    - Program
+    - Library: no controller component or main function will be generated
+    - Program: a controller component or main function will be generated
     
-9. odeLib: [ODELibPckg]
+9. odeLib: [ODELibPckg] - the choice of an external library, contains information of the target ODE library.
     - ODELib
         - libName: Name
         - libVers: Version
@@ -75,7 +78,7 @@ the design decisions affect the whole program. (Note: most documentation is base
         - libPath: Maybe FilePath
         - compatibleLangs: [Lang]
         
-10. odes: [ODEInfo]
+10. odes: [ODEInfo] - describes an ODE that needs to be solved. To solve the ODE, the user has to give enough information about the ODE. That information is stored in the ODEInfo.
     - ODEInfo
         - indepVar: CodeVarChunk
         - depVar: CodeVarChunk
@@ -86,36 +89,36 @@ the design decisions affect the whole program. (Note: most documentation is base
         - odeSyst: [CodeExpr],
         - ODEOptions: ODEOptions
         
-11. onSfwrConstraint: ConstraintBehaviour
-    - Warning
-    - Exception
+11. onSfwrConstraint: ConstraintBehaviour - constraint behaviour options within program.
+    - Warning: print warning (in terminal) when constraint violated.
+    - Exception: throw an exception when constraint violated
     
-12. onPhysConstraint: ConstraintBehaviour
+12. ??onPhysConstraint: ConstraintBehaviour?? what is actually a physical constraint
     - Warning
     - Exception
     
 13. comments: [Comments]
-    - CommentFunc
-    - CommentClass
-    - CommentMod
+    - CommentFunc: comments in function/method-level
+    - CommentClass: comments in class level
+    - CommentMod: comments in file/module level
     
-14. doxVerbosity: Verbosity
-    - Verbose
-    - Quiet
+14. doxVerbosity: Verbosity - Doxygen date-field visibility options.
+    - Verbose: full Doxygen documentation
+    - Quiet: brief Doxygen documentation (default in GitHub Drasil host)
     
-15. dates: Visibility
+15. dates: Visibility - Doxygen date-field visibility options.
     - Show
     - Hide
     
-16. logging: [Logging]
-    - LogFunc
-    - LogVar
-    
-17. logFile: FilePath
+16. logging: [Logging] - the kinds of log messages the generated program should print 
+    - LogFunc: log messages for function calls
+    - LogVar: log messages for variable assignments
+
+17. logFile: FilePath - the name/path of logging file
 
 18. auxFiles: [AuxFile]
-    - SampleInput FilePath 
-    - ReadME
+    - SampleInput FilePath: a sample input file compatible with the generated program. SampleInput is parameterized by a FilePath, it is a path of a file that contains the sample data which will be written to the sample input file.
+    - ReadME: geneate a ReadME.md file
 
 ## Fix-me New Chart present choices 
 <img width="800" src="https://user-images.githubusercontent.com/16947266/152574108-93b60157-1b44-4904-9b99-da3d63a2c4b2.png">
