@@ -62,7 +62,7 @@ the design decisions affect the whole program. (Note: most documentation is base
         type SpaceMatch = Space -> [CodeType]
       ```
     
-### Local
+#### Local
 the design decisions affect only a part of the program.
 
 8. impType: ImplementationType
@@ -96,7 +96,10 @@ the design decisions affect only a part of the program.
 12. ??onPhysConstraint: ConstraintBehaviour?? what is actually a physical constraint
     - Warning
     - Exception
-    
+
+#### Optional Features
+Features that can be toggled on or off
+
 13. comments: [Comments]
     - CommentFunc: comments in function/method-level
     - CommentClass: comments in class level
