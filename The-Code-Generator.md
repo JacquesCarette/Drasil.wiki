@@ -1,4 +1,4 @@
-## Start Point 
+# Start Point 
 To generate code for a project in Drasil, a user must call, in their main function, a function
 called genCode, and pass it their Choices structure and CodeSpec structure. 
 
@@ -7,37 +7,60 @@ start with genCode
 genCode :: Choices -> CodeSpec -> IO ()
 ```
 
-### Interface
+## Interface
 genCode takes Choices and CodeSpec as parameters and returns IO (). Eventually, we want to generate code, so the files get written to the user’s file system.
 
-#### Choices 
+### Choices 
 In short, Choices is global design choices/specifications, the following is a detail showing properties in Choices
 
-1. lang: [Lang]
+#### Global
+the design decisions affect the whole program. (Note: most documentation is based on Drasil Source Code documentation and Brook's thesis)
+
+1. lang: [Lang] - a decision on what language will be generated
     - Cpp
     - CSharp
     - Java
     - Python
     - Swift
+    
 2. modularity: Modularity
-    - Modular
-        - Modular Combined
-        - Modular Separated
-    - Unmodular
-3. inputStructure: Structure
-    - Unbundled
-    - Bundled
-4. constStructure: ConstantStructure
+    - Modular: decision on making generated code in different modules(controller, input, calculations, and output).
+        - Input Modular Option: how to modularize input module
+            - Combined: all input functions will be combined in one module
+            - Separated: all input functions will have their own module
+    - Unmodular - decision on making generated code in one module
+        - Input Modular Option: default to Combined
+        
+3. inputStructure: Structure - a decision on input variables structure 
+    - Unbundled: each input variable was passed to the function as its own parameter.
+        - fix-me, make sure this is right
+        - f(x)(y), f(x) return a function, and take y as a parameter.
+    - Bundled: all input variables bundled in an object.
+        - f(x, y)
+        
+4. ??constStructure: ConstantStructure??
     - Inline
-    - WithInputs
-    - Store Unbundled  (using Structure)
-    - Store Bundled (using Structure)
+    - WithInputs: all constants will be stored with the inputs
+    - Store Unbundled: all constants will be stored with the inputs, each constant variable was passed to the function as its parameter.
+    - Store Bundled: all constants will be stored with the inputs, and they bundled in an object
+    
 5. constRepr: ConstantRepr
-    - Var
-    - Const
-6. conceptMatch: ConceptMatchMap (type)
-
-7. spaceMatch: SpaceMatch (type)
+    - Var: all constants represented as regular variables.
+    - Const: use selected language's mechanism for defining constants.
+    
+6. conceptMatch: ConceptMatchMap (type): 
+    - Specifies matches between chunks and `CodeConcept`s, meaning the target language's pre-existing definition of the concept should be used instead of defining a new variable for the concept in the generated code. (directly from code)
+    - ```haskell
+        -- ConceptMatchMap is the synonym of Map UID [CodeConcept]
+        type ConceptMatchMap = Map UID [CodeConcept]
+      ```
+    
+7. spaceMatch: SpaceMatch (type): 
+    - specify which mathematical spaces should be matched to which type in the code.
+    - ```haskell
+        -- SpaceMatch is the synonym of Space -> [CodeType]
+        type SpaceMatch = Space -> [CodeType]
+      ```
     
 8. impType: ImplementationType
     - Library
