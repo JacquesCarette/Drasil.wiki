@@ -27,9 +27,9 @@ TODO: inference rules & syntax chart as done in "Practical foundations for Progr
 
 An important thing to remember is that, ultimately, Drasil is a _compiler_ on its own. Presently, Drasil and the ASTs of Drasil programs are bootstrapped in Haskell as a host language. In the future, Drasil might become a self-hosted compiler (and likely would need to be for _Drasil in Drasil_).
 
-Since Drasil is bootstrapped in Haskell, we might find ourselves (as I have) looking to advanced Haskell tools to build Drasil. This might be great, and work great, but it would pose a problem later when trying to build Drasil in Drasil.
+Since Drasil is bootstrapped in Haskell, we might find ourselves (as I have) looking to advanced Haskell tools to build Drasil. This might be great, and work great, but it would pose a problem later when trying to build Drasil in Drasil. Additionally, it would mean that we are imposing implicit restrictions on Drasil from those advanced tools.
 
-Here, we define the expression languages using an Algebraic Data Type in Haskell. In order for us to impose typing restrictions in Haskell, we may lean on Haskell's type system (e.g., leveraging GADTs), or we can roll our own type system for the expressions using .
+Here, we define the expression languages using an Algebraic Data Type in Haskell. In order for us to impose typing restrictions in Haskell, we may lean on Haskell's type system (e.g., leveraging GADTs), or we can roll our own type system for the expressions by enforcing type restrictions on expression formations at time of construction (e.g., runtime, which is the "Drasil compile-time").
 
 ### Leaning on Haskell's type system
 
@@ -70,6 +70,7 @@ funcDef3 = mkQDefinition (mkUid "funcDef3") func1 (lam (\x -> add x (int 1))) "g
 #### Pros
 * Traceability of errors: Haskell reported errors are very descriptive and easy to read, showing the specific line numbers and files that a problem occurs.
 * Readability: Types of Quantities, Definitions, etc. are displayed elegantly through the type arguments of the Haskell variables.
+* Leaning on Haskell's rich types, we can defer writing many of the type restrictions to implicit ones imposed through Haskell's type system.
 
 #### Cons
 * Named arguments in function calls do not play well statically.
@@ -105,6 +106,7 @@ varDef2 = mkQDefinition (mkUid "varDef2") var2 (not_ $ bool False) "e2"
 #### Pros
 * As rules are explicitly written, we have generally more flexibility in our type system.
   * Allows for named arguments in function calls.
+  * Low complexity in implementation.
 * This prototype can likely be implemented directly in existing Drasil infrastructure.
   * Additionally, at a glance, looks like it would work without the "upgraded" ChunkDBs. However, having Typed UID references is a large bonus, we can likely make this an aside issue bringing discussion of chunk formation into question as well.
 * Giving quantities a type/space is done normally through `QuantityDict`s.
@@ -114,6 +116,7 @@ varDef2 = mkQDefinition (mkUid "varDef2") var2 (not_ $ bool False) "e2"
 * Haskell's type system is very rich and works well for _most_ things.
 * Readability in Haskell is a bit difficult to trace.
 * Traceability of errors (due to errors only being thrown at runtime, we would need to display UIDs to be able to locate problematic areas).
+* A bit more tedious to write out explicit type restrictions on formations.
 
 #### Potential Changes
 * "error" usage might make things a bit difficult, perhaps we can switch to using more `Either Expr Error` (with `type Error = String/Text`)?
@@ -125,4 +128,6 @@ varDef2 = mkQDefinition (mkUid "varDef2") var2 (not_ $ bool False) "e2"
 
 ## Other Decisions
 
-1. Should symbol references be to specific implementations of a symbol? As of right now, we are going against this.
+1. Should symbols refer to specific implementations of a symbol, or to _just_ the symbol itself? As of right now, we are going for the latter for flexibility.
+2. The expression language has been split off into 3 different languages, each with their own purpose.<br><small>This is already documented elsewhere, I will omit it's discussion here.</small>
+3. In light of the discussion of type parameters above, we might also want to consider reverting my past change of adding "Expr"-like things as a type argument for QDefinitions, potentially replacing them with a GADT for Simple (Expr), Model (ModelExpr), and Constant (Literal). Similarly, with ModelKinds.
