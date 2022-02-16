@@ -117,6 +117,7 @@ varDef2 = mkQDefinition (mkUid "varDef2") var2 (not_ $ bool False) "e2"
 * Readability in Haskell is a bit difficult to trace.
 * Traceability of errors (due to errors only being thrown at runtime, we would need to display UIDs to be able to locate problematic areas).
 * A bit more tedious to write out explicit type restrictions on formations.
+* Since Drasil does not yet support dummy variables for function arguments, we currently rely on having global QuantityDicts for each function's arguments (but I think we can resolve/change this later).
 
 #### Potential Changes
 * "error" usage might make things a bit difficult, perhaps we can switch to using more `Either Expr Error` (with `type Error = String/Text`)?
