@@ -51,3 +51,5 @@
   * [Open Science](Open-Science)
   * [Projectile Example](Projectile-Example)
   * [Forking Drasil & Deploying to your GitHub Pages](Forking-Drasil-&-Deploying-to-your-GitHub-Pages)
+* WIP Projects
+  * [Jason: Typed Exprs](Typed-Exprs)
