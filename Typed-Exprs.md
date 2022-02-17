@@ -77,6 +77,7 @@ funcDef3 = mkQDefinition (mkUid "funcDef3") func1 (lam (\x -> add x (int 1))) "g
 * Relies heavily on "upgraded" ChunkDBs.
 * Types of the literals show up with Haskell names, instead of the preferred names (the ones used in the `Space` ADT).
 * Dictating the space/type of a quantity relies on either `Type Applications` or on `Proxy`. Either way, it relies on something that is very deep in Haskell.
+* Even with the upgraded ChunkDBs, picking all chunks of a particular type constructor is difficult. It requires us to pick each individually by a monomorphic type. For example, if we have a `Thing a b c`, and we wanted to find all `Thing`s and apply some function `f :: Thing a b c -> d` to them all, we would need to be able to resolve a monomorphic type signature of each individual `Thing`, or else Haskell won't compile. To my understanding, this error is, in part, because we don't have enough information for Haskell to properly resolve the typeclass instances of each `Thing`.
 
 ### Rolling our own type system
 
@@ -110,6 +111,7 @@ varDef2 = mkQDefinition (mkUid "varDef2") var2 (not_ $ bool False) "e2"
 * This prototype can likely be implemented directly in existing Drasil infrastructure.
   * Additionally, at a glance, looks like it would work without the "upgraded" ChunkDBs. However, having Typed UID references is a large bonus, we can likely make this an aside issue bringing discussion of chunk formation into question as well.
 * Giving quantities a type/space is done normally through `QuantityDict`s.
+* _Arguably_ does not exhibit the "notable problem" described above in the "Leaning on Haskell's type system" section because each chunk type is expected to have no type parameters.
 
 #### Cons
 * If an expression is ill-formed, and since Haskell is lazy-evaluated, we will likely only find out at some point during the runtime (Drasil's compile-time). In other words, we would not be able to leverage Haskell Language Server to statically find errors as we write expressions (though, we could write our own LSP if we really wanted it later [/largely down the road]).
