@@ -126,7 +126,7 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 #### Cons
 * If an expression is ill-formed, and since Haskell is lazy-evaluated, we will likely only find out at some point during the runtime (Drasil's compile-time). In other words, we would not be able to leverage Haskell Language Server to statically find errors as we write expressions (though, we could write our own LSP if we really wanted it later [/largely down the road]).
 * Haskell's type system is very rich and works well for _most_ things.
-* Readability in Haskell is a bit difficult to trace.
+* Readability of types is a bit more difficult to read than the other method because the other method exposes them through Haskell type signatures.
 * Traceability of errors (due to errors only being thrown at runtime, we would need to display UIDs to be able to locate problematic areas).
 * A bit more tedious to write out explicit type restrictions on formations.
 * Since Drasil does not yet support dummy variables for function arguments, we currently rely on having global QuantityDicts for each function's arguments (but I think we can resolve/change this later).
