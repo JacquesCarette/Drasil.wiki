@@ -104,7 +104,7 @@ varDef2 = mkQDefinition (mkUid "varDef2") var2 (not_ $ bool False) "e2"
 ```
 
 #### Pros
-* As rules are explicitly written, we have generally more flexibility in our type system.
+* As rules are explicitly written, we have generally more flexibility in our type system. In particular, we are not constrained by the statics of Haskell's type system.
   * Allows for named arguments in function calls.
   * Low complexity in implementation.
 * This prototype can likely be implemented directly in existing Drasil infrastructure.
