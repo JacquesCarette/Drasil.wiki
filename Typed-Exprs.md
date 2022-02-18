@@ -142,5 +142,5 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 ## Other Decisions
 
 1. Should symbols refer to specific implementations of a symbol, or to _just_ the symbol itself? As of right now, we are going for the latter for flexibility.
-2. The expression language has been split off into 3 different languages, each with their own purpose.<br><small>This is already documented elsewhere, I will omit it's discussion here.</small>
+2. The expression language has been split off into 3 different languages, each with their own purpose. <br><small>This is already documented elsewhere, I will omit its discussion here.</small>
 3. In light of the discussion of type parameters above, we might also want to consider reverting my past change of adding "Expr"-like things as a type argument for QDefinitions, potentially replacing them with a GADT for Simple (Expr), Model (ModelExpr), and Constant (Literal). Similarly, with ModelKinds.
