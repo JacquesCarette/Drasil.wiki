@@ -316,7 +316,9 @@ Here are some good checklists to start with, in rough order of preference:
 
 [DLR Software Engineering Guidelines](https://zenodo.org/record/1344612#.YdXihRPMJm8)
 
-We also have a list of more [checklists](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/wikis/Advice-and-Checklists-for-Repos-(source-of-recommended-artifacts)).
+We also have a list of more [checklists](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/wikis/Advice-and-Checklists-for-Repos-(including-a-list-of-recommended-artifacts)).
+
+The common artifacts recommended by the different software development guidelines are summarized in Table 3 of the "[Digging Deeper](https://github.com/smiths/AIMSS/blob/master/StateOfPractice/Papers/ICCS-2022-SOP_MethodologyPlusExamples/DigDeep.pdf)" paper.
 
 This project can be split into sub-projects:
 
