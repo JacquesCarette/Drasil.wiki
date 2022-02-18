@@ -36,7 +36,8 @@ native representation into a target format.
 The AST for the documentation representation should be compared to the Drasil
 representation of a document.  We could use the comparison to improve DocLang,
 or maybe even replace DocLang with Pandoc.  The readers and writers may also be
-helpful for conversion between different document formats.
+helpful for conversion between different document formats.  The [data types](https://hackage.haskell.org/package/pandoc-types-1.22.1/docs/src/Text.Pandoc.Definition.html#Pandoc) that shows up
+in pandoc overlap with some of the things we do in our printers.
 
 ## Scientific Knowledge Ontology
 
