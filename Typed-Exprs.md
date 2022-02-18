@@ -31,11 +31,12 @@ Since Drasil is bootstrapped in Haskell, we might find ourselves (as I have) loo
 
 Here, we define the expression languages using an Algebraic Data Type in Haskell. In order for us to impose typing restrictions in Haskell, we may lean on Haskell's type system (e.g., leveraging GADTs), or we can roll our own type system for the expressions by enforcing type restrictions on expression formations at time of construction (e.g., runtime, which is the "Drasil compile-time").
 
-### Leaning on Haskell's type system
+### Sol. 1: Leaning on Haskell's type system
 
 [Prototype](https://github.com/balacij/NewExprTests/tree/main)
 
 [Relevant Snippet:](https://github.com/balacij/NewExprTests/blob/202360805bf6305d717811e5d2cdb9f258141c4f/src/Lib.hs#L21-L48)
+
 ```haskell
 var1 :: QuantityDict Int
 var1 = mkQuantityDict (Proxy @Int) (mkUid "var1") "a1" "b1"
@@ -68,22 +69,25 @@ funcDef3 = mkQDefinition (mkUid "funcDef3") func1 (lam (\x -> add x (int 1))) "g
 [Prototype of notable problem: unable to automatically collect and apply a function to all things of a specific type constructor, ignoring its type arguments, due to being unable to disambiguate the type arguments](https://github.com/balacij/NewExprTests/tree/failedAttemptAtConsumingAllWithTypeConstructor)
 
 #### Pros
+
 * Traceability of errors: Haskell reported errors are very descriptive and easy to read, showing the specific line numbers and files that a problem occurs.
 * Readability: Types of Quantities, Definitions, etc. are displayed elegantly through the type arguments of the Haskell variables.
 * Leaning on Haskell's rich types, we can defer writing many of the type restrictions to implicit ones imposed through Haskell's type system.
 
 #### Cons
+
 * Named arguments in function calls do not play well statically.
 * Relies heavily on "upgraded" ChunkDBs.
 * Types of the literals show up with Haskell names, instead of the preferred names (the ones used in the `Space` ADT).
 * Dictating the space/type of a quantity relies on either `Type Applications` or on `Proxy`. Either way, it relies on something that is very deep in Haskell.
 * Even with the upgraded ChunkDBs, picking all chunks of a particular type constructor is difficult. It requires us to pick each individually by a monomorphic type. For example, if we have a `Thing a b c`, and we wanted to find all `Thing`s and apply some function `f :: Thing a b c -> d` to them all, we would need to be able to resolve a monomorphic type signature of each individual `Thing`, or else Haskell won't compile. To my understanding, this error is, in part, because we don't have enough information for Haskell to properly resolve the typeclass instances of each `Thing`.
 
-### Rolling our own type system
+### Sol. 2: Rolling our own type system
 
 [Prototype](https://github.com/balacij/NewExprTests/tree/typeCheckedInDrasil)
 
 [Relevant Snippet:](https://github.com/balacij/NewExprTests/blob/b92ad99091a266b3d5c577d69b0b3cbcbe752537/src/Lib.hs#L23-L39)
+
 ```haskell
 var1 :: QuantityDict
 var1 = mkQuantityDict S.Integer (mkUid "var1") "a1" "b1"
@@ -115,6 +119,7 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 ```
 
 #### Pros
+
 * As rules are explicitly written, we have generally more flexibility in our type system. In particular, we are not constrained by the statics of Haskell's type system.
   * Allows for named arguments in function calls.
   * Low complexity in implementation.
@@ -124,6 +129,7 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 * _Arguably_ does not exhibit the "notable problem" described above in the "Leaning on Haskell's type system" section because each chunk type is expected to have no type parameters.
 
 #### Cons
+
 * If an expression is ill-formed, and since Haskell is lazy-evaluated, we will likely only find out at some point during the runtime (Drasil's compile-time). In other words, we would not be able to leverage Haskell Language Server to statically find errors as we write expressions (though, we could write our own LSP if we really wanted it later [/largely down the road]).
 * Haskell's type system is very rich and works well for _most_ things.
 * Readability of types is a bit more difficult to read than the other method because the other method exposes them through Haskell type signatures.
@@ -132,12 +138,18 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 * Since Drasil does not yet support dummy variables for function arguments, we currently rely on having global QuantityDicts for each function's arguments (but I think we can resolve/change this later).
 
 #### Potential Changes
+
 * "error" usage might make things a bit difficult, perhaps we can switch to using more `Either Expr Error` (with `type Error = String/Text`)?
 * Add support for higher order expressions functions (doesn't look too difficult with this style!)
 * Dummy variables instead of using registered QuantityDicts for parameters
 
 #### Future
+
 * Types and type constraints might be better to be written as ideas in Drasil as well, using a Haskell stub as the runtime.
+
+### Discussion
+
+- 
 
 ## Other Decisions
 
