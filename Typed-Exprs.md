@@ -123,6 +123,7 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 * As rules are explicitly written, we have generally more flexibility in our type system. In particular, we are not constrained by the statics of Haskell's type system.
   * Allows for named arguments in function calls.
   * Low complexity in implementation.
+* Where Haskell's type system (based on simple type theory) fails to sufficiently express what we need (e.g., where we might want dependent types), this approach will allow us to naturally express and type check said situations.
 * This prototype can likely be implemented directly in existing Drasil infrastructure.
   * Additionally, at a glance, looks like it would work without the "upgraded" ChunkDBs. However, having Typed UID references is a large bonus, we can likely make this an aside issue bringing discussion of chunk formation into question as well.
 * Giving quantities a type/space is done normally through `QuantityDict`s.
@@ -134,7 +135,7 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 * Haskell's type system is very rich and works well for _most_ things.
 * Readability of types is a bit more difficult to read than the other method because the other method exposes them through Haskell type signatures.
 * Traceability of errors (due to errors only being thrown at runtime, we would need to display UIDs to be able to locate problematic areas).
-* A bit more tedious to write out explicit type restrictions on formations.
+* A bit more tedious to write out explicit type restrictions on formations; we will need to do all of the heavy lifting that the other approach does for us automatically.
 * Since Drasil does not yet support dummy variables for function arguments, we currently rely on having global QuantityDicts for each function's arguments (but I think we can resolve/change this later).
 
 #### Potential Changes
@@ -147,12 +148,13 @@ funcDef1_BAD = mkFuncDefinition (mkUid "funcDef1") func1 [func1_dummy_var] (bool
 
 * Types and type constraints might be better to be written as ideas in Drasil as well, using a Haskell stub as the runtime.
 
-### Discussion
+### Sol. Follow-up
 
-- 
+From the meeting on Feb 18th, 2022, we've decided to give Sol. 2 a go.
 
 ## Other Decisions
 
 1. Should symbols refer to specific implementations of a symbol, or to _just_ the symbol itself? As of right now, we are going for the latter for flexibility.
-2. The expression language has been split off into 3 different languages, each with their own purpose. <br><small>This is already documented elsewhere, I will omit its discussion here.</small>
+2. The expression language has been split off into 3 different languages, each with their own purpose.
+    <small>This is already documented elsewhere, I will omit its discussion here.</small>
 3. In light of the discussion of type parameters above, we might also want to consider reverting my past change of adding "Expr"-like things as a type argument for QDefinitions, potentially replacing them with a GADT for Simple (Expr), Model (ModelExpr), and Constant (Literal). Similarly, with ModelKinds.
