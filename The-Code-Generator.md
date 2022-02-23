@@ -26,27 +26,25 @@ the design decisions affect the whole program. (Note: most documentation is base
 2. modularity: Modularity
     - Modular: decision on making generated code in different modules(controller, input, calculations, and output).
         - Input Modular Option: how to modularize input module
-            - Combined: all input functions will be combined in one module
-            - Separated: all input functions will have their own module
-    - Unmodular - decision on making generated code in one module
+            - Combined: all input functions will be combined in one module/file.
+            - Separated: all input functions will have their own module/file. eg, InputConstraints.py and InputFormat.py are in their own file.
+    - Unmodular - decision on making generated code in one module/file.
         - Input Modular Option: default to Combined
         
 3. inputStructure: Structure - a decision on input variables structure 
-    - Unbundled: each input variable was passed to the function as its own parameter.
-        - fix-me, make sure this is right
-        - f(x)(y), f(x) return a function, and take y as a parameter.
-    - Bundled: all input variables bundled in an object.
-        - f(x, y)
+    - Unbundled: each input variable was directly passed to the function as its own parameter. 
+    - Bundled: all input variables stored in a separated object.
         
-4. ??constStructure: ConstantStructure??
-    - Inline
-    - WithInputs: all constants will be stored with the inputs
-    - Store Unbundled: all constants will be stored with the inputs, each constant variable was passed to the function as its parameter.
-    - Store Bundled: all constants will be stored with the inputs, and they bundled in an object
-    
+4. constStructure: ConstantStructure
+    - Inline: macro expansion on variables. All variables will be replaced by constants.
+    - WithInputs: constants are stored in variables within the input object 
+    - Store Unbundled: constants are stored in variables that were directly passed to the function as its own parameter. 
+    - Store Bundled: constants are stored in variables within a separated object
+  
 5. constRepr: ConstantRepr
     - Var: all constants represented as regular variables.
-    - Const: use selected language's mechanism for defining constants.
+    - Const: use selected language's mechanism for defining constants. eg. C# has build-in constant called `const`
+        - not all languages have build-in support on constants.
     
 6. conceptMatch: ConceptMatchMap (type): 
     - Specifies matches between chunks and `CodeConcept`s, meaning the target language's pre-existing definition of the concept should be used instead of defining a new variable for the concept in the generated code. (directly from code)
@@ -89,11 +87,11 @@ the design decisions affect only a part of the program.
         - odeSyst: [CodeExpr],
         - ODEOptions: ODEOptions
         
-11. onSfwrConstraint: ConstraintBehaviour - constraint behaviour options within program.
+11. onSfwrConstraint: ConstraintBehaviour - constraint about the idealized model, once the parameter falls out of constraint, there is no guarantee the result is valid.
     - Warning: print warning (in terminal) when constraint violated.
     - Exception: throw an exception when constraint violated
     
-12. ??onPhysConstraint: ConstraintBehaviour?? what is actually a physical constraint
+12. onPhysConstraint: ConstraintBehaviour - constraint in the physics world. eg. the mass cannot be negative
     - Warning
     - Exception
 
@@ -123,16 +121,8 @@ Features that can be toggled on or off
     - SampleInput FilePath: a sample input file compatible with the generated program. SampleInput is parameterized by a FilePath, it is a path of a file that contains the sample data which will be written to the sample input file.
     - ReadME: geneate a ReadME.md file
 
-## Fix-me New Chart present choices 
-<img width="800" src="https://user-images.githubusercontent.com/16947266/152574108-93b60157-1b44-4904-9b99-da3d63a2c4b2.png">
-
-It has **[ODELibPckg]** and **[ODEInfo]**.
-- ODELibPckg: is a definition of an external library for solving ODEs. Support
-     - SciPy Library (Python)
-     - Oslo Library (C#)
-     - Apache Commons (Java)
-     - Odeint (C++)
-- ODEInfo: contains the information about the specific ODE to solve.
+## Visulaize Choices 
+<img width="1200" src="https://user-images.githubusercontent.com/16947266/155255155-8f9694d0-49a9-444f-82c2-1cdd66f9abf4.png">
 
 #### CodeSpec
 the codeSpec is “code specification” stores the information needed by the code generator about the scientific problem being solved, in a format that is useful to the generator. 
