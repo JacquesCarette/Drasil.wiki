@@ -60,7 +60,7 @@ the design decisions affect the whole program. (Note: most documentation is base
         type SpaceMatch = Space -> [CodeType]
       ```
     
-#### Local
+#### Local (Update this once get approved)
 the design decisions affect only a part of the program.
 
 8. impType: ImplementationType
