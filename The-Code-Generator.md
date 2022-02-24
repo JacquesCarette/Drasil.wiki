@@ -25,11 +25,11 @@ the design decisions affect the whole program. (Note: most documentation is base
     
 2. modularity: Modularity
     - Modular: decision on making generated code in different modules(controller, input, calculations, and output).
-        - Input Modular Option: how to modularize input module
+        - Input Modular
             - Combined: all input functions will be combined in one module/file.
             - Separated: all input functions will have their own module/file. eg, InputConstraints.py and InputFormat.py are in their own file.
     - Unmodular - decision on making generated code in one module/file.
-        - Input Modular Option: default to Combined
+        - Input Modular: default to Combined
         
 3. inputStructure: Structure - a decision on input variables structure 
     - Unbundled: each input variable was directly passed to the function as its own parameter. 
