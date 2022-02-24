@@ -103,7 +103,7 @@ Features that can be toggled on or off
     - CommentClass: comments in class level
     - CommentMod: comments in file/module level
     
-14. doxVerbosity: Verbosity - Doxygen date-field visibility options.
+14. doxVerbosity: Verbosity - types of documentation
     - Verbose: full Doxygen documentation
     - Quiet: brief Doxygen documentation (default in GitHub Drasil host)
     
