@@ -36,7 +36,7 @@ the design decisions affect the whole program. (Note: most documentation is base
     - Bundled: all input variables stored in a separated object.
         
 4. constStructure: ConstantStructure
-    - Inline: macro expansion on variables. All variables will be replaced by their value.
+    - Inline: macro expansion on variables. All constants that are represented by variables will be replaced by their value.
     - WithInputs: constants are stored in variables within the input object 
     - Store Unbundled: constants are stored in variables that were directly passed to the function as its own parameter. 
     - Store Bundled: constants are stored in variables within a separated object
