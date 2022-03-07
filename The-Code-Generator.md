@@ -122,7 +122,7 @@ Features that can be toggled on or off
     - ReadME: geneate a ReadME.md file
 
 ## Visulaize Choices 
-<img width="1200" src="https://user-images.githubusercontent.com/16947266/155255155-8f9694d0-49a9-444f-82c2-1cdd66f9abf4.png">
+<img width="1200" src="https://user-images.githubusercontent.com/16947266/156951832-4d965584-90ec-4fae-a566-773df404b65e.png">
 
 #### CodeSpec
 the codeSpec is “code specification” stores the information needed by the code generator about the scientific problem being solved, in a format that is useful to the generator. 
