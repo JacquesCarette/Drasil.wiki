@@ -23,25 +23,25 @@ the design decisions affect the whole program. (Note: most documentation is base
     - Python
     - Swift
     
-2. modularity: Modularity
-    - Modular: decision on making generated code in different modules(controller, input, calculations, and output).
+2. modularity: Modularity - a decision on how to modularize the generated code
+    - Modular: a decision on making generated code in different modules(controller, input, calculations, and output).
         - Input Modular
             - Combined: all input functions will be combined in one module/file.
             - Separated: all input functions will have their own module/file. eg, InputConstraints.py and InputFormat.py are in their own file.
     - Unmodular - decision on making generated code in one module/file.
         - Input Modular: default to Combined
         
-3. inputStructure: Structure - a decision on input variables structure 
+3. inputStructure: Structure - a decision on input the structure of variables  
     - Unbundled: each input variable was directly passed to the function as its own parameter. 
     - Bundled: all input variables stored in a separated object.
         
-4. constStructure: ConstantStructure
+4. constStructure: ConstantStructure - a decision on the structure of constants
     - Inline: macro expansion on variables. All constants that are represented by variables will be replaced by their value.
     - WithInputs: constants are stored in variables within the input object 
     - Store Unbundled: constants are stored in variables that were directly passed to the function as its own parameter. 
     - Store Bundled: constants are stored in variables within a separated object
   
-5. constRepr: ConstantRepr
+5. constRepr: ConstantRepr - the representation of constants
     - Var: all constants represented as regular variables.
     - Const: use selected language's mechanism for defining constants. eg. C# has build-in constant called `const`
         - not all languages have build-in support on constants.
@@ -59,9 +59,6 @@ the design decisions affect the whole program. (Note: most documentation is base
         -- SpaceMatch is the synonym of Space -> [CodeType]
         type SpaceMatch = Space -> [CodeType]
       ```
-    
-#### Local (Update this once get approved)
-the design decisions affect only a part of the program.
 
 8. impType: ImplementationType
     - Library: no controller component or main function will be generated
@@ -98,20 +95,20 @@ the design decisions affect only a part of the program.
 #### Optional Features
 Features that can be toggled on or off
 
-13. comments: [Comments]
+13. comments: [Comments] - turns Doxygen comments for different code structures on or off
     - CommentFunc: comments in function/method-level
     - CommentClass: comments in class level
     - CommentMod: comments in file/module level
     
-14. doxVerbosity: Verbosity - types of documentation
+14. doxVerbosity: Verbosity - a decision on types of documentation
     - Verbose: full Doxygen documentation
     - Quiet: brief Doxygen documentation (default in GitHub Drasil host)
     
-15. dates: Visibility - Doxygen date-field visibility options.
+15. dates: Visibility - turns date field on or off in the generated module-level Doxygen comments.
     - Show
     - Hide
     
-16. logging: [Logging] - the kinds of log messages the generated program should print 
+16. logging: [Logging] - a decision on turning different kinds of log messages in the generated program (most of them about printing messages on the console)
     - LogFunc: log messages for function calls
     - LogVar: log messages for variable assignments
 
