@@ -6,7 +6,7 @@ start with genCode
 genCode :: Choices -> CodeSpec -> IO ()
 ```
 ## What is Choices? 
-In short, Choices is a data type to indicate how the generated program should be written down. They are choices a user needs to make to tell Drasil what features and style the program will be. The word "features and style" may be too broad, because there is numerous way to write a program. At least, this gives us some ideas about the role `Choices` serves. 
+In short, `Choices` is a data type to indicate how the generated program should be written down. They are choices a user needs to make to tell Drasil what features and style the program will be. The word "features and style" may be too broad, because there is numerous way to write a program. At least, this gives us some ideas about the role `Choices` serves. 
 
 Here is  the feature diagram describing the **hierarchical structure** of `Choices`
 <img width="1200" src="https://user-images.githubusercontent.com/16947266/156951832-4d965584-90ec-4fae-a566-773df404b65e.png">
