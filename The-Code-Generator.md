@@ -39,7 +39,7 @@ Here is the full detail of the `Choices` data type
       - WithInputs: constants are stored in variables within the input object 
       - Store Unbundled: constants are stored in variables that were directly passed to the function as its own parameter. 
       - Store Bundled: constants are stored in variables within a separated object
-    - constRepr: ConstantRepr - the representation of constants
+    - constRepr: the representation of constants
       - Var: all constants represented as regular variables.
       - Const: use selected language's mechanism for defining constants. For example, C# has a build-in constant called `const`, but not all languages have build-in support on constants.
 
