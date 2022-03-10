@@ -1,35 +1,28 @@
-# Start Point 
-To generate code for a project in Drasil, a user must call, in their main function, a function
-called genCode, and pass it their Choices structure and CodeSpec structure. 
+# Generate softifacts
+In the Drasil, we call `genCode` to start to generate [softifacts](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/wikis/Advice-and-Checklists-for-Repos-(including-a-list-of-recommended-artifacts)), including executable code, documentation, logging file, and other auxiliary files. The `genCode` takes two parameters `Choices` and `CodeSpec`, and output a Haskell IO type.
 
 start with genCode
 ```haskell
 genCode :: Choices -> CodeSpec -> IO ()
 ```
+## What is Choices? 
+In short, Choices is a data type to indicate how the generated program should be written down. It is choices a user needs to make to tell Drasil what features and style the program will be. The word "features and style" may be too broad, because there is numerous way to write a program. This is at least give you some ideas about the role `Choices` serves.
 
-## Interface
-genCode takes Choices and CodeSpec as parameters and returns IO (). Eventually, we want to generate code, so the files get written to the user’s file system.
-
-### Choices 
-In short, Choices is global design choices/specifications, the following is a detail showing properties in Choices
-
-#### Global
-the design decisions affect the whole program. (Note: most documentation is based on Drasil Source Code documentation and Brook's thesis)
-
-1. lang: [Lang] - a decision on what language will be generated
+Here is the detail of the `Choices` data type
+1. lang: a decision on what language will be generated.
     - Cpp
     - CSharp
     - Java
     - Python
     - Swift
     
-2. modularity: Modularity - a decision on how to modularize the generated code
-    - Modular: a decision on making generated code in different modules(controller, input, calculations, and output).
-        - Input Modular
-            - Combined: all input functions will be combined in one module/file.
-            - Separated: all input functions will have their own module/file. eg, InputConstraints.py and InputFormat.py are in their own file.
+2. Architecture
+    - modularity: a decision on how to modularize the generated code.
+      - Modular: a decision on making generated code in different modules(controller, input, calculations, and output). Currently, we only have choices for the input modular.
+        - Combined: all input functions will be combined in one module/file.
+        - Separated: all input functions will have their own module/file. eg, InputConstraints.py and InputFormat.py are in their own file.
     - Unmodular - decision on making generated code in one module/file.
-        - Input Modular: default to Combined
+        - default the input modular to Combined
         
 3. inputStructure: Structure - a decision on input the structure of variables  
     - Unbundled: each input variable was directly passed to the function as its own parameter. 
