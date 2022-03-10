@@ -19,7 +19,7 @@ Here is the full detail of the `Choices` data type
     - Python
     - Swift
     
-2. Architecture
+2. Architecture: the architecture of a program
     - modularity: a decision on how to modularize the generated code.
       - Modular: a decision on making generated code in different modules(controller, input, calculations, and output). Currently, we only have choices for the input modular.
         - Combined: all input functions will be combined in one module/file.
