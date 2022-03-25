@@ -5,6 +5,7 @@ To see a more in-depth list of all documents about Drasil, visit the [`Presentat
 - A manual version of one of the examples used in Drasil (SWHS): [Manual Case Study for a Solar Water Heating System](https://github.com/smiths/swhs)
 - Manual versions for some of the other examples within Drasil: [Manual Case Studies of Documentation for Scientific Computing Software](https://github.com/smiths/caseStudies)
 - Well-Understood: [submission: When Capturing Knowledge Improves Productivity](https://github.com/JacquesCarette/Drasil/blob/master/Papers/WellUnderstood/wu.pdf)
+- [Beyond Software Carpentry](https://gitlab.cas.mcmaster.ca/smiths/pub/-/blob/master/Smith2018.pdf)
 
 And other interesting papers:
 - [Drasil: A Framework for Scientific Knowledge Capture and Artifact Generation](https://github.com/JacquesCarette/Drasil/blob/master/Presentations/SE-CSE_SE-CoDeSE2017/SzymczakEtAl2017.pdf)
