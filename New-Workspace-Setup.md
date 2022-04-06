@@ -209,6 +209,10 @@ Despite most of these above being "optional", if you have a powerful computer, i
 #### Haskell Support
 VSCode with the Haskell Language Server plugin creates a very smooth and powerful IDE for Haskell developers. However, the Haskell Language Server is still fairly new and under heavy development, so there will likely be issues that arise while using it. As Drasil is split into multiple packages (each `drasil-*` is a package), we end up with a multi-root software suite. Unfortunately, we are not able to use HLS efficiently under our multi-root software suite, resulting in an instance of HLS opening for each package. This also results in the lack of updates of cross package changes until we re-open HLS/VSCode. For example, if we update a component of `drasil-lang`, using an HLS tool in any of the packages that rely on `drasil-lang` will not "see" the changes you had already made to `drasil-lang`. This often makes refactoring large things across packages a bit difficult due to the HLS plugin showing you false errors. To resolve this issue, you may either restart your HLS plugin, or restart VSCode entirely.
 
+##### Troubleshooting Haskell Support
+
+You may find that the Haskell extension breaks at times (typically occurs when an update happens, and a file gets corrupted/outdated). The first resolution you should take is to completely clear your `.stack-work` (e.g., in the `code` folder, delete the `.stack-work` folder), and re-compile the entire project and re-open VSCode. If issues persist, it may also be helpful to delete your global Stack cache (on Linux, `~/.stack/`), and continue with another re-compilation of the entire project. If the issue still occurs, you may need to refer to the issue tracker of `haskell-language-server`, or `vscode-haskell`.
+
 ## Using the terminal/PowerShell/Cygwin/Git Bash in VSCode
 With VSCode open, please press `` CTRL+SHIFT+` `` (or alternatively, press `Terminal > New Terminal`). It will open up a terminal window in the bottom of your screen.
 
@@ -217,24 +221,24 @@ If you prefer to use a different shell (e.g., Cygwin or Git Bash instead of Powe
 
 ### General helpful VSCode shortcuts
 
-| Keybinding                         | Description                                         |
-|------------------------------------|-----------------------------------------------------|
-| `` CTRL+SHIFT+P ``                 | Show the command palette                            |
-| `` CTRL+K CTRL+T ``                | Show the lists of themes                            |
-| `` CTRL+T ``                       | Finding a class, function, or variable in all files |
-| `` CTRL+SHIFT+<Any arrow> ``       | Selects text by words in the direction given        |
-| `` CTRL+F ``                       | Open search bar                                     |
-| `` CTRL+L ``                       | Select the current line in the cursor.              |
-| `` CTRL+R ``                       | Reload window                                       |
-| `` CTRL+` ``                       | Toggle the terminal window                          |
-| `` CTRL+SHIFT+` ``                 | Create a new terminal instance                      |
-| `` CTRL+P ``                       | Find a specific file in your current folder         |
-| `` CTRL+K CTRL+Z ``                | Comment a block of code                             |
-| `` CTRL+K CTRL+U ``                | Uncomment a block of code                           |
-| `` CTRL+, ``                       | Go to user settings                                 |
-| `` CTRL+SHIFT+ENTER ``             | Replace All                                         |
-| `` ALT+ENTER ``                    | Select all occurrences of Find match                |
-| `` CTRL+F2 ``                      | Select all occurrences of a word                    |
+| Keybinding                   | Description                                         |
+| ---------------------------- | --------------------------------------------------- |
+| `` CTRL+SHIFT+P ``           | Show the command palette                            |
+| `` CTRL+K CTRL+T ``          | Show the lists of themes                            |
+| `` CTRL+T ``                 | Finding a class, function, or variable in all files |
+| `` CTRL+SHIFT+<Any arrow> `` | Selects text by words in the direction given        |
+| `` CTRL+F ``                 | Open search bar                                     |
+| `` CTRL+L ``                 | Select the current line in the cursor.              |
+| `` CTRL+R ``                 | Reload window                                       |
+| `` CTRL+` ``                 | Toggle the terminal window                          |
+| `` CTRL+SHIFT+` ``           | Create a new terminal instance                      |
+| `` CTRL+P ``                 | Find a specific file in your current folder         |
+| `` CTRL+K CTRL+Z ``          | Comment a block of code                             |
+| `` CTRL+K CTRL+U ``          | Uncomment a block of code                           |
+| `` CTRL+, ``                 | Go to user settings                                 |
+| `` CTRL+SHIFT+ENTER ``       | Replace All                                         |
+| `` ALT+ENTER ``              | Select all occurrences of Find match                |
+| `` CTRL+F2 ``                | Select all occurrences of a word                    |
 
  
 
