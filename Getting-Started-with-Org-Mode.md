@@ -14,6 +14,8 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Footnotes in Org Mode](https://orgmode.org/manual/Creating-Footnotes.html)
 
+[Org Mode With Babel to Include Code Blocks](https://orgmode.org/worg/org-contrib/babel/intro.html)
+
 ## Projectile example
 
 ## Notes
