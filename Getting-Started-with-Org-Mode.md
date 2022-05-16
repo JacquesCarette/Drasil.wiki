@@ -23,3 +23,4 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 - I've had good success using [GNU Emacs](https://www.gnu.org/software/emacs/) on my Mac.  The configuration files in this case is: `~/.emacs.d/init.el`.
 - Emacs is sensitive to file extensions, so make sure that the name of your document ends in `.org.`  Alternatively, to make Emacs understand that this is an Org document, add the following to the top of your document: `MY PROJECT -*- mode: org -*-`.
 - Footnotes are ended by two consecutive empty lines.
+- The shell for a GUI application on a Mac in non-interactive mode may have different environment variables from the interactive shell.  You may need to set the environment variables again for the non-interactive shell.
