@@ -51,5 +51,6 @@
   * [Open Science](Open-Science)
   * [Projectile Example](Projectile-Example)
   * [Forking Drasil & Deploying to your GitHub Pages](Forking-Drasil-&-Deploying-to-your-GitHub-Pages)
+  * [Getting Started with Org Mode](Getting Started with Org Mode)
 * WIP Projects
   * [Jason: Typed Exprs](Typed-Exprs)
