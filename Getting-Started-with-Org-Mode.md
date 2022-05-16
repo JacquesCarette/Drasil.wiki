@@ -8,6 +8,8 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Org Mode Cheat Sheet](https://devhints.io/org-mode)
 
+[Emacs Cheat Sheet](https://www.gnu.org/software/emacs/refcards/pdf/refcard.pdf)
+
 [Images in LaTeX export](https://orgmode.org/manual/Images-in-LaTeX-export.html)
 
 [Footnotes in Org Mode](https://orgmode.org/manual/Creating-Footnotes.html)
