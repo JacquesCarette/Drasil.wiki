@@ -6,6 +6,8 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Use Emacs Org mode to easily create LaTeX documents](https://github.com/JacquesCarette/Drasil/wiki/Getting-Started-with-Org-Mode/_edit)
 
+[Org Mode Cheat Sheet](https://devhints.io/org-mode)
+
 ## Projectile example
 
 ## Notes
