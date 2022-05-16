@@ -8,9 +8,14 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Org Mode Cheat Sheet](https://devhints.io/org-mode)
 
+[Images in LaTeX export](https://orgmode.org/manual/Images-in-LaTeX-export.html)
+
+[Footnotes in Org Mode](https://orgmode.org/manual/Creating-Footnotes.html)
+
 ## Projectile example
 
 ## Notes
 
 - I've had good success using [GNU Emacs](https://www.gnu.org/software/emacs/) on my Mac.  The configuration files in this case is: `~/.emacs.d/init.el`.
 - Emacs is sensitive to file extensions, so make sure that the name of your document ends in `.org.`  Alternatively, to make Emacs understand that this is an Org document, add the following to the top of your document: `MY PROJECT -*- mode: org -*-`.
+- Footnotes are ended by two consecutive empty lines.
