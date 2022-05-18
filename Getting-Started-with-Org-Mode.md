@@ -1,6 +1,6 @@
 # Org Mode
 
-Given that we may expand Drasil in the future so that it can generate org mode files for emaccs, we will paste some relevant "getting started" links and information here.  With org mode we can write our documentation using a "markdown notation like" notation and we can mix the documentation with code as a literate document.  The org mode document (mixing documentation and code) can be exported to multiple formats, including html and LaTeX.
+Given that we may expand Drasil in the future so that it can generate org mode files for emaccs, we will paste some relevant "getting started" links and information here.  With org mode we can write our documentation using a "markdown notation like" notation and we can mix the documentation with code as a literate document.  The org mode document (mixing documentation and code) can be exported to multiple formats, including html, LaTeX and code.
 
 [Org Mode Beginning At the Basics](https://orgmode.org/worg/org-tutorials/org4beginners.html)
 
