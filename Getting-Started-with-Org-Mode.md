@@ -16,6 +16,8 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Org Mode With Babel to Include Code Blocks](https://orgmode.org/worg/org-contrib/babel/intro.html)
 
+[Literate Programming with Org Mode](http://howardism.org/Technical/Emacs/literate-programming-tutorial.html)
+
 ## Projectile example
 
 ## Notes
