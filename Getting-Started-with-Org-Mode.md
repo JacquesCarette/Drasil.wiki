@@ -20,6 +20,8 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 ## Projectile example
 
+The Jupyter notebook version has been converted into an [org mode version](https://github.com/smiths/caseStudies/blob/master/CaseStudies/projectile/projectileLesson/orgModeVersion/projMotLesson.org).
+
 ## Notes
 
 - I've had good success using [GNU Emacs](https://www.gnu.org/software/emacs/) on my Mac.  The configuration files in this case is: `~/.emacs.d/init.el`.
