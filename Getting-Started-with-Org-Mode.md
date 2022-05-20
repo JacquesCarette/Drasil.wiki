@@ -43,6 +43,7 @@ To learn org mode, and to provide an illustrative example, the [Jupyter Notebook
 - tools exist to support exporting to html, but don't feel as well supported as emacs org mode
 - both Knuth style tools and org mode allow for true literate programming where the code blocks are documented in the order that is best for the human reader, not for the machine.
 - code blocks can be refined via a step-wise refinement (code blocks can be set so that they are not evaluated, and not part of the tangle process)
+- because org mode is not a LaTeX document, it could be awkward to incorporate the LaTeX code needed for some specialized LaTeX tasks
 - Given the large developer community for emacs, org mode, and babel, I cannot see a compelling reason to use one of the less-supported and less versatile tools
 
 ## Thoughts on org mode compared to Drasil
