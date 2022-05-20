@@ -8,6 +8,11 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Emacs Cheat Sheet](https://www.gnu.org/software/emacs/refcards/pdf/refcard.pdf)
 
+[Musas: A Life Configuring Emacs](https://alhassy.github.io/emacs.d/)
+
+[Elisp Cheat Sheet](https://github.com/alhassy/ElispCheatSheet/blob/master/CheatSheet.pdf)
+
+
 ## Org Mode links
 
 [Org Mode Beginning At the Basics](https://orgmode.org/worg/org-tutorials/org4beginners.html)
