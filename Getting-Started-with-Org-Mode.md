@@ -2,13 +2,19 @@
 
 Given that we may expand Drasil in the future so that it can generate org mode files for emaccs, we will paste some relevant "getting started" links and information here.  With org mode we can write our documentation using a "markdown notation like" notation and we can mix the documentation with code as a literate document.  The org mode document (mixing documentation and code) can be exported to multiple formats, including html, LaTeX and code.
 
-[Org Mode Beginning At the Basics](https://orgmode.org/worg/org-tutorials/org4beginners.html)
+## Emacs links
 
-[Use Emacs Org mode to easily create LaTeX documents](https://github.com/JacquesCarette/Drasil/wiki/Getting-Started-with-Org-Mode/_edit)
-
-[Org Mode Cheat Sheet](https://devhints.io/org-mode)
+[Getting Started with Emacs](https://lucidmanager.org/productivity/getting-started-with-emacs/)
 
 [Emacs Cheat Sheet](https://www.gnu.org/software/emacs/refcards/pdf/refcard.pdf)
+
+## Org Mode links
+
+[Org Mode Beginning At the Basics](https://orgmode.org/worg/org-tutorials/org4beginners.html)
+
+[Literate Programming with Org Mode](http://howardism.org/Technical/Emacs/literate-programming-tutorial.html)
+
+[Use Emacs Org mode to easily create LaTeX documents](https://github.com/JacquesCarette/Drasil/wiki/Getting-Started-with-Org-Mode/_edit)
 
 [Images in LaTeX export](https://orgmode.org/manual/Images-in-LaTeX-export.html)
 
@@ -16,7 +22,7 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 [Org Mode With Babel to Include Code Blocks](https://orgmode.org/worg/org-contrib/babel/intro.html)
 
-[Literate Programming with Org Mode](http://howardism.org/Technical/Emacs/literate-programming-tutorial.html)
+[Org Mode Cheat Sheet](https://devhints.io/org-mode)
 
 ## Projectile example
 
