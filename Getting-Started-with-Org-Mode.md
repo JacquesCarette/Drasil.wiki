@@ -20,11 +20,43 @@ Given that we may expand Drasil in the future so that it can generate org mode f
 
 ## Projectile example
 
-The Jupyter notebook version has been converted into an [org mode version](https://github.com/smiths/caseStudies/blob/master/CaseStudies/projectile/projectileLesson/orgModeVersion/projMotLesson.org).
+To learn org mode, and to provide an illustrative example, the [Jupyter Notebook version](https://github.com/smiths/caseStudies/blob/master/CaseStudies/projectile/projectileLesson/ProjectileLesson.ipynb) of the projectile motion lesson has been converted into an [org mode version](https://github.com/smiths/caseStudies/blob/master/CaseStudies/projectile/projectileLesson/orgModeVersion/projMotLesson.org).
 
-## Notes
+## Technical Notes
 
 - I've had good success using [GNU Emacs](https://www.gnu.org/software/emacs/) on my Mac.  The configuration files in this case is: `~/.emacs.d/init.el`.
 - Emacs is sensitive to file extensions, so make sure that the name of your document ends in `.org.`  Alternatively, to make Emacs understand that this is an Org document, add the following to the top of your document: `MY PROJECT -*- mode: org -*-`.
 - Footnotes are ended by two consecutive empty lines.
 - The shell for a GUI application on a Mac in non-interactive mode may have different environment variables from the interactive shell.  You may need to set the environment variables again for the non-interactive shell.
+
+## Thoughts on org mode compared to Jupyter lab
+- org mode supports multiple languages easily, while Jupyter requires extensions.
+- org mode worked naturally with LaTeX, including equations, cross-references, figure captions and footnotes.  Jupyter requires more work and feels more fragile.
+- org mode allows for any LaTeX code to be added verbatim.
+- Jupyter can export LaTeX, pdf, html, text, but the quality (in my experience) was better with org mode.
+- tangle feels like an afterthought for Jupyter
+- org mode allows blocks to be introduced in the order best for a human reader, while Jupyter puts code in the order needed by the machine.
+- emacs is harder to work with than Jupyter - emacs is rewarding, but it is also requires a significant commitment to learn
+
+## Thoughts on org mode compared to "traditional" weave and tangle (Knuth)
+- tools exist to support multiple languages, as extensions to Knuth's work, but multiple languages feels more natural for emacs
+- tools exist to support exporting to html, but don't feel as well supported as emacs org mode
+- both Knuth style tools and org mode allow for true literate programming where the code blocks are documented in the order that is best for the human reader, not for the machine.
+- code blocks can be refined via a step-wise refinement (code blocks can be set so that they are not evaluated, and not part of the tangle process)
+- Given the large developer community for emacs, org mode, and babel, I cannot see a compelling reason to use one of the less-supported and less versatile tools
+
+## Thoughts on org mode compared to Drasil
+- org mode does not seem to scale well to large programs
+ - the org mode author needs to impose the structure
+ - the same information will be repeated in many places
+- Drasil could generate org mode files (and Jupyter notebooks)
+- Drasil has an implied structure from the existing knowledge and recipes, not every project needs to invent its own structure
+- In literate programs the same equation is written in tex and in code.  In Drasil, the equation is only written once.
+
+## Final thoughts
+- Jupyter notebooks and org mode documents seem well suited to presenting the use of high-level functions, functions that are close to the domain knowledge.  In these cases the code and the theory can be interspersed without the details of the code getting in the way.  Example uses include
+  - lessons
+  - user manuals
+- as good as org mode is, it has not caught on in a significant way, likely because emacs is such a big commitment
+- as valuable as literature programming is for reproducible research, it hasn't caught on in a significant way, maybe because the tools are too much work?  (repeating knowledge in code and in documentation is a definite drawback)
+- the current projectile example is written in Jupyter and org mode - what if something has to change?  The change will have to be made manually in both documents.  If Drasil generated Jupyter and org mode, the change would have to be made in one spot
