@@ -48,10 +48,11 @@ To learn org mode, and to provide an illustrative example, the [Jupyter Notebook
 ## Thoughts on org mode compared to Drasil
 - org mode does not seem to scale well to large programs
  - the org mode author needs to impose the structure
- - the same information will be repeated in many places
+ - the same information might be repeated in many places
 - Drasil could generate org mode files (and Jupyter notebooks)
 - Drasil has an implied structure from the existing knowledge and recipes, not every project needs to invent its own structure
 - In literate programs the same equation is written in tex and in code.  In Drasil, the equation is only written once.
+- although org mode will allow documentation of requirements, design, and test cases, the focus is usually on documenting the code.  Drasil allows for a natural separation into the various artifacts of interest
 
 ## Final thoughts
 - Jupyter notebooks and org mode documents seem well suited to presenting the use of high-level functions, functions that are close to the domain knowledge.  In these cases the code and the theory can be interspersed without the details of the code getting in the way.  Example uses include
