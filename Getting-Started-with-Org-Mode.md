@@ -66,6 +66,7 @@ To learn org mode, and to provide an illustrative example, the [Jupyter Notebook
 - In literate programs the same equation is written in tex and in code.  In Drasil, the equation is only written once.
 - although org mode will allow documentation of requirements, design, and test cases, the focus is usually on documenting the code.  Drasil allows for a natural separation into the various artifacts of interest
 - our Drasil generated web-pages do not have equation numbers or links, unlike the org mode generated pages.  I'm not sure if our web-pages do not have numbers because we chose not to have them, or because we couldn't get it to work.
+- org mode is just manipulating text - it does not know what the text means, other than simple document information, like section, list, bold, etc.  Drasil, on the other hand, knows what much of the text means.  For instance, Drasil knows the meaning of equations, definitions, symbols, etc.  With the extra information, Drasil is able to generate much more meaningful documents.
 
 ## Final thoughts
 - Jupyter notebooks and org mode documents seem well suited to presenting the use of high-level functions, functions that are close to the domain knowledge.  In these cases the code and the theory can be interspersed without the details of the code getting in the way.  Example uses include
