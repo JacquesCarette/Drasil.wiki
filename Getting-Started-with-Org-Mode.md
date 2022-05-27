@@ -74,4 +74,5 @@ To learn org mode, and to provide an illustrative example, the [Jupyter Notebook
   - user manuals
 - as good as org mode is, it has not caught on in a significant way, likely because emacs is such a big commitment
 - as valuable as literature programming is for reproducible research, it hasn't caught on in a significant way, maybe because the tools are too much work?  (repeating knowledge in code and in documentation is a definite drawback)
+- literate programming is not well suited to change.  If a design needs significant changes, they can be difficult to make because of the intermixing of documentation and code.  Literate programming is better for a stable design.
 - the current projectile example is written in Jupyter and org mode - what if something has to change?  The change will have to be made manually in both documents.  If Drasil generated Jupyter and org mode, the change would have to be made in one spot
