@@ -800,12 +800,12 @@ si = SI {
 1. Please refer to `NoPCM` or `GlassBR` to generate code for your project from Drasil.
 2. The `NoPCM` example can be referred to, if your project requires an ODE, otherwise, you can refer to the `GlassBR` example.
 3. Before you generate your code, ensure your `SystemInformation` structure is correct, particularly the inputs, outputs, relations, and constraints should be filled in and correct.
-4. The Drasil code generator requires that you set design variabilities for your code. An overview of design variabilities can be found in Chapter 6 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542).
+4. The Drasil code generator requires that you set design variabilities for your code. An overview of design variabilities can be found in Chapter 8 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542).
 
 ## Modify `Main.hs`
 1. Navigate to `code/drasil-example/yourProjectName`. Then, mirror the `Main.hs` file from either `GlassBR` or `NoPCM`. Also create a new `Choices.hs` file and mirror that from `GlassBR` or `NoPCM`. The new `Choices.hs` file will let you augment your generated code depending on the choices you make.
 2. Copy the content of the `Main.hs` file and paste in your `Main.hs` project file. Keep in mind there are some elements in the file that you already have in you your `Main.hs` file, so carefully delete duplicated or unwanted texts and modify the other content to suit your project.
-3. Begin by modifying your design choices: see Chapter 6 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542) for more information.
+3. Begin by modifying your design choices: see Chapter 8 of this [document](https://macsphere.mcmaster.ca/handle/11375/25542) for more information.
 4. Update your import list as required in `Choices.hs`:
 ```Haskell
 import Language.Drasil.Code (Choices(..), CodeSpec, codeSpec, Comments(..),
