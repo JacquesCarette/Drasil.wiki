@@ -326,3 +326,7 @@ This project can be split into sub-projects:
 - grade Drasil output
 - analyze/prioritize each of the above; priority should weight both ease of implementation and ‘impact’
 - create tasks to fix the highest priority items
+
+## Develop a Strategy for Working with Shared External Libraries
+
+Drasil currently uses external libraries, like scipy, for their ODE solvers.  As Drasil development continues we'll be adding more external libraries.  Currently we keep copies of the external libraries we are using as part of our repo.  This isn't practical in the long-term, given the amount of space the libraries will consume.  The current approach is made even worse because the copies of external libraries aren't currently shared between examples.  We have sorted out that problem with symbolic links (#2980), but this is not an elegant solution.  The question remains on how we should handle dependencies.  Should we use a package manager (like nix, homebrew (for Macs), etc)?  Should we just generate instructions for the user and let them install the dependencies?  Should we generate files for the common `.configure`, `make build`, `make install` chain of commands? 
