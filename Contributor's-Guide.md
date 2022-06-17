@@ -6,6 +6,8 @@ We're looking to expand this page to be a useful guide for all contributors. If 
 If you are new to GitHub, a summer student, or want more in-depth instructions, please read the [articles](#in-depth-guide-to-drasil) listed below in addition to the contributor's guide.
 
 ## Table of Contents
+- [Introduction](#introduction)
+  - [Table of Contents](#table-of-contents)
 - [Contributor's Guide](#contributors-guide)
   - [Getting Started](#getting-started)
   - [Setting Up Your Workspace](#setting-up-your-workspace)
@@ -15,13 +17,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
   - [Editing this Wiki](#editing-this-wiki)
   - [Important Notes (Windows Users read this!)](#important-notes-windows-users-read-this)
 - [In-Depth Guide to Drasil](#in-depth-guide-to-drasil)
-  - [Learn About Git and GitHub](Git2Know)
-  - [Compiling Drasil](Makefile)
-  - [Desired Workflow](Workflow)
-  - [Issues/Errors and Debugging](Debugging-in-Drasil)
-  - [Workspace Setup](New-Workspace-Setup)
-  - [Drasil Papers and Documents](Drasil-Papers-and-Documents)
-    - A Wiki page with a list of texts and conceptual information related to the background of the Drasil framework.
+- [Note to Future Summer Research Students](#note-to-future-summer-research-students)
 
 # Contributor's Guide
 
@@ -58,8 +54,14 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
       indent level 1
         indent level 2
     ```
-- Use camel case for naming. Ex: `someFunctionFoo`
-- Make names meaningful. Ex: `htTransCladFuel` as opposed to `hG`
+- Regarding variable names:
+  - Use camel case. Ex: `someFunctionFoo`
+  - Make them meaningful. Ex: `htTransCladFuel` as opposed to `hG`
+  - If you find that structure in naming variables (e.g., numbering, systematic
+    concatenation, related naming, etc.), there might be missing
+    connections/chunks we can make between the related variables. In this case,
+    it may be beneficial to file an issue discussing your findings, and asking
+    if anything can be done to remedy it.
 - One blank line between top-level definitions. No blank lines between type signatures and function definitions. Please don't add too many blank lines, 1 to 2 are enough!
 - Surround binary operators with a single space on either side. Ex: `x ^. term`
 - Do not break operations across lines, unless they are sentence combinators (`:+:`, `+:+`, `(sC)`, etc.). Ex: 
@@ -68,7 +70,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
       S "is the"
       ...
     ```
-- Try to not make 'long' lines (i.e. lines should not be more than 80 characters wide)
+- Try to not make 'long' lines (i.e., lines should not be more than 80 characters wide)
 - Bumping up version numbers in the `package.yaml` files:
     - The version number should be bumped up only by +0.0.1 in most circumstances.
     - It should be bumped up whenever a major change is (or multiple minor changes are) made to interfaces, such as any change to `Language/Drasil.hs`, or a change to the signature of any function that is exported there.
