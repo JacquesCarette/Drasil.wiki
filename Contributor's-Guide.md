@@ -61,7 +61,7 @@ If you are new to GitHub, a summer student, or want more in-depth instructions, 
     concatenation, related naming, etc.), there might be missing
     connections/chunks we can make between the related variables. In this case,
     it may be beneficial to file an issue discussing your findings, and asking
-    if anything can be done to remedy it.
+    if anything can be done to remedy it. See [Issue 1848](https://github.com/JacquesCarette/Drasil/issues/1848) for an example ticket and relevant discussion.
 - One blank line between top-level definitions. No blank lines between type signatures and function definitions. Please don't add too many blank lines, 1 to 2 are enough!
 - Surround binary operators with a single space on either side. Ex: `x ^. term`
 - Do not break operations across lines, unless they are sentence combinators (`:+:`, `+:+`, `(sC)`, etc.). Ex: 
