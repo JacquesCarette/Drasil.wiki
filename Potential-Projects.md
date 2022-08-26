@@ -330,3 +330,11 @@ This project can be split into sub-projects:
 ## Develop a Strategy for Working with Shared External Libraries
 
 Drasil currently uses external libraries, like scipy, for their ODE solvers.  As Drasil development continues we'll be adding more external libraries.  Currently we keep copies of the external libraries we are using as part of our repo.  This isn't practical in the long-term, given the amount of space the libraries will consume.  The current approach is made even worse because the copies of external libraries aren't currently shared between examples.  We have sorted out that problem with symbolic links (#2980), but this is not an elegant solution.  The question remains on how we should handle dependencies.  Should we use a package manager (like nix, homebrew (for Macs), etc)?  Should we just generate instructions for the user and let them install the dependencies?  Should we generate files for the common `.configure`, `make build`, `make install` chain of commands? 
+
+## Improve Automation of Formatting Long Equations in LaTeX Generated pdfs
+
+In the Drasil generated LaTeX code long equations can run off the edge of the page.  For instance, the equation is cut off in the [double pendulum example for IM:calOfAngularAcceleration1](https://jacquescarette.github.io/Drasil/examples/dblpendulum/SRS/srs/DblPendulum_SRS.pdf)):
+
+![LongEquation](https://user-images.githubusercontent.com/1422000/186962397-7ae7ac6f-69fe-4c9c-b450-20f8053c209f.png)
+
+Ideally we would like to generate code that is automatically formatted to fit on the page.  As discussed in #718, full automation is likely too difficult with the information Drasil currently has access to.  Drasil would need to know more, like the page width, font size etc.  Rather than full automation, we can aim for providing the user with access to options that more aggressively break equations across lines.  This topic, and some ideas for how to split equations across lines are discussed in #718.
