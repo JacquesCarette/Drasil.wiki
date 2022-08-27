@@ -338,3 +338,7 @@ In the Drasil generated LaTeX code long equations can run off the edge of the pa
 ![LongEquation](https://user-images.githubusercontent.com/1422000/186962397-7ae7ac6f-69fe-4c9c-b450-20f8053c209f.png)
 
 Ideally we would like to generate code that is automatically formatted to fit on the page.  As discussed in #718, full automation is likely too difficult with the information Drasil currently has access to.  Drasil would need to know more, like the page width, font size etc.  Rather than full automation, we can aim for providing the user with access to options that more aggressively break equations across lines.  This topic, and some ideas for how to split equations across lines are discussed in #718.
+
+## Generate Graphs in Drasil
+
+Drasil could be taught generate graphs (bar charts, line charts, scatter plots etc) from available data.  The data could be entered into Drasil directly, or it could be an output of calculations.  To do this we would need to understand the vocabulary of graphs.  A starting point could be the prior work on [infographics](https://modeling-languages.com/model-driven-production-of-data-centric-infographics/).
