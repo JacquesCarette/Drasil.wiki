@@ -342,3 +342,11 @@ Ideally we would like to generate code that is automatically formatted to fit on
 ## Generate Graphs in Drasil
 
 Drasil could be taught generate graphs (bar charts, line charts, scatter plots etc) from available data.  The data could be entered into Drasil directly, or it could be an output of calculations.  To do this we would need to understand the vocabulary of graphs.  A starting point could be the prior work on [infographics](https://modeling-languages.com/model-driven-production-of-data-centric-infographics/).
+
+## Visualizing our Case Studies
+
+As with any scientific problem, visualizing is always helpful, intriguing, and encouraging to those pursuing science. For our case studies that produce code, we've already gone through the work of understanding how the calculation works. As an alternative "view" of our body of knowledge gathered to generate "solving code", we can similarly generate web apps that simulate the same problems using visual information. In particular, generating graphs and diagrams can be helpful in understanding how abstract theories work and how they concretely appear.
+
+For example, [myPhysicsLab](https://www.myphysicslab.com/) and [JavaLab](https://javalab.org/en/) are both web projects with similar objectives to this idea: simulating physics experiments.
+
+As [Elm](https://elm-lang.org/) is a functional language, similar to Haskell, and follows a specific [Model-View-Update](https://guide.elm-lang.org/architecture/) architecture, we should be able to create a "model" that contains the notable symbols we have in our case studies, a "view" that displays the options for the simulations and the simulation according to our "model", and an "update" module that updates the "model" according to changes in the options (and over time). The "update" and "model" components should largely be based on our existing "code" generation.
