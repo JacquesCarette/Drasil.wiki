@@ -123,6 +123,9 @@ Run the [Stack installer](https://get.haskellstack.org/stable/windows-x86_64-ins
 ##### Confirm Installation
 To confirm you've successfully installed stack, press the four-flagged Windows key, search for ```Git Bash```, and click the Git Bash application that shows up. A blue/black window should pop up. Finally, to confirm that "stack" has been successfully installed, type in ```stack --help``` into the terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
 
+##### Windows Security
+After installing/running Stack, you might notice that Windows Security blocks or even deletes the **stack.exe** executable. If this happens, add an exclusion to Windows Security by going to **Start > Settings > Update & Security > Windows Security > Virus & threat protection > Manage settings** (under **Virus & threat protection settings**) **> Add or remove exclusions** (under **Exclusions**), then selecting the **bin/** folder with your **stack.exe** file. If Windows Security deletes the executable, simply reinstall it. (This issue was encountered in Windows 10).
+
 #### Mac
 For Mac users, open up your terminal (Apple logo + Space, then search "Terminal"), and run:
 ```
