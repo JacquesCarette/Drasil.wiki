@@ -356,9 +356,9 @@ Moved here from Issue [#1182](https://github.com/JacquesCarette/Drasil/issues/11
 
 Currently, Drasil has a home-growm 'units' handling module. This project would investigate if we can switch to a third-party solution.
 
-The package can be found [here](https://github.com/bjornbm/dimensional).
+A potential third-party package can be found [here](https://github.com/bjornbm/dimensional).
 
-* Does the package have a notion of expr? If so, investigate to see compatibility. 
+* Does the package have a notion of Expr? If so, investigate to see compatibility. 
 * Investigate how to interface package
 * Add interface
 
