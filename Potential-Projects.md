@@ -352,7 +352,7 @@ For example, [myPhysicsLab](https://www.myphysicslab.com/) and [JavaLab](https:/
 [Elm](https://elm-lang.org/) is a functional language, similar to Haskell, and follows a specific [Model-View-Update](https://guide.elm-lang.org/architecture/) architecture, and a potential target language for our simulation software artifacts. Regarding the MVU architecture, we should be able to create a "model" that contains the notable symbols we have in our case studies, a "view" that displays the options for the simulations and the simulation according to our "model", and an "update" module that updates the "model" according to changes in the options (and over time). The "update" and "model" components should largely be based on our existing "code" generation. Elm does not necessarily need to be our target language for simulation software, but it is a user-friendly and commonly used language.
 
 ## Investigate / Add Hackage Dimensional Package
-Moved here from Issue #1182. 
+Moved here from Issue [#1182](https://github.com/JacquesCarette/Drasil/issues/1182). 
 
 Currently, Drasil has a home-growm 'units' handling module. This project would investigate if we can switch to a third-party solution.
 
