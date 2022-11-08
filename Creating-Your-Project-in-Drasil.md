@@ -78,6 +78,8 @@ structure (`ChunkDB`).
 
 # Creating Your Project in Drasil
 
+**Note: The instructions of this tutorial were last updated for commit #b555167ce688040b766742b03442fbf7af750087 (29 Oct 2022).**
+
 After all installation tasks and forking is completed and you are able to run existing example projects in Drasil, you are ready to create your own. You can use [Visual Studio Code](https://code.visualstudio.com/), [Sublime](https://www.sublimetext.com/) or any other editor that you are familiar with.
 - VS Code makes it easier to search folders and sub-folders.
 - Sublime creates links to occurrences of parameters or functions used within your package and other example packages (it only create links to files open files on your machine when you point with your cursor).
@@ -226,7 +228,7 @@ A log file will be auto-generated in a `logs` folder for your project after ever
 
 1. After creating a blank SRS, you will be able to add sections to it and populate with information.
 2. The `Body.hs` module of your project will be used to gather the sections of your SRS.
-3. We will now begin to fill in the function `mkSRS`. The value of `mkSRS` will include all the sections required in your SRS document. Visit the different examples for more information on this.
+3. We will now begin to fill in the function `mkSRS`. The value of `mkSRS` will include all the sections required in your SRS document. Visit the different examples for more information on this. A list of potential sections and their constructors can be found in the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#g:3).
 4. You will find all the sections that can be created in  `../code/drasil-docLang/lib/Drasil/DocLang/SRS.hs`
 5. Begin adding sections using the excerpt below:
 ```Haskell 
@@ -245,13 +247,17 @@ mkSRS = [ TableOfContents -- Adds a Table of Contents section
 import qualified Drasil.DocLang.SRS as SRS
 ```
 
-9. At this point build your code (by running `make`) and see what you generate. You should see the sections in step 5 displayed in your SRS.
+7. At this point build your code (by running `make`) and see what you generate. You should see the sections in step 5 displayed in your SRS. Depending on what you have added to mkSRS you may need to update the ChunkDB first, which will be explained below.
+
+8. The remainder of the tutorial will go over adding a subset of potential sections to your project. A complete list of potential sections can be found in the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#g:3). Not all sections need to be included in your project.
 
 
 ## Adding Introduction Section
 You can add the ‘Introduction’ section and related sub-sections into `Body.hs`. The SRS section builder is defined in this module: 
 
 `/code/drasil-docLang/lib/Drasil/DocLang/SRS.hs`
+
+Introduction constructors can be found in the [IntroSec Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#t:IntroSec). 
 
 1. Start a new section in `mkSRS` after the block you created in step 5 above. 
 2. Add the introduction section information to your project. An example Introduction will look something like:
@@ -260,12 +266,17 @@ IntroSec $
     IntroProg justification (phrase dblpendulum) -- This line introduces the system you want to build. 'justification' is a function that needs to be defined in `Body.hs` to hold the content of an introduction preamble.
       [IScope scope], -- This line adds the Scope of Requirements section to SRS. You will need to define a constructor for scope in Body.hs with type 'Sentence'. 
 ```
-3. Define a `scope` constructor. This will hold the content of the introduction preamble and must be a `Sentence`.
+3. Define a `scope` constructor (example below). This will hold the content of the introduction preamble and must be a `Sentence`.
 ```Haskell
 scope :: Sentence
 scope = foldlSent [S "dblpendulum is the subject" +:+. S "dblpendulum is the focus", phrase dblpendulum]
 ```
-4. Other sub-sections similar to `scope` in step 3 can also be included e.g. `Purpose`. Just make sure that you add to the imports and `symbMap` as required.
+4. Define a `justification` constructor. It introduces the system you want to build.
+```Haskell
+justification :: Sentence
+justification = foldlSent [ atStartNP (a_ pendulum), S "consists" `S.of_` phrase mass, ...]
+```
+5. Other sub-sections similar to `scope` in step 3 can also be included e.g. `Purpose`. Just make sure that you add to the imports and `symbMap` as required.
 Here is a sample of the first few sections added for the Projectile project:
 ```Haskell
 mkSRS :: SRSDecl
@@ -286,26 +297,32 @@ mkSRS = [
         , PhySysDesc projectileTitle physSystParts figLaunch []
         , Goals [(phrase iVel +:+ S "vector") `S.the_ofThe` phrase projectile]]
 ```
-5. Since we added a `scope` section, you will need to include the constructor name in the chunk database. `scope` is defined in the `doccon` constructor in `../drasil-data/lib/Data/Drasil/Concepts/Documentation`. 
+6. Since we added a `scope` section, you will need to include the constructor name in the chunk database. `scope` is defined in the `doccon` constructor in `../drasil-data/lib/Data/Drasil/Concepts/Documentation`. The process of updating the chunk database may need to be repeated for other constructors that are created in other parts of the SRS.
 
 ![image](https://user-images.githubusercontent.com/43192745/94777925-4acd2900-0392-11eb-8dbe-85caf641fd05.png)
 
-6. In the 3rd argument of `symbMap`, add the `doccon` and `doccon'` functions. The third argument should now look like:
+7. In the 3rd argument of `symbMap`, add the `doccon` and `doccon'` functions. The third argument should now look like:
 ```Haskell
 (nw yourSoftwarePackageName : [nw program] ++ map nw doccon ++ map nw doccon')
 ```
-7. You may choose to build your program every so often to keep track of errors easily.
+You must also `import Data.Drasil.Concepts.Documentation as Doc (doccon, doccon')` at the top of `Body.hs`.
+
+symbMap maps references the the chunk database. Please review the [GlassBR](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/glassbr/lib/Drasil/GlassBR/Body.hs), [NoPCM](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/nopcm/lib/Drasil/NoPCM/Body.hs), and [Projectile](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/projectile/lib/Drasil/Projectile/Body.hs) examples to understand how to populate it.   
+
+8. You may choose to build your program every so often to keep track of errors easily.
 
 
 ## Adding Specific System Description (SSD) Section
+
+SSD section constructors can be found in the [SSD Haddock documentation](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#t:SSDSec). 
   
-1. Before you add the SSD section, you will need to define the following parameters in `Body.hs` using `Sentence` types:
+1. Before you add the SSD section, you will need to define the following parameters in `Body.hs`:
 
-    - `prob` defines the problem to be solved by the system.
-    - `terms` holds the terms to be defined in the terminology section.
-    - `physSystParts` describes the physical parts of the system you intend to build.
+    - `prob` (`Sentence` type) defines the problem to be solved by the system.
+    - `terms` (`ConceptChunk` type) holds the terms to be defined in the terminology section.
+    - `physSystParts` (`Sentence` type) describes the physical parts of the system you intend to build.
 
-2. Create a new file `Figures.hs` for your physical system diagram and define a function for your figure. 
+2. Create a new file `Figures.hs` for your physical system diagram and define a function for your figure. A figure is only needed if adding a `PhySysDesc` subsection. Otherwise, skip this step.
     
     - Add a folder for your project in `../Drasil/code/datafiles`
     - Save your image in your project folder
@@ -355,12 +372,13 @@ motionMass = cic "motionMass"
   "Motion-of-the-mass" goalStmtDom -- Here is where we apply goalStmtDom
 ```
 
-7. Add your module to the import list in `Body.hs` to display your Goal statement section and update `symbMap` as required.
-8. Add `goals` to your `symbMap` or to `concIns` (which will be created in step 10 of the next section).
-9. Add all other required parameters to your import list.
-10. Add your module to `package.yaml`
+6. Add your module to the import list in `Body.hs` to display your Goal statement section and update `symbMap` as required.
+7. Add `goals` to your `symbMap` or to `concIns` (which will be created in step 10 of the next section).
+8. Add all other required parameters to your import list.
 
 ## Adding Assumptions Section
+
+Note: Assumptions are added with the Assumptions constructor under the [SSDSolChSpec](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#v:SSDSolChSpec) constructor in the Specific System Description section.
 
 1. Declare assumptions section – Add `Assumptions` section to `makeSRS` function in `Body.hs`.
 2. Create a new module `Assumptions.hs` and add the necessary imports (`Language.Drasil`, possibly `Utils.Drasil`, and `assumpDom` from `Data.Drasil.Concepts.Documentation`). 
@@ -375,23 +393,24 @@ pend2DMotion, cartCoord, cartCoordRight, yAxisDir, startOrigin :: ConceptInstanc
 pend2DMotion    = cic "pend2DMotion"      pend2DMotionDesc    "pend2DMotion"    assumpDom
 ```
 
-6. Plug your module into the `package.yaml` file.
-7. Remember to import any modules used (from step 2 and from those used for defining your assumptions) into `Assumptions.hs` including:
+6. Remember to import any modules used (from step 2 and from those used for defining your assumptions) into `Assumptions.hs` including:
 ```Haskell
 import Data.Drasil.Concepts.Documentation (assumpDom)
 ```
-8. Import the `Assumptions.hs` module into `Body.hs`. 
-9. To create a section for assumption in `Body.hs`, we will need to add `assumptions` to `symbMap`. An efficient way to do this is to create a function that will hold the assumptions and other sections of the SRS. So, we create `concIns` as a way of gathering these sections before putting them in our `symbMap`. Add `assumptions` and `goals` to `concIns` and then add `concIns` to `symbMap` in Body.hs. Note: As you continue to build your SRS, you will add more arguments to `concIns`.
+7. Import the `Assumptions.hs` module into `Body.hs`. 
+8. To create a section for assumption in `Body.hs`, we will need to add `assumptions` to `symbMap`. An efficient way to do this is to create a function that will hold the assumptions and other sections of the SRS. So, we create `concIns` as a way of gathering these sections before putting them in our `symbMap`. Add `assumptions` and `goals` to `concIns` and then add `concIns` to `symbMap` in Body.hs. Note: As you continue to build your SRS, you will add more arguments to `concIns`.
 ```Haskell
 concIns :: [ConceptInstance]
 concIns = assumptions ++ goals
 ```
 
-11. Run `make` to build your program.
+9. Run `make` to build your program.
 
 Always remember to make references to the different parameters e.g assumptions, data definitions, theoretical models that you use throughout your project. It will help to populate your `refby` field where applicable. It will also be used for your traceability graphs at the end of your document. Make sure you point to the necessary elements. Use `refS` to refer to elements in your project.
 
 ## Adding Theoretical Models Section
+
+Note: Theoretical Models are added with the TMs constructor under the [SSDSolChSpec](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#v:SSDSolChSpec) constructor in the Specific System Description section.
 
 1. Declare the `TM` section in your `SRSDecl` (the `mkSRS` function)
 2. Define the components to be used in construction of `TM` (e.g `Symbol`, `Units`, `DefiningEquation`) by adding an argument to define these variables. They should be of the type `Fields` and look similar to this:
@@ -417,13 +436,15 @@ tMods = [theoryModel1, theoryModel2]
 8. Add `tMods` to `symbMap`. Also add `tMods` to the last argument of `symbMap` after mapping them through the `ref` function.
 9. If you have any references for your theoretical models, add a `References.hs` file to your working folder. See example projects for sample reference module.
 10. Import the necessary modules.
-11. Plug your file into `package.yaml`.
-12. Build your project.
+11. Build your project.
 
 ## Adding General Definitions Section
 - General Definitions usually include derivations of the equations used in your project. This is held by the general definition's constructor.
 - You will be able to build your derivation equation and sentences and weave then together. 
 - `/drasil-theory/lib/Theory/Drasil` contains the constructors that will be used for constructing your general definitions. `gd` and `gdNoRefs` (for general definitions with no references) are the two constructors used for defining general definitions.
+
+Note: General Definitions are added with the GDs constructor under the [SSDSolChSpec](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#v:SSDSolChSpec) constructor in the Specific System Description section.
+
 1. Add General definition section to `SRSDecl` constructor in `Body.hs` as shown:
 ```Haskell
         , TMs [] (Label : stdFields)
@@ -460,10 +481,9 @@ angFrequencyDerivSent3 = S "Therefore,"
 ```
 7. Add your new module to `Body.hs` to display the components of this module in the corresponding section.
 8. Add `genDefs` to `symbMap` in `Body.hs`, replacing the existing list `([] :: [GenDefn])` with `genDefs`.
-9. Connect `GenDefs.hs` in `package.yaml`.
-10. You might need to add another module `Unitals.hs`. You will need to define some concepts, parameters, functions or variables locally in this new `Unitals.hs` module to be used specifically for your projects. These are often used in the `GenDefs` module and other modules. See example projects for a better understanding of unital files.
-11. If you have used parameters from `Unitals.hs` in your `GenDefs` module, remember to add to the import list as required.
-12. Populate the following parameters in the `si` function (in `Body.hs`) with the values defined as functions in your `Unitals` module. It should now look something like this:
+9. You might need to add another module `Unitals.hs`. You will need to define some concepts, parameters, functions or variables locally in this new `Unitals.hs` module to be used specifically for your projects. These are often used in the `GenDefs` module and other modules. See example projects for a better understanding of unital files.
+10. If you have used parameters from `Unitals.hs` in your `GenDefs` module, remember to add to the import list as required.
+11. Populate the following parameters in the `si` function (in `Body.hs`) with the values defined as functions in your `Unitals` module. It should now look something like this:
 ```Haskell
   _purpose     = [],
   _quants      = symbols, -- used to define all the symbols for concepts used throughout your project
@@ -476,7 +496,7 @@ angFrequencyDerivSent3 = S "Therefore,"
   _defSequence = [] :: [Block QDefinition],
 ```
 
-13. See sample below for an example from Pendulum of defining `symbols`, `inputs`, and `outputs`:
+12. See sample below for an example from Pendulum of defining `symbols`, `inputs`, and `outputs`:
 ```Haskell
 symbols :: [QuantityDict]
 symbols = map qw unitalChunks ++ map qw unitless
@@ -487,12 +507,15 @@ inputs = map qw [LenRod, QP.force]
 outputs :: [QuantityDict]
 outputs = map qw [QP.position
 ```
-14. Add `map nw symbols` to `usedDB` and `symbMap` functions in `Body.hs` to display all unit symbols.
-16. Build your project with `make` or the executable name in the cabal file. For example, `make diff_dblpendulum` for the DblPendulum project.
+13. Add `map nw symbols` to `usedDB` and `symbMap` functions in `Body.hs` to display all unit symbols.
+14. Import all the required modules.
+15. Build your project with `make` or the executable name in the cabal file. For example, `make diff_dblpendulum` for the DblPendulum project.
 
 
 
 ## Adding Data Definitions and Acronym Section
+
+Note: Data Definitions are added with the DDs constructor under the [SSDSolChSpec](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#v:SSDSolChSpec) constructor in the Specific System Description section. Acronyms are defined in a new file. Link to two examples, one with them defined in Defs and another in Unitals.
 
 1. Add data definition section to `mkSRS` in `Body.hs`:
 ```Haskell
@@ -516,7 +539,7 @@ dataDefs = [positionIX, positionIY]
   _configFiles = [],
 ```
 7. Add all parameters, symbols and units used in `dataDefs` to `symbMap` accordingly. See the `Body.hs` modules from the example projects for more help.
-8. Remember to add all symbols used in this module to symbols function in `Unitsls.hs` and add to imports as applicable.
+8. Remember to add all symbols used in this module to symbols function in `Unitals.hs` and add to imports as applicable.
 9. To `symbMap`, replace `([] :: [UnitDefn])` with:
 ```Haskell
 (map unitWrapper [{-add the units used here, ex. metre, second, etc.-}])
@@ -536,10 +559,12 @@ usedDB :: ChunkDB
 usedDB = cdb ([] :: [QuantityDict]) (map nw acronyms ++ map nw symbols) ([] :: [ConceptChunk])
   ([] :: [UnitDefn]) [] [] [] [] [] [] [] ([] :: [Reference])
 ```
-12. Add module to `package.yaml`.
 13. Build your project.
 
 ## Adding Instance Models Section
+
+Note: Instance Models are added with the Ims constructor under the [SSDSolChSpec](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#v:SSDSolChSpec) constructor in the Specific System Description section.
+
 1. Add the Instance Model section to `mkSRS` function in `Body.hs`. It should look similar to this:
 ```Haskell
         , TMs [] (Label : stdFields)
@@ -548,14 +573,13 @@ usedDB = cdb ([] :: [QuantityDict]) (map nw acronyms ++ map nw symbols) ([] :: [
         , IMs [] ([Label, Input, Output, InConstraints, OutConstraints] ++ stdFields) ShowDerivation
 ```
 2. Create a new module `IMods.hs`
-3. Include your new module in `package.yaml`.
-4. In `symbMap`, replace `([] :: [InstanceModel])` with `iMods`.
-5. In IMods.hs, create a new function `iMods` with type `[InstanceModel]` to declare your list of IM functions. E.g.
+3. In `symbMap`, replace `([] :: [InstanceModel])` with `iMods`.
+4. In IMods.hs, create a new function `iMods` with type `[InstanceModel]` to declare your list of IM functions. E.g.
 ```Haskell
 iMods :: [InstanceModel]
 iMods = [iMod1, iMod2]
 ```
-6. Start defining your IM functions. See `/code/drasil-theory/lib/Theory/Drasil/InstanceModel.hs` for various constructors you can use in defining your instance model. Also see example projects or [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/doc-index-All.html) for help. The arguments are used as follows: 
+5. Start defining your IM functions. See `/code/drasil-theory/lib/Theory/Drasil/InstanceModel.hs` for various constructors you can use in defining your instance model. Also see example projects or [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/full/doc-index-All.html) for help. The arguments are used as follows: 
     - Declare your IM constructor and the IM relational concept in the first argument.
     - Define your input and output constraints in the next argument. Ensure that your input and output constraints are already declared or defined in your `Unitals.hs` file.
     - Your IMs should have derivations, declare the derivation function name and use it in the third argument.
@@ -573,13 +597,13 @@ angularDisplacementIM = imNoRefs (OthModel angularDisplacementRC)
   (Just angularDisplacementDeriv) "calOfAngularDisplacement" [angularDispConstraintNote]
 ```
 
-7. Define your `RelationalConcept` by defining the equation and a label for your IM. E.g 
+6. Define your `RelationalConcept` by defining the equation and a label for your IM. E.g 
 ```Haskell
 angularDisplacementRC :: RelationConcept
 angularDisplacementRC = makeRC "angularDisplacementRC" (nounPhraseSP "calculation of angular displacement") -- Label goes here.
   EmptyS $ apply1 pendDisplacementAngle time $= sy initialPendAngle `mulRe` cos ( sy angularFrequency `mulRe` sy time) -- Equation goes here.
 ```
-8. Define functions for your derivation, declared in the third argument of your instance model. You will need the weave function to combine derivation sentences and equations. See example projects for more details. Here is an excerpt from Pendulum for the top-level `angularDisplacementDeriv` function (which is used in `angularDisplacementTM` as shown above):
+7. Define functions for your derivation, declared in the third argument of your instance model. You will need the weave function to combine derivation sentences and equations. See example projects for more details. Here is an excerpt from Pendulum for the top-level `angularDisplacementDeriv` function (which is used in `angularDisplacementTM` as shown above):
 ```Haskell
 angularDisplacementDeriv :: Derivation
 angularDisplacementDeriv = mkDerivName (phrase angularDisplacement) (weave [angularDisplacementDerivSents, map eS angularDisplacementDerivEqns])
@@ -589,8 +613,8 @@ angularDisplacementDerivSents = [angularDisplacementDerivSent1, angularDisplacem
                              angularDisplacementDerivSent4, angularDisplacementDerivSent5]
 ```
 
-9. Define separate functions for your derivation sentences and equations. 
-10. Define functions for notes where applicable, as declared in the fifth argument of your instance model. E.g.
+8. Define separate functions for your derivation sentences and equations. 
+9. Define functions for notes where applicable, as declared in the fifth argument of your instance model. E.g.
 ```Haskell
 angularDispConstraintNote :: Sentence
 angularDispConstraintNote = foldlSent [atStartNP (the constraint),
@@ -598,11 +622,13 @@ angularDispConstraintNote = foldlSent [atStartNP (the constraint),
      atStartNP (the angularFrequency) `S.is` definedIn'' angFrequencyGD]
 ```
 
-11. Add all the required imports.
-12. Update `symbols` function in `Unitals.hs` where applicable.
-13. Update the chunk database (`symbMap`) as applicable.
+10. Add all the required imports.
+11. Update `symbols` function in `Unitals.hs` where applicable.
+12. Update the chunk database (`symbMap`) as applicable.
 
 ## Adding Constraints and Properties of a Correct Solution Section
+
+Note: Constraints are added with the Constraints constructor and Properties of a Correct Solution are added with the CorrSolnPpties constructor under the [SSDSolChSpec](https://jacquescarette.github.io/Drasil/docs/drasil-docLang-0.1.26.0/Drasil-SRSDocument.html#v:SSDSolChSpec) constructor in the Specific System Description section.
 
 1. Declare the following sections after your definition and model sections in `mkSRS` (which is in `Body.hs`) as shown below:
 ```Haskell
@@ -628,12 +654,9 @@ angularDispConstraintNote = foldlSent [atStartNP (the constraint),
   ReqrmntSec $ ReqsProg
     [ FReqsSub EmptyS []
 ```
-
-
-
-3. Create a `Requirements.hs` module and add to `package.yaml`.
-4. Define a list function to declare all your functional requirements. See example in the code excerpt under step 5.
-5. Define your requirement functions. You will need to tag every functional requirement with `funcReqDom` as shown below:
+2. Create a `Requirements.hs` module.
+3. Define a list function to declare all your functional requirements. See example in the code excerpt under step 5.
+4. Define your requirement functions. You will need to tag every functional requirement with `funcReqDom` as shown below:
 ```Haskell
 funcReqs :: [ConceptInstance]
 funcReqs = [verifyInptVals, calcAngPos, outputValues]
@@ -647,13 +670,13 @@ outputValues = cic "outputValues" outputValuesDesc "Output-Values" funcReqDom
 verifyInptValsDesc, calcAngPosDesc, outputValuesDesc :: Sentence
 ```
 
-6. Define the descriptions (as `Sentences`) for your functional requirements.
-7. Add `funcReqs` to `concIns` in `Body.hs`.
+5. Define the descriptions (as `Sentences`) for your functional requirements.
+6. Add `funcReqs` to `concIns` in `Body.hs`.
 ```Haskell
 concIns :: [ConceptInstance]
 concIns = assumptions ++ goals ++ funcReqs
 ```
-8. Add all necessary modules and parameters to the list of imports.
+7. Add all necessary modules and parameters to the list of imports.
 
 
 ## Adding Non-Functional Requirements Section
@@ -691,6 +714,8 @@ correctDesc, portableDesc :: Sentence
 
 ## Adding Likely and Unlikely Changes Section
 
+Please review [PDController's Body.hs](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/pdcontroller/lib/Drasil/PDController/Body.hs) to see an example of this section.
+
 1. Follow above similar steps to add likely and unlikely changes sections where applicable. See sample below.
 2. Add all the required imports.
 3. Update `concIns` function in `Body.hs` to reflect likely and unlikely changes.
@@ -702,6 +727,9 @@ correctDesc, portableDesc :: Sentence
 ```
 
 ## Adding Other Sections
+
+Please review [GamePhysics' Body.hs](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/gamephysics/lib/Drasil/GamePhysics/Body.hs) to see an example of this section.
+
 1. You can add other sections not included explicitly in this manual into your SRS body. For example, to add an "Off the Shelf Solution" section use:
 ```Haskell
   UCsSec,
@@ -717,7 +745,7 @@ For more information regarding the different possible sections, please visit the
   TraceabilitySec $ TraceabilityProg $ traceMatStandard si
 ```
 
-3. Traceability graphs should now automatically generate when you build your code.
+2. Traceability graphs should now automatically generate when you build your code.
 
 ## Notes
 
@@ -725,7 +753,7 @@ For more information regarding the different possible sections, please visit the
 2. Helper function to build unitals are found here:
 `Drasil-lang/language/Drasil/chunk/Unitals.hs`
 3. Remember to create functions in `Unitals.hs` to store your input and output parameters.
-4. If you have used any references, remember to add the below code into `Body.hs` to display your references:
+4. If you have used any references, remember to below code into `Body.hs` to display your references:
 ```Haskell
 refDB :: ReferenceDB
 refDB = rdb citations concIns
@@ -816,8 +844,8 @@ import Language.Drasil.Code (Choices(..), CodeSpec, codeSpec, Comments(..),
   InputModule(..), AuxFile(..), Visibility(..), defaultChoices)
 ```
 5. Implement the functions created from `Choices.hs` into `Main.hs`. `GlassBR` is a great example to figure out where these functions go.
-8. Update the `MakeFile` in the `code` folder.
-9. You may need to use some of the following functions, so add some or all of these imports to `Body.hs` or `Choices.hs` as applicable:
+6. Update the `MakeFile` in the `code` folder.
+7. You may need to use some of the following functions, so add some or all of these imports to `Body.hs` or `Choices.hs` as applicable:
 ```Haskell
 import Language.Drasil.Code (relToQD, quantvar, listToArray)
 import Data.Drasil.ExternalLibraries.ODELibraries (scipyODESymbols, osloSymbols,
@@ -828,6 +856,6 @@ import Database.Drasil (Block(Parallel), ChunkDB, ReferenceDB,
   _inputs, _kind, _outputs, _quants, _sys, _sysinfodb, _usedinfodb)
 ```
 
-10. Run `make`.
-11. Your build folder should now contain a `src` folder.
+8. Run `make`.
+9. Your build folder should now contain a `src` folder.
 
