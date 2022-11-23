@@ -8,11 +8,22 @@ A `DefinedQuantityDict` is created by taking a `ConceptChunk` and adding the par
 
 ## "Issues" with DQD currently:
 ### `ConceptChunk`s made only to be used in a DQD
-Sometimes, as in Projectile (see below), we create a `ConceptChunk` that is only used in a DQD. What is the rationale for this? Couldn't we just define the `ConceptChunk` locally in the constructor for the DQD, or is there some reason (e.g., to support future changes that might need just the `ConceptChunk` for something else) that we define the `ConceptChunk` separately? I was able to migrate this specific example to just using a local `ConceptChunk` and it worked without a problem, although the code got a bit harder to read (which might be a valid enough reason for this method of building DQDs).
+Sometimes, as in Projectile (see below), we create a `ConceptChunk` that is only used in a DQD. What is the rationale for this? Couldn't we just define the `ConceptChunk` locally in the constructor for the DQD, or is there some reason (e.g., to support future changes that might need just the `ConceptChunk` for something else) that we define the `ConceptChunk` separately? I was able to migrate this specific example to just using a local `ConceptChunk` and it worked without a problem, although the code got a bit harder to read (which might be a valid enough reason for this method of building DQDs). (The concept is defined [here](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/projectile/lib/Drasil/Projectile/Concepts.hs) and the `DefinedQuantityDict` is defined [here](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/projectile/lib/Drasil/Projectile/Unitals.hs)).
 
-https://github.com/JacquesCarette/Drasil/blob/0a240c0231b6f737011bc090962ae1925fbc83e2/code/drasil-example/projectile/lib/Drasil/Projectile/Concepts.hs#L49-L51
+```haskell
+-- Concepts.hs
+launAngle :: ConceptChunk
+launAngle = cc' launchAngleNC
+  (foldlSent_ [phraseNP (the angle), S "between the", phrase launcher `S.and_` S "a straight line"
+             `S.fromThe` phraseNP (launcher `toThe` target)])
 
-https://github.com/JacquesCarette/Drasil/blob/0a240c0231b6f737011bc090962ae1925fbc83e2/code/drasil-example/projectile/lib/Drasil/Projectile/Unitals.hs#L30
+-- Unitals.hs
+import qualified Drasil.Projectile.Concepts as C (launAngle)
+
+launAngle :: ConstrConcept
+launAngle = constrained' (dqd' C.launAngle (autoStage lTheta) Real (Just radian)) [physc $ Bounded (Exc, exactDbl 0) (Exc, half $ sy pi_)] (sy pi_ $/ exactDbl 4)
+
+```
 
 ### "Projections" to DQDs
 There is a constructor `dqdWr`, that takes a chunk with all the required information for a DQD and creates a corresponding DQD. It is called on the following chunks:
