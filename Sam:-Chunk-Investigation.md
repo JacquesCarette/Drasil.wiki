@@ -1,0 +1,18 @@
+# Investigating `DefinedQuantityDict`
+So I decided to take first pass with `DefinedQuantityDict`, since that's where this issue started, and I noticed the following.
+
+## Summary of `DefinedQuantityDict`
+A `DefinedQuantityDict` is created by taking a `ConceptChunk` and adding the parts necessary to also make it a `Quantity`, which includes a symbol (that might depend on the stage), a space, and maybe a unit.
+
+## "Issues" with DQD currently:
+### `ConceptChunk`s made only to be used in a DQD
+Sometimes, as in Projectile (see below), we create a `ConceptChunk` that is only used in a DQD. What is the rationale for this? Couldn't we just define the `ConceptChunk` locally in the constructor for the DQD, or is there some reason (e.g., to support future changes that might need just the `ConceptChunk` for something else) that we define the `ConceptChunk` separately? I was able to migrate this specific example to just using a local `ConceptChunk` and it worked without a problem, although the code got a bit harder to read (which might be a valid enough reason for this method of building DQDs).
+
+https://github.com/JacquesCarette/Drasil/blob/0a240c0231b6f737011bc090962ae1925fbc83e2/code/drasil-example/projectile/lib/Drasil/Projectile/Concepts.hs#L49-L51
+
+https://github.com/JacquesCarette/Drasil/blob/0a240c0231b6f737011bc090962ae1925fbc83e2/code/drasil-example/projectile/lib/Drasil/Projectile/Unitals.hs#L30
+
+### "Projections" to DQDs
+There is a constructor `dqdWr`, that takes a chunk with all the required information for a DQD and creates a corresponding DQD. It is called on the following chunks:
+- In GamePhysics: `unitSymbs`, `inputConstraints`, and `outputConstraints`
+- In NoPCM: `concepts`, `constrained`, `tempW`, `watE`, and `surface`
