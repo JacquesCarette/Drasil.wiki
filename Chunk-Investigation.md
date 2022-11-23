@@ -1,3 +1,5 @@
+This page will outline the progress of #3086 to document how we currently use chunks to see if we are doing it "correctly."
+
 # Investigating `DefinedQuantityDict`
 So I decided to take first pass with `DefinedQuantityDict`, since that's where this issue started, and I noticed the following.
 
