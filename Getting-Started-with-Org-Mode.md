@@ -76,3 +76,5 @@ To learn org mode, and to provide an illustrative example, the [Jupyter Notebook
 - as valuable as literature programming is for reproducible research, it hasn't caught on in a significant way, maybe because the tools are too much work?  (repeating knowledge in code and in documentation is a definite drawback)
 - literate programming is not well suited to change.  If a design needs significant changes, they can be difficult to make because of the intermixing of documentation and code.  Literate programming is better for a stable design.
 - the current projectile example is written in Jupyter and org mode - what if something has to change?  The change will have to be made manually in both documents.  If Drasil generated Jupyter and org mode, the change would have to be made in one spot
+
+Another option for a scientific and technical publishing system is [Quarto](https://quarto.org/).  Quarto seems to have better support for equations, citations, cross-references (etc), than Jupyter.  It doesn't appear to have the flexibility of org mode.  In particular, it may not have a way to extract just the code, as done in literate programming.
