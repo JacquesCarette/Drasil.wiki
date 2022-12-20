@@ -26,13 +26,41 @@ launAngle = constrained' (dqd' C.launAngle (autoStage lTheta) Real (Just radian)
 ```
 
 ### "Projections" to DQDs
-There is a constructor `dqdWr`, that takes a chunk with all the required information for a DQD and creates a corresponding DQD. It is called on the following chunks:
+There is a constructor `dqdWr`, that takes a chunk with all the required information for a DQD and creates a corresponding DQD. 
+#### Examples
+It is called on the following chunks in the examples:
 - In GamePhysics: `unitSymbs`, `inputConstraints`, and `outputConstraints`
 - In NoPCM: `concepts`, `constrained`, `tempW`, `watE`, and `surface`
 - In SSP: `coords`, `inputs`, `xMaxExtSlip`, `xMaxEtrSlip`, `xMinExtSlip`, `xMinEtrSlip`, `yMaxSlip`, `yMinSlip`, `outputs`, `units`, `unitless`, `inputsWUncrtn`, `inputsNoUncrtn`, `constrained`, and `surface`
 
-In every one of these cases, its use is to combine quantities of different types into one list of `DefinedQuantityDict`s.
+Occurences from [`SSP.Unitals`](https://github.com/JacquesCarette/Drasil/blob/master/code/drasil-example/ssp/lib/Drasil/SSP/Unitals.hs) (with only relevant code included):
+```haskell
+symbols :: [DefinedQuantityDict]
+symbols = map dqdWr inputs -- :: [DefinedQuantityDict]
+  ++ map dqdWr outputs -- :: [ConstrConcept]
+  ++ map dqdWr units -- :: [UnitalChunk]
+  ++ map dqdWr unitless -- :: [DefinedQuantityDict]
 
+inputs :: [DefinedQuantityDict]
+inputs = map dqdWr inputsWUncrtn -- :: [UncertQ]
+  ++ map dqdWr inputsNoUncrtn -- :: [DefinedQuantityDict]
+```
+
+In every one of these cases, its use is to combine quantities of different types into one list of `DefinedQuantityDict`s.
+#### `drasil-lang`
 It is also used in `drasil-lang` in the following functions:
 - In `Chunk.Constrained`: `constrained'`, `constrainedNRV'`, and `cnstrw'`
 - In `Chunk.UncertainQuantity`: `uq`
+
+Occurences in [`Chunk.Constrained`](https://github.com/JacquesCarette/Drasil/blob/f7eaea75e0bcf270040c9fa4af214cd467410ddd/code/drasil-lang/lib/Language/Drasil/Chunk/Constrained.hs#L115-L123):
+```haskell
+-- | Creates a 'ConstrConcept' with a quantitative concept, a list of 'Constraint's and an 'Expr'.
+constrained' :: (Concept c, MayHaveUnit c, Quantity c) =>
+  c -> [ConstraintE] -> Expr -> ConstrConcept
+constrained' q cs rv = ConstrConcept (dqdWr q) cs (Just rv)
+
+-- | Similar to 'constrained'', but defaults 'Maybe' 'Expr' to 'Nothing'.
+constrainedNRV' :: (Concept c, MayHaveUnit c, Quantity c) =>
+  c -> [ConstraintE] -> ConstrConcept
+constrainedNRV' q cs = ConstrConcept (dqdWr q) cs Nothing
+```
