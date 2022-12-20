@@ -1,4 +1,4 @@
-This page will outline the progress of #3086 to document how we currently use chunks to see if we are doing it "correctly."
+This page will outline the progress of [#3086](https://github.com/JacquesCarette/Drasil/issues/3086) to document how we currently use chunks to see if we are doing it "correctly."
 
 # Investigating `DefinedQuantityDict`
 So I decided to take first pass with `DefinedQuantityDict`, since that's where this issue started, and I noticed the following.
@@ -29,3 +29,10 @@ launAngle = constrained' (dqd' C.launAngle (autoStage lTheta) Real (Just radian)
 There is a constructor `dqdWr`, that takes a chunk with all the required information for a DQD and creates a corresponding DQD. It is called on the following chunks:
 - In GamePhysics: `unitSymbs`, `inputConstraints`, and `outputConstraints`
 - In NoPCM: `concepts`, `constrained`, `tempW`, `watE`, and `surface`
+- In SSP: `coords`, `inputs`, `xMaxExtSlip`, `xMaxEtrSlip`, `xMinExtSlip`, `xMinEtrSlip`, `yMaxSlip`, `yMinSlip`, `outputs`, `units`, `unitless`, `inputsWUncrtn`, `inputsNoUncrtn`, `constrained`, and `surface`
+
+In every one of these cases, its use is to combine quantities of different types into one list of `DefinedQuantityDict`s.
+
+It is also used in `drasil-lang` in the following functions:
+- In `Chunk.Constrained`: `constrained'`, `constrainedNRV'`, and `cnstrw'`
+- In `Chunk.UncertainQuantity`: `uq`
