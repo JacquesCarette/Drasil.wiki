@@ -46,6 +46,10 @@ inputs = map dqdWr inputsWUncrtn -- :: [UncertQ]
   ++ map dqdWr inputsNoUncrtn -- :: [DefinedQuantityDict]
 ```
 
+**Issue:** Some of these values are already `DefinedQuantityDict`s; I don't think we should be calling `dqdWr` again if we don't need to.
+
+**Issue:** The `dqdWr` function (and likely other related functions) creates a new `DefinedQuantityDict` where it could be simply accessing the existing one within the passed object, if applicable. Is this undesired behaviour, or a more efficient way of doing this?
+
 In every one of these cases, its use is to combine quantities of different types into one list of `DefinedQuantityDict`s.
 #### `drasil-lang`
 It is also used in `drasil-lang` in the following functions:
@@ -64,3 +68,5 @@ constrainedNRV' :: (Concept c, MayHaveUnit c, Quantity c) =>
   c -> [ConstraintE] -> ConstrConcept
 constrainedNRV' q cs = ConstrConcept (dqdWr q) cs Nothing
 ```
+
+All related functions involve creating a `DefinedQuantityDict` behind the scenes at some point, so this approach seems reasonable to me.
