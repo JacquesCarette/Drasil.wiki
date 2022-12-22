@@ -72,3 +72,23 @@ constrainedNRV' q cs = ConstrConcept (dqdWr q) cs Nothing
 ```
 
 All related functions involve creating a `DefinedQuantityDict` behind the scenes at some point, so this approach seems reasonable to me.
+
+### Merging a `Quantity` that `MayHaveUnit` and a `ConceptChunk`
+
+There is a constructor [`dqdQd`](https://github.com/JacquesCarette/Drasil/blob/09365d7d1f5dc9b54e84a8d64cb601184456ea0c/code/drasil-lang/lib/Language/Drasil/Chunk/DefinedQuantity.hs#L79-L81) that merges a quantity and a concept.
+```haskell
+-- | When we want to merge a quantity and a concept. This is suspicious.
+dqdQd :: (Quantity c, MayHaveUnit c) => c -> ConceptChunk -> DefinedQuantityDict
+dqdQd c cc = DQD cc (symbol c) (c ^. typ) (getUnit c)
+```
+
+This function is used in the following chain:
+
+|This function... | ...is used by this one...| ...in this location.|
+|---|---|---|
+|`dqdQd`|`combine` and `combine'`| `SysInfo.GetChunk`|
+|`combine` and `combine'`|`ccss`| `SysInfo.GetChunk`|
+|`ccss`| `extractUnits`| `Drasil.DocumentLanguage`|
+|`ccss` and `extractUnits`| `mkRefSec`| `Drasil.DocumentLanguage`|
+
+Then, [`mkRefSec`](https://github.com/JacquesCarette/Drasil/blob/1ab7a8c2b875e8a7e6ff6bcc45e74c4e4bc38b32/code/drasil-docLang/lib/Drasil/DocumentLanguage.hs#L258-L284) generates the reference section from within `mkSections` which is used by `mkDoc`. I'm not sure what the better implementation would look like, but since the Table of Symbols needs a Symbol, a Description, and maybe a Unit, `DefinedQuantityDict` seems like the best chunk type to use; it's just "suspicious" that we build it by combining two entities.
