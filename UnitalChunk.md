@@ -3,8 +3,8 @@ This page is for keeping track of the instances of the main `UnitalChunk` constr
 # Summary of `UnitalChunk` constructors
 ## From `Concept`
 - `uc`: 84
-- `ucs'`: 56
-- **Total**: 140
+- `ucs'`: 69
+- **Total**: 153
 ## From Components
 - `uc'`: 41
 - `ucStaged`: 4
