@@ -45,6 +45,7 @@
   * [Suggested Reading](Suggested-Reading)
   * [Sustainability](Sustainability)
   * [Productivity](Productivity)
+  * [Reuse](Reuse)
   * [Formal Concept Analysis](Formal-Concept-Analysis)
 * Misc.
   * [Journals and Societies](Journals-and-Societies)
