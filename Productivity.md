@@ -15,6 +15,11 @@ Similarly, the value sources for the producers of software is myriad. One might 
 
 ***
 
+## Literature
+
+- [Software productivity: a framework of study and an approach to reusable components](https://www.semanticscholar.org/paper/Software-productivity%3A-a-framework-of-study-and-an-Nunamaker-Chen/bdadeeac9d78a07788f4764f7b24a862fee581db) which leads to forward citations.
+***
+
 ToDo:
 - link up lots of the recently found literature
 - add some definitions that others have used
