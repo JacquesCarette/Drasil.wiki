@@ -42,7 +42,7 @@
 4. You will be using branches and pull requests for your project. See the [Contributor's Guide](Contributor's-Guide) for more details
 5. In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
 6. Refer to the [Haddock documentation](https://jacquescarette.github.io/Drasil/docs/index.html) for Drasil. A variant with [fully exposed modules](https://jacquescarette.github.io/Drasil/docs/full/index.html) is also available.
-7. We would like to keep improving this user guide based on your feedback. Please create issue(s) on GitHub with what you think is missing, unclear, or should be included as you follow this guide. You can assign issues to @oluowoj
+7. We would like to keep improving this user guide based on your feedback. Please create issue(s) on GitHub with what you think is missing, unclear, or should be included as you follow this guide. You can assign issues to @JacquesCarette or @smiths.
 
 
 ## Getting Started: 
