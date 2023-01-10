@@ -4,7 +4,7 @@ There is a lot of work that's related, for various versions of 'related'. Right 
 
 ### Description
 
-Jim Neighbors' [Draco](www.semanticdesigns.com/Company/Publications/Draco_Approach_to_Software_1983.pdf) is an early 80s project that had very similar goals to Drasil. The abstract says "In particular, we are concerned with the reuse of analysis and design information in addition to programming language code", and "The goal of the work on Draco has been to increase the productivity of software specialists in the construction of *similar* systems" (where the emphasis was in the original).
+Jim Neighbors' [Draco](www.semanticdesigns.com/Company/Publications/Draco_Approach_to_Software_1983.pdf) is an early 80s project that had very similar goals to Drasil (see also the later [Draco: A Method for Engineering Reusable Software Systems](https://homepages.cwi.nl/~storm/teaching/reader/Neighbors89.pdf). The abstract says "In particular, we are concerned with the reuse of analysis and design information in addition to programming language code", and "The goal of the work on Draco has been to increase the productivity of software specialists in the construction of *similar* systems" (where the emphasis was in the original).
 
 Informative is the whole section: **What does Draco Do?**, reproduced here in its entirety:
 1. Draso accepts a definition of a problem domain as a high-level domain-specific language which we call a *domain language*. Both the syntax and semantics of the domain language must be described.
@@ -24,6 +24,23 @@ More information and papers are listed on [Bayfront Technologies' web page about
 ### Analysis
 
 This has been quite influential in some circles (cited 688 times, with a related paper cited 234 times).
+
+Pros:
+- Domain Analysis
+- Good degree of automation
+
+Cons:
+- still much too focused on code
+- does not include documentation
+- adding knowledge (a whole domain) is much too high a bar
+- adding a domain requires way too much information/work
+
+Context forces:
+- long time ago, lots of generative technologies did not exist
+- understanding that this kind of transformation-based system is easiest (by a lot) done in a host language that is functional was not yet pervasive
+- system not open source, so could not be leveraged by others (instead, consulting company, which made sense at the time)
+
+Fundamentally Draco **aims too high** by trying to **automate the hard / creative work**. By looking at **all** artifacts and only aiming to automate the **straightforward** parts (using modern technology), Drasil is different.
 
 ## Interesting factoids
 
