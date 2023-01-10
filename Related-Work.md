@@ -1,5 +1,8 @@
 There is a lot of work that's related, for various versions of 'related'. Right now, this page will be unclassified, but that also really ought to be done.
 
+Table of Contents:
+- [[Draco|Draco]]
+
 ## Draco
 
 ### Description
@@ -42,7 +45,7 @@ Context forces:
 
 Fundamentally Draco **aims too high** by trying to **automate the hard / creative work**. By looking at **all** artifacts and only aiming to automate the **straightforward** parts (using modern technology), Drasil is different.
 
-## Interesting factoids
+### Interesting factoids
 
 - Jim Neighbors coined the term **domain analysis**.
 ## Literate Programming
