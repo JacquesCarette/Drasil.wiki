@@ -3,7 +3,7 @@ There is a lot of work that's related, for various versions of 'related'. Right 
 Table of Contents:
 - [[Draco|Related-Work#draco]]
 - [[DMS|Related-Work#dms]]
-- [[GLisp|glisp]]
+- [[GLisp|Related-Work#glisp]]
 - [[Literate Programming|Related-Work#literate-programming]]
 
 ## Draco
