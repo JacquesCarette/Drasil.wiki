@@ -1,7 +1,7 @@
 There is a lot of work that's related, for various versions of 'related'. Right now, this page will be unclassified, but that also really ought to be done.
 
 Table of Contents:
-- [[Draco|Draco]]
+- [[Draco|#draco]]
 
 ## Draco
 
