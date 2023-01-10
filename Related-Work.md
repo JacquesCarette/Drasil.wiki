@@ -3,7 +3,9 @@ There is a lot of work that's related, for various versions of 'related'. Right 
 Table of Contents:
 - [[Draco|Related-Work#draco]]
 - [[DMS|Related-Work#dms]]
+- [[GLisp|glisp]]
 - [[Literate Programming|Related-Work#literate-programming]]
+
 ## Draco
 
 ### Description
@@ -67,5 +69,23 @@ While the DMS description assumes high levels of formality, it seems that the in
 DMS does have *domains*, but all its implemented domains appear to be programming languages. 
 
 DMS, as originally envisioned, aims for even more automation, and more formality, than Draco. It also focuses very hard on code, even though it 'encodes' it differently, because it tries to deal with 'design maintenance' at its core. So it is very much a transformational system. Details are a little hard to see, as it is closed source.
+
+## GLisp
+
+### Description
+
+[GLISP: A Lisp-based Programming System with Data Abstraction](https://www.cs.utexas.edu/users/novak/aimag83.html) presents a language "above" Lisp, that compiles to Lisp, that is also related. One of the new ideas are *object descriptions*, which is its (declarative) *knowledge base*. Generic programs make use of these description to add procedural knowledge. Various kinds of knowledge can be added to objects, such as what are termed *properties* (basically: static information that can be computed at compile time), *adjective* (predicates) and messages that can be sent to the object (a crude form of program).  The compilation process of GLisp is fairly straightforward (from today's perspective). Its use of generic functions is quite nice, as is the crude partial evaluator.
+
+GLisp goes further and provides a graphical development environment as well.
+
+Part of the modelling goes through hierarchical inheritance (see section 6 of [Data Abstraction in GLisp](https://dl.acm.org/doi/pdf/10.1145/872728.806863) ). The modelling is very ad hoc, in the same way that early OO modeling was as well.
+
+Most notable as its worked examples in physics, which are well shown in [Generating Programs from Connections of Physical Models](https://www.cs.utexas.edu/~novak/caia94.pdf). Amusingly, the first example is a simple variant of Projectile. The other examples are nice too, and could quite likely be borrowed for Drasil.
+
+### Analysis
+
+Interestingly, the later work admits that CAS like Mathematica exist and are alike, but dismiss it for inadequate programming support. Its references are quite full of work that try to do model-based development (decades before the name) in the physics domain - definitely a good mine here.
+
+Compared to Draco and DMS, GLisp is much less systematic, as well as less ambitious. In the physics domain though, it appears to thus achieve more. Like all the rest, the focus is on code.
 
 ## Literate Programming
