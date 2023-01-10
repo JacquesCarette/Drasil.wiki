@@ -37,7 +37,7 @@
 # Tips to Get Started
 
 1. You will be working mainly in the code folder.
-2. There are several sub-packages that you will require to create your software in drasil. 
+2. There are several sub-packages that you will require to create your software in Drasil. 
 3. Many scientific theories, concepts, quantities and units commonly used in scientific problems are already coded in Drasil, you can reuse them as required. E.g Newton’s law of motion theory, units like meters, seconds, and so on. Drasil also contains concepts like gravitational acceleration, kinetic energy, velocity, and so on.
 4. You will be using branches and pull requests for your project. See the [Contributor's Guide](Contributor's-Guide) for more details
 5. In addition to this manual, you can use example projects as your cheat sheet to build your own project. 
