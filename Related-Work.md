@@ -3,7 +3,7 @@ There is a lot of work that's related, for various versions of 'related'. Right 
 Table of Contents:
 - [[Draco|Related-Work#draco]]
 - [[DMS|Related-Work#dms]]
-- [[Literate Programming|Related-Work#literate]]
+- [[Literate Programming|Related-Work#literate-programming]]
 ## Draco
 
 ### Description
@@ -51,5 +51,21 @@ Fundamentally Draco **aims too high** by trying to **automate the hard / creativ
 - Jim Neighbors coined the term **domain analysis**.
 
 ## DMS
+
+### Description
+
+Semantic Design's [DMS page](http://www.semdesigns.com/Products/DMS/index.html) provides a good high-level (marketing-oriented) summary. While DMS was [widely presented in 1992](https://dl.acm.org/doi/pdf/10.1145/129852.129859), based on a 1990 PhD of the author, Ira Baxter, it continued to evolve for a number of years (eg [paper at IWPSE 2002](https://dl.acm.org/doi/pdf/10.1145/512035.512047?casa_token=eBlPfmJ6YNsAAAAA:q4Uw_jSAJptobAdYMK7r-ws4dQjcK7D5qGJnx_6A_htXROF9YTbGtj5xx0lgIw9Zk2WeMfuoBGDsuQ)) but has not been talked about much since.
+
+The general vision is centered around the concept of **design maintenance**. In its own words *for large software systems, the design information that rationalizes its implementation given its specification is the fundamental artifact to capture and modify*.
+
+DMS fundamentally assumes a fairly high level of formality, i..e that a specification exists, that there might be multiple implementation in multiple languages, that the implementation(s) are derived from the specification *in a justified manner*. DMS follows the Draco model.
+
+### Analysis
+
+While the DMS description assumes high levels of formality, it seems that the infrastructure has been used for a variety of tasks (see the IWPSE paper) that are not so well specified. In some sense, it appears that the author's expertise in program transformation and program analysis is what is being leveraged, rather than DMS *the system*.
+
+DMS does have *domains*, but all its implemented domains appear to be programming languages. 
+
+DMS, as originally envisioned, aims for even more automation, and more formality, than Draco. It also focuses very hard on code, even though it 'encodes' it differently, because it tries to deal with 'design maintenance' at its core. So it is very much a transformational system. Details are a little hard to see, as it is closed source.
 
 ## Literate Programming
