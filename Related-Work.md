@@ -19,7 +19,7 @@ To detail some of the items above:
 Some of the items form the conclusions are also worth repeating here:
 - "We have found that the reuse of analysis and design is much more powerful than the reuse of code. [...] Code is very tricky to reuse. Many of the analysis, design and implementation decisions which went into its construction are absent from the code itself. Our experience of refinement histories more than 10 times the size of the final code speaks for a large amount of information missing in just the code itself."
 
-More information and papers are listed on [Bayfront Technologies' web page about Draco](http://www.bayfronttechnologies.com/l02draco.htm) where Bayfront is Neighbor's consulting company.
+More information and papers are listed on [Bayfront Technologies' web page about Draco](http://www.bayfronttechnologies.com/l02draco.htm) where Bayfront is Neighbor's consulting company and on his [DBLP page](https://dblp.org/pid/35/6560.html).
 
 ### Analysis
 
