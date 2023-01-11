@@ -4,6 +4,7 @@ Table of Contents:
 - [[Draco|Related-Work#draco]]
 - [[DMS|Related-Work#dms]]
 - [[GLisp|Related-Work#glisp]]
+- [[Software Product Lines|Related-Work#software-product-lines]]
 - [[Literate Programming|Related-Work#literate-programming]]
 
 ## Draco
@@ -87,5 +88,30 @@ Most notable as its worked examples in physics, which are well shown in [Generat
 Interestingly, the later work admits that CAS like Mathematica exist and are alike, but dismiss it for inadequate programming support. Its references are quite full of work that try to do model-based development (decades before the name) in the physics domain - definitely a good mine here.
 
 Compared to Draco and DMS, GLisp is much less systematic, as well as less ambitious. In the physics domain though, it appears to thus achieve more. Like all the rest, the focus is on code.
+
+## Software Product Lines
+
+This isn't an overview of all the SPL work, but centered on Don Batory's work. Some unrelated but excellent reads where he is (co-)author:
+- [A Theory of Modularity for Automated Software Development (Keynote)](https://www.cs.utexas.edu/ftp/predator/15Modularity.pdf)
+- [Structured Document Algebra in Action](https://www.cs.utexas.edu/ftp/predator/15SDA.pdf) (SPA)
+- [Interfaces are Key](https://www.cs.utexas.edu/ftp/predator/13SEHPCCSE.pdf)
+- [Scalable Software Libraries](https://dl.acm.org/doi/pdf/10.1145/167049.167078) from 1993. 
+
+### Description
+
+A good introduction is the recent (2013) textbook [Feature-oriented software product lines](https://link.springer.com/content/pdf/10.1007/978-3-642-37521-7.pdf). Its Chapter 2 is particularly worth reading.
+
+SPLs do leverage a lot of the previous work. But again, focus too much on code.
+
+### Analysis
+
+Fundamentally it seems that, no matter the definition used (though some would quibble), a *feature* as a *unit of knowledge* is much too large. Feature diagrams provide a *particular view* of a system's requirements. Its "intersection" with domain analysis is quite unclear. Like code, it is fundamentally biased on "doing stuff" rather than on "what stuff means".
+
+Of the other ideas:
+- SPA is 'too crude', even if it's a step in a solid direction, tackling a real problem. The approach is still very operational instead of being more denotational.
+- 'Interfaces are Key' are more about lessons learned while doing dense linear algebra software (including the title lesson). Just good stuff throughout.
+- 'Scalable software libraries' is great for 1993, but other than the goal, the rest is essentially obsolete.
+
+Basically, some of the work is flawed (!!!) because it tries to be useful on a short-term basis, and thus is mired in (at the time of writing the papers) tools, development practices and programming languages. Commendable indeed, but we're trying to see what we can do if we try for long-term.
 
 ## Literate Programming
