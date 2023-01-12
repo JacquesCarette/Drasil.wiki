@@ -8,6 +8,7 @@ Table of Contents:
 - [[Specware|Related-Work#Specware]]
 - [[Literate Programming|Related-Work#literate-programming]]
 - [[org-mode|Related-Work#org-mode]]
+- [[Notebooks|Related-Work#notebooks]]
 
 ## Draco
 
@@ -195,3 +196,15 @@ Pros:
 Cons:
 - tied in to emacs
 - does not facilitate re-use of ideas
+
+## Notebooks
+
+### Description
+
+[Notebook interfaces](https://en.wikipedia.org/wiki/Notebook_interface) are quite old (late 1980s) but didn't really make much of an impression outside of the realm of mathematics until Jupyter came along. The basic idea is to have a GUI approach to an interactive document that can mix many things together. 
+
+### Analysis
+
+A naive look might it seem like it's a mixture of literate programming and org-mode. Unfortunately, the concept of 'chunk' doesn't really exist, so the explanations much still revolve around the computational kernel's idea of how to structure code. 
+
+The obvious strength there is being able to bundle up everything in one place, which is why many champions of reproducible science like them so much. Unfortunately notebooks don't scale very well, nor do they enable easy reuse. There are other issues as well which aren't inherent to notebooks per se, but to the fact that most kernels are stateful.
