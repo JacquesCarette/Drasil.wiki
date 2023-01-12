@@ -33,7 +33,7 @@
   * [How to Define Unitals](WIP-How-to-define-Unitals)
 * Readings
   * [Drasil Papers and Documents](Drasil-Papers-and-Documents)
-  * [Related Work](Related-Work)
+  * [Related Work](Related-Work) and [Inspiration](Inspiration)
   * [Writing Documentation](Writing-Documentation)
   * [Compression as a Means to Learn Structure](Compression-as-a-means-to-learn-structure)
   * [Glossary, Taxonomy, Ontology](Glossary,-Taxonomy,-Ontology)
