@@ -9,3 +9,7 @@ Unlike the [Related Work](Related-Work) the work here has different aims and goa
 ## Views (from software architecture)
 
 ## Reproducible Research
+
+## Formal Concept Analysis
+
+This has [its own page](formal-concept-analysis).
