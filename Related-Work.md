@@ -7,6 +7,7 @@ Table of Contents:
 - [[Software Product Lines|Related-Work#software-product-lines]]
 - [[Specware|Related-Work#Specware]]
 - [[Literate Programming|Related-Work#literate-programming]]
+- [[org-mode|Related-Work#org-mode]]
 
 ## Draco
 
@@ -173,4 +174,24 @@ The strengths are:
 The weaknesses are:
 - in a way, still focuses on code! While small-scale design can be explained this way, things like requirements and tests are not as first-class
 - documents an implementation, hard to do families and vary the language
+- does not facilitate re-use of ideas
+
+## org-mode
+
+### Description
+
+As wikipedia says, [org-mode](https://en.wikipedia.org/wiki/Org-mode) is "a document editing, formatting, and organizing mode, designed for [notes](https://en.wikipedia.org/wiki/Note-taking), [planning](https://en.wikipedia.org/wiki/Project_planning), and [authoring](https://en.wikipedia.org/wiki/Markup_language) within the [free software](https://en.wikipedia.org/wiki/Free_software) [text editor](https://en.wikipedia.org/wiki/Text_editor) [Emacs](https://en.wikipedia.org/wiki/Emacs)", but also "Almost orthogonally, Org Mode has functionalities aimed at executing code in various external languages; these functionalities form org-babel."  For Drasil, it is really org-babel which is more interesting. It allows *literate programming* as well as *reproducible research*.
+
+### Analysis
+
+org-mode has all the pros of literate programming (via [Babel](https://orgmode.org/worg/org-contrib/babel/index.html), nicely described in [this paper](https://www.jstatsoft.org/index.php/jss/article/view/v046i03/557) ) and removes some of the cons. More specifically
+
+Pros:
+- all of those of Literate Programming
+- allows mixing of multiple language and ideas (so includes testing, for example)
+- does not focus on code
+- includes various things around process (to-do lists), linking, and personal wiki.
+
+Cons:
+- tied in to emacs
 - does not facilitate re-use of ideas
