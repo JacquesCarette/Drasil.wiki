@@ -5,6 +5,7 @@ Table of Contents:
 - [[DMS|Related-Work#dms]]
 - [[GLisp|Related-Work#glisp]]
 - [[Software Product Lines|Related-Work#software-product-lines]]
+- [[Specware|Related-Work#Specware]]
 - [[Literate Programming|Related-Work#literate-programming]]
 
 ## Draco
@@ -113,6 +114,47 @@ Of the other ideas:
 - 'Scalable software libraries' is great for 1993, but other than the goal, the rest is essentially obsolete.
 
 Basically, some of the work is flawed (!!!) because it tries to be useful on a short-term basis, and thus is mired in (at the time of writing the papers) tools, development practices and programming languages. Commendable indeed, but we're trying to see what we can do if we try for long-term.
+
+## Specware
+
+What is really included here is both [SpecWare](https://www.kestrel.edu/research/specware/) and its extension [DesignWare](https://www.kestrel.edu/people/smith/pub/ctcs.pdf)
+
+### Description
+
+From its own web page (i.e. everything below is a direct quote):
+Specware is
+* a **design tool**, because it can represent and manipulate designs for complex systems
+* a **(higher order) logic**, because it can describe concepts in a formal language with rules of deduction
+* a **specification language**, for expressing functional programs as well as safety and security constraints
+* a **transformation system and library**, for deriving high assurance software
+* a **database**, because it can store and manipulate collections of concepts, facts, and relationships
+
+Specware can
+* be used to develop **domain theories**
+* be used to develop **code from specifications, with machine-checkable proofs of correctness**
+* be used to develop **specifications from code**
+
+### Analysis
+
+SpecWare contains a huge wealth of ideas that we'd like to borrow.
+
+Pros:
+- takes specification seriously
+- based on successive refinement
+- backed by real theory
+- has been used to do 'real things'
+- can generate code in multiple languages
+- has proofs of correctness
+- is **self-specified** !!
+
+Cons:
+- still doesn't take documentation seriously enough
+- puts its theory "up front", which is a real drawback
+- doesn't generate all the artifacts
+
+Context forces:
+- was proprietary for a long time
+- only works on mac/linux. Tied in to Emacs.
 
 ## Literate Programming
 
