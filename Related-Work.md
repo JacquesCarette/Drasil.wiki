@@ -10,6 +10,8 @@ Table of Contents:
 - [[org-mode|Related-Work#org-mode]]
 - [[Notebooks|Related-Work#notebooks]]
 
+The work above is 'related' in the sense that there is some overlap of goals. Other work is better classified as [inspiring our design](Inspiration).
+
 ## Draco
 
 ### Description
