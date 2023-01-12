@@ -115,3 +115,20 @@ Of the other ideas:
 Basically, some of the work is flawed (!!!) because it tries to be useful on a short-term basis, and thus is mired in (at the time of writing the papers) tools, development practices and programming languages. Commendable indeed, but we're trying to see what we can do if we try for long-term.
 
 ## Literate Programming
+
+### Description
+
+The ideas are well described on the [Literate Programming](https://en.wikipedia.org/wiki/Literate_programming) Wikipedia page.
+
+### Analysis
+
+The strengths are:
+- takes documentation seriously
+- does not 'obey' the underlying PL's idea of order to explain things
+- produces pretty results
+- does allow re-use of some chunks
+
+The weaknesses are:
+- in a way, still focuses on code! While small-scale design can be explained this way, things like requirements and tests are not as first-class
+- documents an implementation, hard to do families and vary the language
+- does not facilitate re-use of ideas
