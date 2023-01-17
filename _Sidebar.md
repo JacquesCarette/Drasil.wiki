@@ -59,6 +59,7 @@
   * [Jason: Typed Exprs](Typed-Exprs)
   * [Sam: Chunk Investigation](Chunk-Investigation)
     * [Chunk Observations](Chunk-Observations)
+      * [When to Use Maybe](When-to-Use-Maybe)
       * [How Should We Handle Abbreviations?](How-Should-We-Handle-Abbreviations?)
     * [DefinedQuantityDict](DefinedQuantityDict)
     * [Concept Chunk (and Related Chunks)](Concept-Chunk-(and-Related-Chunks))
