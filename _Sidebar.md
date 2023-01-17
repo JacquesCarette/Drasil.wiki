@@ -58,6 +58,7 @@
 * WIP Projects
   * [Jason: Typed Exprs](Typed-Exprs)
   * [Sam: Chunk Investigation](Chunk-Investigation)
+    * [Chunk Observations](Chunk-Observations)
     * [DefinedQuantityDict](DefinedQuantityDict)
     * [Concept Chunk (and Related Chunks)](Concept-Chunk-(and-Related-Chunks))
     * [UnitalChunk](UnitalChunk)
