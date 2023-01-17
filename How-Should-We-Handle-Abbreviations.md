@@ -4,18 +4,7 @@ _Migrated from [#3196](https://github.com/JacquesCarette/Drasil/issues/3196)._
 
 # `Maybe` Abbreviations
 
-Abbreviations shouldn't be required, since a lot of knowledge is well-defined but doesn't possess an abbreviation. However, when abbreviations exist, they should be used. From a pure programming point-of-view, that seems to scream for `Maybe`, but we've learned that this is not a good solution. It seems that a better solution seems to lie at the "knowledge retrieval" stage, where we can have functions that retrieve abbreviations if they exist, and our code should deal with the fact that abbreviations are not always present.
-
-## Classy Abbreviations
-
-`Maybe` can be used:
-
-1. in the data representation
-2. in what the data accessors return
-
-So we'd have `HasX` classy-lenses and `MayHaveX` classy-lenses. We could have instances of `MayHaveX` for all sorts of things where we already know there is no X but where asking the question isn't silly. **We do need to be careful to not implement `MayHaveX` where the question should not be asked.**
-
-From the point of view of our usage, lenses are just polymorphic getters. We want to be able to "get X" from some representation without caring how X is embedded in the data we've been handed, as long as we're promised that X is in there somewhere.
+Abbreviations shouldn't be required, since a lot of knowledge is well-defined but doesn't possess an abbreviation. However, when abbreviations exist, they should be used. From a pure programming point-of-view, that seems to scream for `Maybe`, but we've learned that this is not a good solution. It seems that a better solution seems to lie at the "knowledge retrieval" stage, where we can have functions that retrieve abbreviations if they exist, and our code should deal with the fact that abbreviations are not always present. (See [When to Use Maybe](https://github.com/JacquesCarette/Drasil/wiki/When-to-Use-Maybe).)
 
 # Chunks that are Guaranteed to Have an Abbreviation?
 
