@@ -1,7 +1,7 @@
 The word "attribute" comes from [Formal Concept Analysis](https://en.wikipedia.org/wiki/Formal_concept_analysis). Our context is different: we don't have what they call "objects" as pre-defined. Rather we are trying to discover our objects, by seeing them as those things that share a similar collection of attributes!
 
 Investigating this, we drew the following diagram:
-![diagram](https://user-images.githubusercontent.com/1855141/219480019-bb2d65d7-52f9-41cc-afa0-c39ba7704565.jpg).
+![diagram](https://user-images.githubusercontent.com/1855141/219480019-bb2d65d7-52f9-41cc-afa0-c39ba7704565.jpg). Similar information is contained in Sam's [Chunk Observations](https://github.com/JacquesCarette/Drasil/wiki/Chunk-Observations).
 
 It makes sense to summarize the attributes here in plain text too, annotated with their type, along with some commentary:
 
@@ -24,3 +24,11 @@ It makes sense to summarize the attributes here in plain text too, annotated wit
 16. unit definition :: UnitDefn
 17. unit symbol :: UnitSymbol
 18. contributing units :: [ UID ]
+
+We want to know which combinations are actually possible, and how do these occur in practice. Because these occur most naturally inside chunks, we need to know what constructors we have, and which ones are actually used, and by whom. There might be constructors used only internally, for example.
+
+Rather than listing the chunks, what I'll list are the information combinations that seem to be possible. So {1} and {1,2} but not {1, 2?}.
+- {1}
+  - `nc :: String -> NP -> NamedChunk`
+  - `ncUID :: UID -> NP -> NamedChunk`
+- {2}
