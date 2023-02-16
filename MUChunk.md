@@ -1,3 +1,5 @@
+**Note:** Everything in this page seems to be obsolete. Will likely get deleted soon.
+
 ## The Requirements ##
 
 We have, in our specifications, tables of quantities.
