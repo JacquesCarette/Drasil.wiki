@@ -34,6 +34,18 @@ Rather than listing the chunks, what I'll list are the information combinations 
 - {1, 2}
   - sort of: `mkIdea :: String -> NP -> Maybe String -> IdeaDict` (used and abused in drasil-metadata, drasil-example (glassbr) and correctly in drasil-data)
   - sort of: `mkIdeaUID :: UID -> NP -> Maybe String -> IdeaDict` (only used internally in Chunk.Quantity)
-- {1, 4}
-  
+  - sort of: commonIdea (see at {1,2,4} for sig) is used with `[]` in drasil-website, drasil-example, drasil-data and in Chunk.Concept)
+  - sort of: commonIdeaWithDict (see at {1,2,4} for sig) is used with `[]` in drasil-example)
+- {1, 3}
+  - `dcc :: String -> NP -> String -> ConceptChunk` (internal (a lot), example, data)
+  - `dccWDS :: String -> NP -> Sentence -> ConceptChunk` (internal, example, data)
 - {1, 2, 4} 
+  - `commonIdea :: String -> NP -> String -> [UID] -> CI` (abused everywhere it is used! See above)
+  - `commonIdeaWithDict :: String -> NP -> String -> [IdeaDict] -> CI` (drasil-example, drasil-theory, drasil-data)
+- {1, 2, 3}
+  - `dcc' :: String -> NP -> String -> String -> CommonConcept` (example, few)
+  - `dccWDS' :: String -> NP -> Sentence -> String -> CommonConcept` (never)
+  - `cc :: Idea c => c -> String -> ConceptChunk` (will grab what is in the idea, which could be just {1}) (very little)
+  - cc' (example and internal)
+  
+
