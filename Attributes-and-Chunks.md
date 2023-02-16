@@ -29,6 +29,9 @@ We want to know which combinations are actually possible, and how do these occur
 
 Rather than listing the chunks, what I'll list are the information combinations that seem to be possible. So {1} and {1,2} but not {1, 2?}.
 - {1}
-  - `nc :: String -> NP -> NamedChunk`
-  - `ncUID :: UID -> NP -> NamedChunk`
-- {2}
+  - `nc :: String -> NP -> NamedChunk` (used a little in examples, some internally, lots in drasil-data)
+  - `ncUID :: UID -> NP -> NamedChunk` (used only internally; should probably be deleted)
+- {1, 2}
+  - sort of: `mkIdea :: String -> NP -> Maybe String -> IdeaDict` (used and abused in drasil-metadata, drasil-example (glassbr) and correctly in drasil-data)
+  - sort of: `mkIdeaUID :: UID -> NP -> Maybe String -> IdeaDict` (only used internally in Chunk.Quantity)
+  
