@@ -34,4 +34,6 @@ Rather than listing the chunks, what I'll list are the information combinations 
 - {1, 2}
   - sort of: `mkIdea :: String -> NP -> Maybe String -> IdeaDict` (used and abused in drasil-metadata, drasil-example (glassbr) and correctly in drasil-data)
   - sort of: `mkIdeaUID :: UID -> NP -> Maybe String -> IdeaDict` (only used internally in Chunk.Quantity)
+- {1, 4}
   
+- {1, 2, 4} 
