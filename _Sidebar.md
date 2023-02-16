@@ -23,6 +23,7 @@
   * [Folders](Folder-layout)
   * [Quantifying Productivity and Ease of Use](Quantifying-Productivity-and-Ease-of-Use)
 * Design
+  * [Attributes and Chunks](Attributes-and-Chunks)
   * [Attributes of Datatypes](Attributes-of-Data-Types)
   * [Code Generation](Code-Generation)
   * [Design Choices](Design-Choices)
