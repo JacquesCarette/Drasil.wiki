@@ -1,4 +1,4 @@
-The word "attribute" comes from [Formal Concept Analysis](https://en.wikipedia.org/wiki/Formal_concept_analysis). Our context is different: we don't have what they call "objects" as pre-defined. Rather we are trying to discover our objects, by seeing them as those things that share a similar collection of attributes!
+The word "attribute" comes from [Formal Concept Analysis](https://en.wikipedia.org/wiki/Formal_concept_analysis). Our context is different: we don't have what they call "objects" as pre-defined. Rather we are trying to discover our objects, by seeing them as those things that share a similar collection of attributes! Do see the [[Nuggets]] page for related thoughts.
 
 Investigating this, we drew the following diagram:
 ![diagram](https://user-images.githubusercontent.com/1855141/219480019-bb2d65d7-52f9-41cc-afa0-c39ba7704565.jpg). Similar information is contained in Sam's [Chunk Observations](https://github.com/JacquesCarette/Drasil/wiki/Chunk-Observations).
