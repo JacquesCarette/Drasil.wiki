@@ -22,3 +22,4 @@ Stuff to add in. I asked for some leads on references on Mastodon, and I got:
 - some terms that might help you find what you're looking for: usage-based, cognitive-functional, (trans)languaging, linguistic repertoire
 - look into studies around the bouba/kiki effect 
 - On language as a convention, I can recommend Millikan (1998) "Language conventions made simple"
+- David Lewis, "Conventions: A Philosophical Study"
