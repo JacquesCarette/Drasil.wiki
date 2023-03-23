@@ -23,3 +23,4 @@ Stuff to add in. I asked for some leads on references on Mastodon, and I got:
 - look into studies around the bouba/kiki effect 
 - On language as a convention, I can recommend Millikan (1998) "Language conventions made simple"
 - David Lewis, "Conventions: A Philosophical Study"
+- Lakoff and Johnson, [Metaphors we live by](https://en.wikipedia.org/wiki/Metaphors_We_Live_By)
