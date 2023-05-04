@@ -83,7 +83,7 @@ This section will serve as a roadmap for the [Workflow](Workflow) article. Pleas
 
 In the [Workflow](Workflow) article, there is a section detailing the [GitHub Workflow](https://github.com/JacquesCarette/Drasil/wiki/Workflow#github-workflow) including branches, pull requests, and merging to `master`. There are also some notes about [Continuous Integration (CI)](https://github.com/JacquesCarette/Drasil/wiki/Workflow#continuous-integration-ci---github-actions--builds--tests) as a system for automating checks on GitHub to make sure Drasil compiles after any changes. In addition, the article details the process of [making changes](https://github.com/JacquesCarette/Drasil/wiki/Workflow#making-changes) to the Drasil repo, and [updating the stable folder](https://github.com/JacquesCarette/Drasil/wiki/Workflow#updating-stable-folder) to reflect any changes in generated artifacts. 
 
-Note: If changes are made that intentionally modify the generated documentation/code, it is imperative to update the stable folder in order to prevent any CI errors. Further information on how to accomplish this can be found in the Workflow article linked above.
+Note: If changes are made that intentionally modify the generated documentation/code, it is imperative to [update the stable folder](https://github.com/JacquesCarette/Drasil/wiki/Workflow#updating-stable-folder) in order to prevent any CI errors.
 
 ## Editing this Wiki
 You can either use GitHub's webpage to update the wiki, or, like Drasil, you can clone the wiki project locally, and edit it with your preferred code editor; simply run the following in your shell:
