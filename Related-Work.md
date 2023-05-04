@@ -9,6 +9,7 @@ Table of Contents:
 - [[Literate Programming|Related-Work#literate-programming]]
 - [[org-mode|Related-Work#org-mode]]
 - [[Notebooks|Related-Work#notebooks]]
+- [[Concept Centric Development|Related-Work#concept-centric]]
 
 The work above is 'related' in the sense that there is some overlap of goals. Other work is better classified as [inspiring our design](Inspiration).
 
@@ -210,3 +211,7 @@ Cons:
 A naive look might it seem like it's a mixture of literate programming and org-mode. Unfortunately, the concept of 'chunk' doesn't really exist, so the explanations much still revolve around the computational kernel's idea of how to structure code. 
 
 The obvious strength there is being able to bundle up everything in one place, which is why many champions of reproducible science like them so much. Unfortunately notebooks don't scale very well, nor do they enable easy reuse. There are other issues as well which aren't inherent to notebooks per se, but to the fact that most kernels are stateful.
+
+## Concept centric
+
+This is laid out in the paper [Concept-centric Software Development](https://arxiv.org/abs/2304.14975). While it has much going to it, it is too software-focused. We prefer things more along the lines of [Domain Driven Design](https://en.wikipedia.org/wiki/Domain-driven_design), though that too is flawed. [Domain Specific Modelling](https://en.wikipedia.org/wiki/Domain-specific_modeling) is likely closer to the mark.
