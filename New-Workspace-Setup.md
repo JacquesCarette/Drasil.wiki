@@ -22,7 +22,7 @@ Optionally, some functions will be limited without:
 We commonly use [`GNU Make`](https://www.gnu.org/software/make/) to simplify many of our common compilation and testing steps for Drasil. Additionally, we use `git` for source code management.
 
 Git is a version control system for collaboratively building software with others. Using git, you may distribute and contribute software source code, with a full version history of the source project. We use git for collaborating development efforts on Drasil. In addition to the bountiful publicly available [documentation](https://guides.github.com/introduction/git-handbook/) on using `git`, we also have our own primer [Git2Know](https://github.com/JacquesCarette/Drasil/wiki/Git2Know-for-Drasil) document.
-
+ 
 If you're using a Mac or Linux based computer, you will likely already have a terminal. Mac users may press `Apple Logo + SPACE` and search for "Terminal" to use it. Linux users may use their terminal and shell of their choice, but should use something that is compatible with BASH or ZSH.
 
 ### Installation
@@ -45,6 +45,14 @@ The rest of the steps in this guide will assume that you are using Cygwin as you
 
 ##### Unicode Support (Important)
 Unfortunately, it seems that Cygwin, Git Bash, and Windows still have issues with UTF-8 encoding, resulting in odd errors in development and empty characters appearing in the Cygwin/Git Bash shell windows. To resolve this issue, each time you open up Cygwin/Git Bash, you will need to run `chcp.com 65001` or `chcp 65001` so as to change the encoding of the terminal to UTF-8.
+
+##### 7-Zip
+If you are using Git Bash you will need [7-Zip](https://www.7-zip.org/). Download and run the installer from their website.
+
+Alternatively, if you have [Chocolatey](https://chocolatey.org/install) installed, you can open up a new command line as an administrator and run the following command:
+```
+choco install 7zip.install
+```
 
 #### Mac
 
