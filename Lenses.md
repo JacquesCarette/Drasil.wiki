@@ -4,10 +4,10 @@ Perhaps a more programming-oriented way of thinking about [chunks](Chunks) is to
 So how do we actually make a lens? Most of the time, the `Control.Lens` package does all of the hard work for you! We first start with our record type, for simplicity, we will use something like:
 ```Haskell
 data MyFirstProgram = FirstProgram {
-    _hello :: String
+    _hello :: String,
     _world :: String
 }
-makeLenses''
+makeLenses ''MyFirstProgram
 ```
 Defining this type so we can use it in a variable looks something like this:
 ```Haskell
