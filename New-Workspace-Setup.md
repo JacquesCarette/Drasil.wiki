@@ -341,7 +341,7 @@ The first command will ensure that all of the packages are up do date, and the s
 Download the executable installer for Inkscape ([64-bit](https://inkscape.org/release/1.1/windows/64-bit/) or [32-bit](https://inkscape.org/release/1.1/windows/32-bit/)), run the file, and follow the instructions on screen. Make sure you add Inkscape to your `PATH` when the installer asks. If the installer cannot automatically add Inkscape to you `PATH` or if you already have Inkscape without using the `PATH`, please follow [these instructions](https://tex.stackexchange.com/a/523685).
 
 #### Mac
-Download the [disk image for Inkscape](https://inkscape.org/release/inkscape-1.1/mac-os-x/1010-1015/dl/), run the file, and follow the on-screen instructions.
+Download the [disk image for Inkscape](https://inkscape.org/release/inkscape-1.1/mac-os-x/1010-1015/dl/), run the file, and follow the on-screen instructions. Enabling command line access to inkscape may require adding the path to inkscape to the PATH environment variable.
 
 ## Graphviz
 In Drasil, Graphviz is used to render generated `dot` graphs. These are used in creating traceability graphs to parallel the traceability matrices of the generated SRS documents. In addition, they are used to create dependency graphs for Drasil's class, type, and module structure.
