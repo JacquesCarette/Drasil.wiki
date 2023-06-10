@@ -1,0 +1,55 @@
+# Meeting Summary for June 7th, 2023
+
+Originally, "chunks" were captured through a nesting egg structure, where a
+hierarchy of extensions on an essential base (e.g., a noun phrase) defines a
+single chunk. This has been the working model of defining in Drasil, but has
+drawbacks in practice, primarily with ergonomics (it requires a complex network
+of types which is difficult to debug and analyze). [@JacquesCarette
+analyzed](https://github.com/JacquesCarette/Drasil/wiki/Attributes-and-Chunks)
+the existing chunk hierarchy, resulting in groups of chunks that were highly
+related. However, we encountered difficulties in recreating the explanation
+behind the division of the chunks, leading us to reevaluate their existence.
+
+## Objective
+
+This meeting focused on the first pool found by @JacquesCarette's analysis (a-f
+on the whiteboard figure --
+[`NamedChunk`](https://github.com/JacquesCarette/Drasil/blob/ad9a64f442cf76f2bd52534d9eff797a8f734564/code/drasil-lang/lib/Language/Drasil/Chunk/NamedIdea.hs#L34-L43),
+[`IdeaDict`](https://github.com/JacquesCarette/Drasil/blob/ad9a64f442cf76f2bd52534d9eff797a8f734564/code/drasil-lang/lib/Language/Drasil/Chunk/NamedIdea.hs#L67-L75),
+[`CommonIdea`](https://github.com/JacquesCarette/Drasil/blob/ad9a64f442cf76f2bd52534d9eff797a8f734564/code/drasil-lang/lib/Language/Drasil/Chunk/CommonIdea.hs#L21-L28),
+[`ConceptChunk`](https://github.com/JacquesCarette/Drasil/blob/ad9a64f442cf76f2bd52534d9eff797a8f734564/code/drasil-lang/lib/Language/Drasil/Chunk/Concept/Core.hs#L28-L36),
+[`ConceptInstance`](https://github.com/JacquesCarette/Drasil/blob/ad9a64f442cf76f2bd52534d9eff797a8f734564/code/drasil-lang/lib/Language/Drasil/Chunk/Concept/Core.hs#L71-L79),
+and
+[`CommonConcept`](https://github.com/JacquesCarette/Drasil/blob/ad9a64f442cf76f2bd52534d9eff797a8f734564/code/drasil-lang/lib/Language/Drasil/Chunk/Concept/Core.hs#L51-L54))
+
+## Analysis
+
+The focus around these chunks is to teach Drasil about _names_. Names are used
+for at least a few things: giving an identifier to particular concept,
+unambiguously reusing and referring to that concept, and enabling pattern
+discovery in usage thereof. The chunks allow for names to have abbreviations,
+domains, definitions, and classifications but with extra plumbing around the
+declaration for flexibility. However, this flexibility is costly to maintain.
+
+## Results
+
+We quickly deemed that this particular group of chunks was too similar to be
+unique, and that maintaining the unique chunk types took too much effort for
+little added benefit. As such, we decided to merge them (gradually) into a
+single chunk based on `NamedChunk`, which we decided to call `Concepts`.
+
+### Concepts
+
+A “Concept” is a noun phrase that denotes _something_ (anything!). Ones that are
+explainable have a _definition_ in natural language (e.g., English). Sometimes
+they have _abbreviations_ (such as NASA), and _domains_ and/or _classifications_
+of which they belong (such as Astronomy and Public Organizations). Concepts
+should be used to capture noun phrases that we expect to use (and reuse) or when
+we want to discover patterns of their usage.
+
+### Action Items
+
+1. Merge `NamedChunk` and `IdeaDict` into a single type. All `NamedChunk`s can
+   become `IdeaDict`s without issue.
+2. <<pending @JacquesCarette's analysis>>
+
