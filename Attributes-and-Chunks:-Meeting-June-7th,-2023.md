@@ -64,3 +64,9 @@ we want to discover patterns of their usage.
 1. Merge `NamedChunk` and `IdeaDict` into a single type. All `NamedChunk`s can
    become `IdeaDict`s without issue.
 2. <<pending @JacquesCarette's analysis>>
+
+## Meeting Blackboard Notes
+
+![20230607_152644](https://github.com/JacquesCarette/Drasil/assets/1627302/ce81c84a-04fc-4ef5-af5b-46d108889aab)
+![20230607_152641](https://github.com/JacquesCarette/Drasil/assets/1627302/9897023d-f7c0-41e4-9b9e-782c9799f368)
+![20230607_152650](https://github.com/JacquesCarette/Drasil/assets/1627302/31953d60-ac90-495a-8ce9-719653170c98)
