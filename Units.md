@@ -12,5 +12,7 @@ These are notes around the topic of units that need to be reorganized.
 The [SI page](https://en.wikipedia.org/wiki/International_System_of_Units) contains the following extremely important paragraph:
 > On the other hand, several different quantities may share the same coherent SI unit. For example, the joule per kelvin (symbol J/K) is the coherent SI unit for two distinct quantities: [heat capacity](https://en.wikipedia.org/wiki/Heat_capacity) and [entropy](https://en.wikipedia.org/wiki/Entropy); another example is the ampere, which is the coherent SI unit for both [electric current](https://en.wikipedia.org/wiki/Electric_current) and [magnetomotive force](https://en.wikipedia.org/wiki/Magnetomotive_force). This is why it is important not to use the unit alone to specify the quantity
 
+Another example is the units of work (N m) and the units of torque (N m).  Both [work and torque](https://www.khanacademy.org/science/physics/torque-angular-momentum/torque-tutorial/a/torque) have the same fundamental units, but torque is a vector quantity, while work is a scalar.
+
 There is an accompanying footnote also of interest
 > As the SI Brochure states,[[1]](https://en.wikipedia.org/wiki/International_System_of_Units#cite_note-SIBrochure9thEd-1): 140  this applies not only to technical texts, but also, for example, to measuring instruments (i.e. the instrument read-out needs to indicate both the unit and the quantity measured).
