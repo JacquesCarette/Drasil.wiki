@@ -49,6 +49,7 @@
   * [Productivity](Productivity)
   * [Reuse](Reuse)
   * [Formal Concept Analysis](Formal-Concept-Analysis)
+  * [Generative Programming](Generative-Programming)
 * Misc.
   * [Journals and Societies](Journals-and-Societies)
   * [Miscellaneous Ideas](Miscellaneous-ideas)
