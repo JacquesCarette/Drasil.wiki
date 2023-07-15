@@ -160,7 +160,7 @@ easy and it would give another nice example.  We could incorporate it into the g
 Moreover, Markdown would give us a nice example of an internal program family, since there are several
 variants including the GitHub Flavoured Markdown and Markdown Extra.
 
-## Automatic Check for Completeness, Correctness and Consistency
+## Automatic Check for Completeness, Correctness, and Consistency
 
 If information is missing, Drasil should inform the user.  The following
 information can be checked:
@@ -180,7 +180,21 @@ information can be checked:
   one requirement.  Automatic generation of the traceability between
   requirements and instance models will help determine whether this is a
   realistic check.
-- Add "sanity checkers" to review the Drasil code. These checkers should prevent "silly" mistakes. For instance, if there is a min and a max specified for data constraints, the min should be less than (or equal to?) the max.
+- Add "sanity checkers" to review the Drasil code. These checkers should
+  prevent "silly" mistakes. For instance, if there is a min and a max specified
+  for data constraints, the min should be less than (or equal to?) the max.
+- Check for words that are usually indicative of a problem with a specification
+  document. The first three come from Ron Patton in the 2nd edition of _Software
+  Testing_ while the last one comes from Dr. Smith.
+  - **Potentially unrealistic:** always, every, all, none, every, certainly,
+    therefore, clearly, obviously, evidently
+  - **Potentially vague:** some, sometimes, often, usually, ordinarily,
+    customarily, most, mostly, good, high-quality, fast, quickly, cheap,
+    inexpensive, efficient, small, stable
+  - **Potentially incomplete:** etc., and so forth, and so on, such as, handled,
+    processed, rejected, skipped, eliminated, if . . . then . . . (without "else"
+    or "otherwise")
+  - **Potentially nonatomic:** and (in requirements)
 
 It should be possible to turn the checks off, since there could be
 cases where the user wants to ignore the warnings.
