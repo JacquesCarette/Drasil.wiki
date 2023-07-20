@@ -12,3 +12,26 @@ This following list provides readings for generative programming (in relative de
 10. [Partially-Static Data as Free Extension of Algebras](https://www.cl.cam.ac.uk/~jdy22/papers/partially-static-data-as-free-extension-of-algebras.pdf) (Yallop, Von Glehn, Kammar 2018)
 11. [The Three Projections of Doctor Futamura](http://blog.sigfpe.com/2009/05/three-projections-of-doctor-futamura.html) (Sigfpe 2009)
 12. [Is there a fourth Futamura projection?](https://dl.acm.org/doi/pdf/10.1145/1480945.1480954) (Glück 2009)
+
+This [topic list](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/blob/git-svn/GradStudents/Peter/ReadingTopics_GP.md)
+for Generative programming is good:
+1. Generators
+1. Interpreters
+1. Staging
+1. DSLs
+1. Quasi-quotations
+1. Templates
+1. AST transformations
+1. Compile-time reflection
+1. Traits
+1. Class composition
+1. Rewrite systems
+1. Partial evaluation
+1. Nameless de Bruijn binding constructs
+1. Lightweight codular staging
+1. Class morphing
+1. Splicing binders
+1. AOP techniques to achieve separation of concerns
+1. Parameterizing over types (generic programming)
+1. Feature modeling - domain engineering
+1. Composition vs. transformation generation
