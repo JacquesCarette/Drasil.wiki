@@ -58,7 +58,7 @@ choco install 7zip.install
 
 The Drasil directory structure relies on symbolic links. Windows 10/11 has support for this, but it needs to be enabled.
 1. Enable Developer Mode. On Windows 11, this is under Settings -> Privacy & Security -> For developers. On Windows 10, this is under Settings -> Update & Security -> For developers.
-2. Enable symbolic link support in Git. Run `git config --global core.symlinks true`. If you already cloned the Drasil repository at this point, you need to delete it and clone it again for the setting to take effect.
+2. Enable symbolic link support in Git. Run `git config --global core.symlinks true` in the terminal. If you already cloned the Drasil repository at this point, you need to delete it and clone it again for the setting to take effect.
 
 #### Mac
 
