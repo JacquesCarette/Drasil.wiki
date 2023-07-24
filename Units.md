@@ -16,3 +16,8 @@ Another example is the units of work (N m) and the units of torque (N m).  Both 
 
 There is an accompanying footnote also of interest
 > As the SI Brochure states,[[1]](https://en.wikipedia.org/wiki/International_System_of_Units#cite_note-SIBrochure9thEd-1): 140  this applies not only to technical texts, but also, for example, to measuring instruments (i.e. the instrument read-out needs to indicate both the unit and the quantity measured).
+
+---
+
+Here are some relevant papers:
+- [Digital Representation of Scales and Units for Temperature and Related Quantities](https://www.researchgate.net/profile/Blair-Hall/publication/372138956_Digital_Representation_of_Scales_and_Units_for_Temperature_and_Related_Quantities/links/64a648f2c41fb852dd555cd3/Digital-Representation-of-Scales-and-Units-for-Temperature-and-Related-Quantities.pdf)  The principal point here is 'scale', but it also introduces a so-called "M-layer" which is more about *quantities* themselves.
