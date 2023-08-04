@@ -1,13 +1,13 @@
 ## Introduction
 
 This investigation was started to analyze the uses of the abbreviation functions within Drasil. The functions that were analyzed as a part of this investigation are as follows:
--	`getAcc` -> <hyperlink for `getAcc` section>
--	`getAccStr` -> <hyperlink for `getAccStr` section>
--	getA -> No Change suggested.
--	`abrv` -> <hyperlink for `abrv` section>
--	`prependAbrv` -> <hyperlink for `prependAbrv` section>
+-	[`getAcc`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#getacc)
+-	[`getAccStr`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#getaccstr)
+-	`getA` -> No Change suggested.
+-	[`abrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#abrv)
+-	[`prependAbrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#prependabrv)
 
-NOTE: A much more detailed discussion is present in https://github.com/JacquesCarette/Drasil/issues/3472.
+NOTE: A much more detailed discussion is present at [#3472](https://github.com/JacquesCarette/Drasil/issues/3472).
 
 ## Methods used:
 
@@ -21,17 +21,29 @@ NOTE: A much more detailed discussion is present in https://github.com/JacquesCa
 
 It is defined as the following:
 
-https://github.com/JacquesCarette/Drasil/blob/d5a8ce9274f0399de0d0e1bbfad69d45d8501c0e/code/drasil-lang/lib/Language/Drasil/Chunk/CommonIdea.hs#L51-L52
+```Haskell
+-- | Get abbreviation in 'Sentence' form from a 'CI'.
+getAcc :: CI -> Sentence
+getAcc = S . abrv
+```
 
 This can easily be removed and can be replaced with S . `abrv` in each of its occurrences, however, since it is used in 52 different instances, the suggestion to keep it was made.
+
+***
 
 ### `getAccStr`
 
 `getAccStr` is only used once and is defined as the following:
 
-https://github.com/JacquesCarette/Drasil/blob/d5a8ce9274f0399de0d0e1bbfad69d45d8501c0e/code/drasil-lang/lib/Language/Drasil/Chunk/CommonIdea.hs#L55-L56
+```Haskell
+-- | Get abbreviation in 'String' form from a 'CI'.
+getAccStr :: CI -> String
+getAccStr = abrv
+```
 
 This function should be removed and its use must be replaced with `abrv` as it performs the same functionality as `abrv`.
+
+***
 
 ### `abrv`
 
@@ -39,7 +51,13 @@ The `abrv` function was used in 40 different places.
 
 It is defined as the following:
 
-https://github.com/JacquesCarette/Drasil/blob/d5a8ce9274f0399de0d0e1bbfad69d45d8501c0e/code/drasil-lang/lib/Language/Drasil/Classes.hs#L72-L76
+```Haskell
+-- | CommonIdea is a 'NamedIdea' with the additional
+-- constraint that it __must__ have an abbreviation.
+class NamedIdea c => CommonIdea c where
+  -- | Introduces abrv which necessarily provides an abbreviation.
+  abrv :: c -> String
+```
 
 In 19 different instances, the functionality of `abrv` was misused and the function was replaced by `programName` to improve traceability and readability.
 
@@ -49,11 +67,17 @@ For some of the examples, we may prefer to keep `abrv` because it is used on the
 
 For a much more detailed discussion, visit [here](https://github.com/JacquesCarette/Drasil/issues/3472#issuecomment-1638883175)
 
+***
+
 ### `prependAbrv`
 
 `prependAbrv` is used in 12 different instances. It is defined as the following:
 
-https://github.com/JacquesCarette/Drasil/blob/2fa75082389442d317e0c63ad92d9d3879121a33/code/drasil-lang/lib/Language/Drasil/Chunk/CommonIdea.hs#L58-L60
+```Haskell
+-- | Prepends the abbreviation from a 'CommonIdea' to a 'String'.
+prependAbrv :: CommonIdea c => c -> String -> String
+prependAbrv c s = abrv c ++ (':' : repUnd s)
+```
 
 All of the cases of `prependAbrv` occur in the following four files: `DataDefintion.hs`, `GenDefn.hs`, `InstanceModel.hs`, and `Theory.hs`.
 
@@ -61,11 +85,20 @@ In all cases, `prependAbrv` is used to create labels for the Data Definitions, G
 
 An example of a place where `prependAbrv` is used is the following: 
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-theory/lib/Theory/Drasil/GenDefn.hs#L70-L74
+```Haskell
+-- | Smart constructor for general definitions with no references.
+gdNoRefs :: IsUnit u => ModelKind ModelExpr -> Maybe u ->
+  Maybe Derivation -> String -> [Sentence] -> GenDefn
+gdNoRefs mkind u derivs sn_ = 
+  GD mkind (fmap unitWrapper u) derivs [] (shortname' $ S sn_) (prependAbrv genDefn sn_)
+```
 
 Usage of the function in which `prependAbrv` is used in an example is the following:
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-example/dblpend/lib/Drasil/DblPend/GenDefs.hs#L33-L34
+```Haskell
+velXGD_1 :: GenDefn
+velXGD_1 = gdNoRefs (equationalModel' velXQD_1) (getUnit velocity) (Just velXDeriv_1) "velocityX1" [{-Notes-}]
+```
 
 `sn_` is just a `String` that takes in the name of the General Definition element. If `sn_` is replaced with any other string, then the output on the SRS documents will reflect that. However, that would only impact `RefName`. It would not impact the `RefBy` sections. This is because we obtain the `RefBy` by obtaining the `UID` from within the `RefBy` table and then obtain the reference from there.
 
@@ -81,17 +114,42 @@ However, when this appears in `RefBy`, it appears as the following:
 
 The following code block showcases how we obtain the references from the `RefBy`:
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-database/lib/Database/Drasil/ChunkDB.hs#L220-L226
+```Haskell
+-- | Translates a traceability map into a reference map.
+generateRefbyMap :: TraceMap -> RefbyMap
+generateRefbyMap = invert
+
+-- | Trace a 'UID' to referenced 'UID's.
+refbyLookup :: UID -> RefbyMap -> [UID]
+refbyLookup c = fromMaybe [] . Map.lookup c
+```
 
 The way references are formed is as follows:
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-theory/lib/Theory/Drasil/GenDefn.hs#L51-L61
+```Haskell
+-- | Finds the reference address of the 'GenDefn'.
+instance HasRefAddress      GenDefn where getRefAdd l = RP (prepend $ abrv l) (view ra l)
+-- | Finds the units of the 'GenDefn'.
+instance HasAdditionalNotes GenDefn where getNotes    = notes
+-- | Finds the units of the 'GenDefn'.
+instance MayHaveUnit        GenDefn where getUnit     = gdUnit
+-- | Finds the idea of a 'GenDefn' (abbreviation).
+instance CommonIdea         GenDefn where abrv _      = abrv genDefn
+-- | Finds the reference address of a 'GenDefn'.
+instance Referable          GenDefn where
+  refAdd      = view ra
+  renderRef l = RP (prepend $ abrv l) (refAdd l)
+```
 
 For forming references, it uses the `getRefAdd` function which first obtains the abbreviation and then uses the `prepend` function to prepend that abbreviation to its name which is obtained by `view ra l`. 
 
 The `prepend` is defined as the following:
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-lang/lib/Language/Drasil/Label/Type.hs#L67-L69
+```Haskell
+-- | Prepends a 'String' to an 'IRefProg'.
+prepend :: String -> IRefProg
+prepend s = RS s +::+ RS ":" +::+ Name
+```
 
 Since the abbreviation of any General Definition element is `GD`, `GD` is prepended to the name. Thus, `RefBy` is not affected by this. `Refname` is affected because it is just a title and not a referable link. 
 
@@ -99,9 +157,37 @@ Similar instances have been defined for Data Definitions, Instance Models and Th
 
 Another thing that I noticed when investigating `prependAbrv` is that `renderRef` is the same as `getRefAdd`. Maybe we should consider changing `renderRef` to `renderRef = getRefAdd` as is the case in the following instances:
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-lang/lib/Language/Drasil/Document/Core.hs#L103-L121
+```Haskell
+-- | Finds the reference address contained in the 'Reference' of 'LabelledContent'.
+instance HasRefAddress LabelledContent where getRefAdd (LblC lb c) = RP (prependLabel c) $ getAdd $ getRefAdd lb
+-- | Access the 'RawContent' within the 'LabelledContent'.
+instance HasContents   LabelledContent where accessContents = ctype
+-- | Find the shortname of the reference address used for the 'LabelledContent'.
+instance HasShortName  LabelledContent where shortname = shortname . view ref
 
-https://github.com/JacquesCarette/Drasil/blob/8d5e8f8088bb87cd351d07f4104faae7fd49111f/code/drasil-lang/lib/Language/Drasil/Chunk/Concept/Core.hs#L74-L79
+-- | Access the 'RawContent' within the 'UnlabelledContent'.
+instance HasContents  UnlabelledContent where accessContents = cntnts
+
+-- | Access the 'RawContent' within 'Contents'.
+instance HasContents Contents where
+  accessContents f (UlC c) = fmap (UlC . (\x -> set cntnts x c)) (f $ c ^. cntnts)
+  accessContents f (LlC c) = fmap (LlC . (\x -> set ctype x c)) (f $ c ^. ctype)
+
+-- | Finds the reference information of 'LabelledContent'.
+instance Referable LabelledContent where
+  refAdd       = getAdd . getRefAdd
+  renderRef   = getRefAdd
+```
+
+```Haskell
+-- | Finds the reference address contained in a 'ConceptInstance'.
+instance HasRefAddress ConceptInstance where getRefAdd l = RP (defer (sDom $ cdom l) +::+ raw ":" +::+ name) (ra l)
+-- | Finds the reference information contained in a 'ConceptInstance'.
+instance Referable     ConceptInstance where
+  refAdd      = ra        -- Finds the reference address contained in a ConceptInstance.
+  renderRef   = getRefAdd -- Finds the reference address but in a diferent form.
+
+```
 
 @JacquesCarette 's analysis: 
 Amusingly, this is all because of "de-embedding gone sideways"! The strings "GD", "DD", etc used to be in many places in the Drasil code base. That was bad. So we removed them all and put them in some 'concepts' and had to code retrieve them from there. Turns out, it was only a partial improvement! 
