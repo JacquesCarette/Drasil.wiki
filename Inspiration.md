@@ -18,6 +18,11 @@ Drasil takes from this the idea that the "domain knowledge" is some of the most 
 
 From this, we generalize that knowledge can have multiple representations that "belong together" as they use a different language (and perhaps logic, paradigm, etc) but are still supposed to 'be the same'.  One can compute that '5 + 9' is '16' and also prove the statement '5 + 9 = 16' (and, in some cases, the proof is trivial because the system internalizes computation). But also "five plus nine is equal to sixteen" is clearly related. This is where 'triform theories' come from.
 
+## Validity Frames
+
+To be precise, we kind of re-invented these, by stumbling towards them informally. Now we have a proper name for some of our constraints as well as our use of theory refinement.
+
+I found the paper [Exploring Validity Frames in Practice](https://link.springer.com/chapter/10.1007/978-3-030-58167-1_10) to be a good introduction.
 ## Program Families
 
 ## Views (from software architecture)
