@@ -1,11 +1,14 @@
 ## Introduction
 
-This investigation was started to analyze the uses of the abbreviation functions within Drasil. The functions that were analyzed as a part of this investigation are as follows:
--	[`getAcc`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#getacc)
--	[`getAccStr`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#getaccstr)
--	`getA` -> No Change suggested.
--	[`abrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#abrv)
--	[`prependAbrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#prependabrv)
+This investigation was started to analyze the uses of the abbreviation functions within Drasil. The functions that were analyzed as a part of this investigation and their brief summaries are as follows:
+* [`getAcc`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#getacc)
+  * It was used in 52 different places and can easily be replaced with `S . abrv`. A discussion as to whether or not this action should be taken is ongoing and the latest findings can be viewed through [this comment](https://github.com/JacquesCarette/Drasil/issues/3472#issuecomment-1675229741).
+
+* [`getAccStr`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#getaccstr)
+  * It was defined to be equal to `abrv` and hence performed the same functionality. Therefore, it was removed. The issue pertaining to this is [#3623](https://github.com/JacquesCarette/Drasil/issues/3623).
+* `getA` -> No Change suggested.
+* [`abrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#abrv)
+* [`prependAbrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#prependabrv)
 
 NOTE: A much more detailed discussion is present at [#3472](https://github.com/JacquesCarette/Drasil/issues/3472).
 
@@ -27,7 +30,7 @@ getAcc :: CI -> Sentence
 getAcc = S . abrv
 ```
 
-This can easily be removed and can be replaced with S . `abrv` in each of its occurrences, however, since it is used in 52 different instances, the suggestion to keep it was made.
+This can easily be removed and can be replaced with `S . abrv` in each of its occurrences, however, since it is used in 52 different instances, the suggestion to keep it was made.
 
 ***
 
