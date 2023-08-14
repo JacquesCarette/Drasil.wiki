@@ -160,49 +160,7 @@ Since the abbreviation of any General Definition element is `GD`, `GD` is prepen
 
 Similar instances have been defined for Data Definitions, Instance Models and Theory Models as well. Similar to General Definitions, all elements of Data Definitions, Instance Models, and Theory Models have the abbreviation of DD, IM, and TM respectively. 
 
-Another thing that I noticed when investigating `prependAbrv` is that `renderRef` is the same as `getRefAdd`. Maybe we should consider changing `renderRef` to `renderRef = getRefAdd` as is the case in the following instances:
+For further information, visit [this comment](https://github.com/JacquesCarette/Drasil/issues/3472#issuecomment-1659138312).
 
-```Haskell
--- | Finds the reference address contained in the 'Reference' of 'LabelledContent'.
-instance HasRefAddress LabelledContent where getRefAdd (LblC lb c) = RP (prependLabel c) $ getAdd $ getRefAdd lb
--- | Access the 'RawContent' within the 'LabelledContent'.
-instance HasContents   LabelledContent where accessContents = ctype
--- | Find the shortname of the reference address used for the 'LabelledContent'.
-instance HasShortName  LabelledContent where shortname = shortname . view ref
-
--- | Access the 'RawContent' within the 'UnlabelledContent'.
-instance HasContents  UnlabelledContent where accessContents = cntnts
-
--- | Access the 'RawContent' within 'Contents'.
-instance HasContents Contents where
-  accessContents f (UlC c) = fmap (UlC . (\x -> set cntnts x c)) (f $ c ^. cntnts)
-  accessContents f (LlC c) = fmap (LlC . (\x -> set ctype x c)) (f $ c ^. ctype)
-
--- | Finds the reference information of 'LabelledContent'.
-instance Referable LabelledContent where
-  refAdd       = getAdd . getRefAdd
-  renderRef   = getRefAdd
-```
-
-```Haskell
--- | Finds the reference address contained in a 'ConceptInstance'.
-instance HasRefAddress ConceptInstance where getRefAdd l = RP (defer (sDom $ cdom l) +::+ raw ":" +::+ name) (ra l)
--- | Finds the reference information contained in a 'ConceptInstance'.
-instance Referable     ConceptInstance where
-  refAdd      = ra        -- Finds the reference address contained in a ConceptInstance.
-  renderRef   = getRefAdd -- Finds the reference address but in a diferent form.
-
-```
-
-@JacquesCarette 's analysis: 
-Amusingly, this is all because of "de-embedding gone sideways"! The strings "GD", "DD", etc used to be in many places in the Drasil code base. That was bad. So we removed them all and put them in some 'concepts' and had to code retrieve them from there. Turns out, it was only a partial improvement! 
-This seems to be another abuse of "abbreviation". I think the root is that Data Definition (and friends) is not just a mere concept, but a "Drasil-internal concept" for which we require more.
-
-Future Design Decisions for `prependAbrv`
-1. create a `DrasilMeta` chunk type, which contains a concept. Its domain should contain at least Drasil itself.
-2. create a class `HasPrefix` with a `prefix` method. Make sure `DrasilMeta` implements it.
-3. change the chunks for Data Definition (etc) to be `DrasilMeta`
-4. delete `prependAbrv` and use `prefix` instead.
-
-`DrasilMeta` should be renamed later, once we figure out which other ones we have / need.
+ For @JacquesCarette 's analysis, visit [this comment](https://github.com/JacquesCarette/Drasil/issues/3472#issuecomment-1664255121)
 
