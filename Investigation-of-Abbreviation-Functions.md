@@ -8,7 +8,9 @@ This investigation was started to analyze the uses of the abbreviation functions
   * It was defined to be equal to `abrv` and hence performed the same functionality. Therefore, it was removed. The issue pertaining to this is [#3623](https://github.com/JacquesCarette/Drasil/issues/3623).
 * `getA` -> No Change suggested.
 * [`abrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#abrv)
+  * The `abrv` function was used in 40 different places. It was misused in 19 of them and was replaced by `programName`. For the latest discussion on the remaining usages of the `abrv` function, visit [this comment](https://github.com/JacquesCarette/Drasil/issues/3472#issuecomment-1677597843).
 * [`prependAbrv`](https://github.com/JacquesCarette/Drasil/wiki/Investigation-of-Abbreviation-Functions#prependabrv)
+  * `prependAbrv` was used 12 different times. It was mostly used for the creation of the various `DataDefinition`, `GenDefn`, `InstanceModel`, and `TheoryModel`. The issue relating to the design modifications of `prependAbrv` is [#3626](https://github.com/JacquesCarette/Drasil/issues/3626).
 
 NOTE: A much more detailed discussion is present at [#3472](https://github.com/JacquesCarette/Drasil/issues/3472).
 
