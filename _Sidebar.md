@@ -34,7 +34,7 @@
   * [MUChunk](MUChunk)
   * [Purpose of Document](Recipe-for-Purpose-of-Document-Section)
   * [How to Define Unitals](WIP-How-to-define-Unitals)
-* Readings
+* [Readings](Readings)
   * [Drasil Papers and Documents](Drasil-Papers-and-Documents)
   * [Related Work](Related-Work) and [Inspiration](Inspiration)
   * [Writing Documentation](Writing-Documentation)
