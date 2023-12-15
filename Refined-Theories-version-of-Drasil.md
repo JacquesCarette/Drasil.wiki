@@ -2,7 +2,7 @@ The traceability and dependence between knowledge currently in Drasil is not alw
 
 Part of the problem is that the connection between the theories currently mostly depends on the author writing text to make the connection.  If we made the theories more formal, then the connection between them could be enforced.  For instance, the Drasil compiler could complain if a theory is used in a context where one of the assumptions on which it is based is not valid.  For instance, an equation assuming constant acceleration is not valid when the acceleration varies with time. 
 
-Although more formality is desirable, we still desire the flexibility to use informal arguments when needed for practical purposes.  For instance, the author of a requirements document can usually assume that the reader is familiar with basic mathematical concepts, like real arithmetic, trigonometry, differentiation, vectors etc. Rather than have to define the details of these basic building blocks, the author should be should be able to assume that  (flexiformal).
+Although more formality is desirable, we still desire the flexibility to use informal arguments when needed for practical purposes.  For instance, the author of a requirements document can usually assume that the reader is familiar with basic mathematical concepts, like real arithmetic, trigonometry, differentiation, vectors etc. Rather than have to define the details of these basic building blocks, the author should be should be able to assume that  (flexiformal [(Iancu, 2017)](https://d-nb.info/1141379643/34)).
 
 Methodology - going through the projectile example (link).  Redoing sections.  Highlight major changes.
 
