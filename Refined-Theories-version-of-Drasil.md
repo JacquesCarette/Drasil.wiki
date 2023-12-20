@@ -6,6 +6,8 @@ Although more formality is desirable, we still desire the flexibility to use inf
 
 Methodology - going through the projectile example (link).  Redoing sections.  Highlight major changes.
 
+...
+
 # Addition of Types
 
 Type information is valuable for making the document unambiguous.  Type information also improve our confidence that the generated code is correct.  In the projectile example the relevant types are Real, Real^2 (for 2D vectors) and Real^3 (for 3D vectors).  There is also a string type for the final output of the program.  A type "time" is introduced as a synonym for Real.  The time type helps the documentation be clearer.
@@ -26,11 +28,19 @@ Refinement.  Rationale for constraints.  Inherit or justify assumptions.
 
 ### Refname
 
+The name that is used to refer to the theory, like TM:acceleration in the Projectile example.  The name of the theory is used for referring to the theory.  The name provides the id that is used for traceability.
+
 ### Label
+
+A short name for the theory.  The label can be longer than the Refname.
 
 ### Source
 
+An external reference, or references, that provides information on the theory. 
+
 ### RefBy
+
+The other theories or requirements that reference this theory.  A theory references another theory if it is used in the refinement of that theory.  A requirement uses a theory if the requirement points to the theory for details on what the requirement means.
 
 ### Equation
 
@@ -44,9 +54,15 @@ Refinement.  Rationale for constraints.  Inherit or justify assumptions.
 
 ### Context Theories Used by This Theory
 
+The context theories that are needed for someone to understand the current theory.  These theories do not have to be explicitly invoked in the  notes or the detailed derivation.  They can just be attached to a theory because the author of the theory knows they are necessary.  The context theories are a user input, although Drasil should check that any context theories that are explicitly used in the notes or detailed derivation are included in the list.
+
 ### Initial Theories Used by This Theory
 
+The initial theories are the theories that are refined to create the new theory.  These theories have to be explicitly invoked in the notes or detailed derivation of the theory.  The list of initial theories should automatically be created by Drasil.  This list is not a user input.
+
 ### Preconditions for This Theory
+
+These are the assumptions and modelling decisions that need to be satisfied to use the theory.  All assumptions and modelling decisions have to be made explicit in the notes and detailed derivation.  The list of preconditions should be automatically created by Drasil.  This list is not a user input.
 
 ### Units
 
