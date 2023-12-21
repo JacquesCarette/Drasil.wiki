@@ -64,6 +64,8 @@ The initial theories are the theories that are refined to create the new theory.
 
 These are the assumptions and modelling decisions that need to be satisfied to use the theory.  All assumptions and modelling decisions have to be made explicit in the notes and detailed derivation.  The list of preconditions should be automatically created by Drasil.  This list is not a user input.
 
+By default theories inherit all the modelling decisions and assumptions from the theories they refine.  However, in some cases an assumption will need to be overridden an replaced with a new assumption or assumptions.  For instance, in projectile motion, the assumption of 1D motion for the GD:rectVel is overridden by the assumption of 2D for GD:velVec.  When an assumption is overridden, justification needs to be provided by the author.
+
 ### Units
 
 ### Input
@@ -76,7 +78,7 @@ These are the assumptions and modelling decisions that need to be satisfied to u
 
 ## Context Theories
 
-In science and engineering the theories that are used to solve practical problems are built on a foundation of mathematical and physical knowledge. For practical reasons, it is not usually feasible to define all of the details down to the most fundamental level. For instance, the audience reading the requirements will typically know the concepts of real arithmetic, differentiation, trigonometry, etc.  Nevertheless it is helpful to make the dependence on fundamental theories explicit, even if those theories themselves are not explicitly defined. These theories form the context in which the higher level theories exist.
+In science and engineering the theories that are used to solve practical problems are built on a foundation of mathematical and physical knowledge. For practical reasons, it is not usually feasible to define all of the details down to the most fundamental level. For instance, the audience reading the requirements will typically know the concepts of real arithmetic, differentiation, trigonometry, etc.  Nevertheless it is helpful to make the dependence on fundamental theories explicit, even if those theories themselves are not explicitly defined. These theories form the context in which the higher-level theories exist.
 
 Examples: 
 
