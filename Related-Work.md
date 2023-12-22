@@ -165,7 +165,7 @@ Context forces:
 
 ### Description
 
-The ideas are well described on the [Literate Programming](https://en.wikipedia.org/wiki/Literate_programming) Wikipedia page.
+The ideas are well described on the [Literate Programming](https://en.wikipedia.org/wiki/Literate_programming) Wikipedia page. There are worthwhile later adaptions such as [Entangled](https://ieeexplore.ieee.org/abstract/document/10254816?casa_token=UnJ02KX9RPMAAAAA:HAG2tZy-VwX8Nf9oNabFn3gj0-PQ2mqo_qHHrfItd8HNsa0yPIkLMzjEjGFhte1L-EfFo4x7) that should be delved into as well.
 
 ### Analysis
 
