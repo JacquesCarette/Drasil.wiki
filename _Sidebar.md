@@ -52,6 +52,7 @@
   * [Formal Concept Analysis](Formal-Concept-Analysis)
   * [Generative Programming](Generative-Programming)
   * [Software Documentation](Software-Documentation)
+  * [Units and Quantities](Units)
 * Misc.
   * [Journals and Societies](Journals-and-Societies)
   * [Miscellaneous Ideas](Miscellaneous-ideas)
