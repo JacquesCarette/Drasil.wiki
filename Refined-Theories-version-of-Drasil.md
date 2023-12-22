@@ -12,7 +12,9 @@ Methodology - going through the projectile example (link).  Redoing sections.  H
 
 Type information is valuable for making the document unambiguous.  Type information also improve our confidence that the generated code is correct.  In the projectile example the relevant types are Real, Real^2 (for 2D vectors) and Real^3 (for 3D vectors).  There is also a string type for the final output of the program.  A type "time" is introduced as a synonym for Real.  The time type helps the documentation be clearer.
  
-# Scope Decisions
+# Assumptions and Decisions
+
+## Scope Decisions
 
 Scope decisions are the decisions on what theories to leave out.  For instance, for the projectile problem, the theories related to rotational motion and kinetics (forces and motion) are left out.  This scope decision is the reason that the projectile problem can be solved as a kinematics problem for a projectile without worrying about its rotation.  If the scope decisions are not documented, then the reader will not know what has been excluded.  This is analogous to a lie of omission. The scope decisions will have to be justified, possibly by adding additional assumptions, such as the assumption that air drag can be neglected. 
 
