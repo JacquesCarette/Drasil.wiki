@@ -20,7 +20,17 @@ Scope decisions are the decisions on what theories to leave out.  For instance, 
 
 The scope decisions will not be referenced by (invoked by) anything, other than the section of the document that covers the scope of the requirements.
 
-# Modelling Decisions
+## Modelling Decisions
+
+## Background theory assumptions
+
+## Helper theory assumptions
+
+## Generic theory assumptions
+
+## Specific theory assumptions
+
+## Rationale assumptions
 
 # Changes to Theories
 
