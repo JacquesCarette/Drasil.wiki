@@ -21,3 +21,4 @@ There is an accompanying footnote also of interest
 
 Here are some relevant papers:
 - [Digital Representation of Scales and Units for Temperature and Related Quantities](https://www.researchgate.net/profile/Blair-Hall/publication/372138956_Digital_Representation_of_Scales_and_Units_for_Temperature_and_Related_Quantities/links/64a648f2c41fb852dd555cd3/Digital-Representation-of-Scales-and-Units-for-Temperature-and-Related-Quantities.pdf)  The principal point here is 'scale', but it also introduces a so-called "M-layer" which is more about *quantities* themselves.
+ - [Digitalisation of units and dimensions](https://www.researchgate.net/profile/Blair-Hall/publication/374754092_Digitalisation_of_units_and_dimensions/links/65317ea824bbe32d9a529b55/Digitalisation-of-units-and-dimensions.pdf) is another paper that makes the point that quantity classification goes beyond just units.
