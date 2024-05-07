@@ -93,7 +93,7 @@ This is a common process for fetching the latest data from the remote repository
 7. Go to the [home page](https://github.com/JacquesCarette/Drasil) of the remote repo you are working on and click “Create Pull Request” for the branch you just pushed.  
 8. Add a title and appropriate description. 
 9. If your changes were made in response to an issue, add one of the following comments: 
-    - `Closes Issue #IssueNumber` (this option will close the issue when your changes are merged). 
+    - `Closes #IssueNumber` (this option will close the issue when your changes are merged). 
     - `Contributes to #IssueNumber` (this option will not close the issue, but will still link it to the PR).
 
 
