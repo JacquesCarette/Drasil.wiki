@@ -29,7 +29,9 @@ If you're using a Mac or Linux based computer, you will likely already have a te
 
 Please follow the instructions related to your operating system.
 
-#### Windows
+<details>
+
+<summary><h4>Windows</h4></summary>
 
 If you're on Windows, you will need some sort of bash shell, a git client, and common development tools (e.g., GNU Make, rm, sort, rev, etc).
 
@@ -60,13 +62,21 @@ The Drasil directory structure relies on symbolic links. Windows 10/11 has suppo
 1. Enable Developer Mode. On Windows 11, this is under Settings -> Privacy & Security -> For developers. On Windows 10, this is under Settings -> Update & Security -> For developers.
 2. Enable symbolic link support in Git. Run `git config --global core.symlinks true` in the terminal. If you already cloned the Drasil repository at this point, you need to delete it and clone it again for the setting to take effect.
 
-#### Mac
+</details>
+
+<details>
+
+<summary><h4>Mac</h4></summary>
 
 Mac already comes with a shell + good terminal, so you will only need to install `git`.
 
 If you're using a recent version of Mac (> Mavericks/10.9), please open up a terminal window (`Apple Logo+SPACE`, then search "Terminal"), and type in `git --version` into it, and press enter. A GUI installer will appear prompting you to install Git. Please follow the on-screen steps, leaving all options default. Once the installation is complete, you should be able to type `git --version` into your Terminal window again and receive a version code back instead of having the GUI pop up again. If you're using an older version of Mac, you may follow through the steps of installing Git using any of the [official repositories](https://git-scm.com/download/mac).
 
-#### Linux
+</details>
+
+<details>
+
+<summary><h4>Linux</h4></summary>
 
 It's very likely that your operating system came with an installation of `git` and many common development tools, however, if it didn't, you will be able to use your package manager to install it.
 
@@ -79,6 +89,7 @@ sudo apt install git build-essential
 
 Add `git` and `gnumake` to your system packages list. Most other common utilities should come pre-installed.
 
+</details>
 
 ### Configuring `git`
 
@@ -131,7 +142,10 @@ Stack has an amazing document repository available on their [Read the Docs Offic
 
 Please follow the related instructions to your operating system.
 
-#### Windows
+<details>
+
+<summary><h4>Windows</h4></summary>
+
 Run the [Stack installer](https://get.haskellstack.org/stable/windows-x86_64-installer.exe) executable file and follow the on-screen steps. While going through the installer, don't change any of the default settings. The default settings will ensure that "stack" is available in your PATH, and hence usable in your Git Bash.
 
 ##### Confirm Installation
@@ -139,8 +153,12 @@ To confirm you've successfully installed stack, press the four-flagged Windows k
 
 ##### Windows Security
 After installing/running Stack, you might notice that Windows Security blocks or even deletes the **stack.exe** executable. If this happens, add an exclusion to Windows Security by going to **Start > Settings > Update & Security > Windows Security > Virus & threat protection > Manage settings** (under **Virus & threat protection settings**) **> Add or remove exclusions** (under **Exclusions**), then selecting the **bin/** folder with your **stack.exe** file. If Windows Security deletes the executable, simply reinstall it. (This issue was encountered in Windows 10).
+</details>
 
-#### Mac
+<details>
+
+<summary><h4>Mac</h4></summary>
+
 For Mac users, open up your terminal (Apple logo + Space, then search "Terminal"), and run:
 ```
 xcode-select --install
@@ -172,7 +190,12 @@ Warning: Installation path /Users/YOUR_USERNAME/.local/bin
 1. (MacOS)You may need to add the path listed above to your [`$PATH` environment](https://apple.stackexchange.com/questions/358687/right-way-to-add-paths-to-path-in-mojave/358873#358873).
 2. (Linux-Ubuntu)After installing stack, it is necessary to restart the terminal or run ```source ~/.profile```. Also, you can manually add the path listed above to your [`$PATH` environment](https://askubuntu.com/questions/60218/how-to-add-a-directory-to-the-path).
 
-#### Linux
+</details>
+
+<details>
+
+<summary><h4>Linux</h4></summary>
+
 For Linux users, please run:
 ```
 curl -sSL https://get.haskellstack.org/ | sh
@@ -181,6 +204,8 @@ curl -sSL https://get.haskellstack.org/ | sh
 
 ##### Confirm Installation
 To confirm you've successfully installed stack, you should run ```stack --help``` in your terminal window. If some manual information appears, then you have successfully installed stack! Otherwise, you will need to go through these steps again.
+
+</details>
 
 ### Pinning your Stack Version
 If you later experience issues with `.cabal` files being frequently rebuilt, you may pin your `stack` version against our LTS's preferred version. In your terminal window, please run `stack upgrade --binary-version CURRENT_STACK_VERSION` (e.g., `2.5.1`) and it should stop frequently rebuilding the `.cabal` files.
@@ -192,11 +217,21 @@ VSCode is a code editor with a large repository of plugins that you can use to e
 ### Installation
 Please download the binary related to your operating system from the [Official VSCode Downloads webpage](https://code.visualstudio.com/Download). Then please follow the related installation instructions for your operating system.
 
-#### Windows
+<details>
+
+<summary><h4>Windows</h4></summary>
+
 Please run the executable from the above download link and follow the on-screen steps. You will need to just accept their EULA. Please leave all of the options along the installation default.
 
-#### Mac
+</details>
+
+<details>
+
+<summary><h4>Mac</h4></summary>
+
 Once you've downloaded the zip file from the above download link, please open up the zip file and drag-and-drop the internal `Visual Studio Code.app` file into your `Applications` folder.
+
+</details>
 
 ### Extensions
 The following list of extensions are recommended and are helpful for working with Drasil specifically.
@@ -275,11 +310,17 @@ LaTeX is a language for typesetting documents, similar to Word and PowerPoint bu
 
 Please follow the instructions according to your operating system and preferred method of installation.
 
-#### Mac, with homebrew
+<details>
+
+<summary><h4>Mac, with homebrew</h4></summary>
 
 For the GUI version of MacTeX, use: `brew install --cask mactex`. For the non-GUI version, use: `brew install --cask mactex-no-gui`. The GUI version is useful if you would for those that need the tex file editor TeXShop. The GUI version also installs LaTeXiT, TeX Live Utility, and BibDesk.
 
-#### Linux, with your package manager
+</details>
+
+<details>
+
+<summary><h4>Linux, with your package manager</h4></summary>
 
 *Apt*-based distributions:
 
@@ -291,7 +332,11 @@ sudo apt install fonts-lmodern texlive-bibtex-extra texlive-latex-extra texlive-
 
 Add `texlive.combined.scheme-full` to your nix packages.
 
-#### Windows / Mac / Linux, with `MiKTeX`
+</details>
+
+<details>
+
+<summary><h4>Windows / Mac / Linux, with <code>MiKTeX</code></h4></summary>
 
 If you're using a MacOS-based computer and prefer to use `homebrew` to install your software packages, please skip to [Mac alternative section](#mac-with-homebrew). Alternatively, if you're using Linux-based computer and prefer to use your native package manager, please skip to the [Linux alternative section](#linux-with-your-package-manager).
 
@@ -325,6 +370,8 @@ Here's what `lm-math` should look like in your `MiKTeX` console:
 
 Hopefully, it should work now, but if it doesn't, please file an issue.
 
+</details>
+
 ### Learning Resources
 
 * [A Simple Guide to LaTeX](https://latex-tutorial.com/tutorials/)
@@ -337,7 +384,11 @@ We use Inkscape in order to get `svg` diagrams to render in LaTeX. The program i
 
 ### Installation Instructions
 Please visit the [Inkscape website](https://inkscape.org/release/inkscape-1.1/) for more detailed instructions. For convenience, we have a summary for Linux, Windows, and Mac below.
-#### Linux
+
+<details>
+
+<summary><h4>Linux</h4></summary>
+
 On Ubuntu or Debian, enter these two commands:
 ```
 sudo apt-get update
@@ -345,11 +396,23 @@ sudo apt-get install inkscape
 ```
 The first command will ensure that all of the packages are up do date, and the second will fetch and automatically install Inkscape for you.
 
-#### Windows
+</details>
+
+<details>
+
+<summary><h4>Windows</h4></summary>
+
 Download the executable installer for Inkscape ([64-bit](https://inkscape.org/release/1.1/windows/64-bit/) or [32-bit](https://inkscape.org/release/1.1/windows/32-bit/)), run the file, and follow the instructions on screen. Make sure you add Inkscape to your `PATH` when the installer asks. If the installer cannot automatically add Inkscape to you `PATH` or if you already have Inkscape without using the `PATH`, please follow [these instructions](https://tex.stackexchange.com/a/523685).
 
-#### Mac
+</details>
+
+<details>
+
+<summary><h4>Mac</h4></summary>
+
 Download the [disk image for Inkscape](https://inkscape.org/release/inkscape-1.1/mac-os-x/1010-1015/dl/), run the file, and follow the on-screen instructions. Enabling command line access to inkscape may require adding the path to inkscape to the PATH environment variable.
+
+</details>
 
 ## Graphviz
 In Drasil, Graphviz is used to render generated `dot` graphs. These are used in creating traceability graphs to parallel the traceability matrices of the generated SRS documents. In addition, they are used to create dependency graphs for Drasil's class, type, and module structure.
@@ -357,13 +420,21 @@ In Drasil, Graphviz is used to render generated `dot` graphs. These are used in 
 ### Installation Instructions
 Please visit the [Graphviz website](https://graphviz.org/download/) for more detailed instructions. For convenience, we have a summary for some Linux distributions, Windows, and Mac below.
 
-#### Linux
+<details>
+
+<summary><h4>Linux</h4></summary>
+
 For Ubuntu and Debian, you can use the following command to install graphviz:
 ```
 sudo apt install graphviz
 ```
 
-#### Windows
+</details>
+
+<details>
+
+<summary><h4>Windows</h4></summary>
+
 Download, run, and follow the on-screen instructions of the [official GraphViz Windows installer](https://graphviz.org/download/#windows).
 
 Alternatively, if you have [`chocolatey`](https://chocolatey.org/install) installed, you can open up a new command line as an administrator and run the following command:
@@ -371,7 +442,12 @@ Alternatively, if you have [`chocolatey`](https://chocolatey.org/install) instal
 choco install graphviz
 ```
 
-#### Mac
+</details>
+
+<details>
+
+<summary><h4>Mac</h4></summary>
+
 If you use [homebrew](https://brew.sh/), you can install via the following command:
 ```
 brew install graphviz
@@ -380,17 +456,28 @@ Or, you can use [MacPorts](https://www.macports.org/):
 ```
 sudo port install graphviz
 ```
+
+</details>
+
 ## Doxygen
 
 Doxygen is used for generating documentation from code. Detailed download instructions can be found [here](https://www.doxygen.nl/download.html).
 
-#### Linux
+<details>
+
+<summary><h4>Linux</h4></summary>
+
 You can install Doxygen on Linux by using the following command:
 ```
 sudo apt-get install doxygen
 ```
 
-#### Windows
+</details>
+
+<details>
+
+<summary><h4>Windows</h4></summary>
+
 The [Doxygen download page](https://www.doxygen.nl/download.html) has a Windows executable download. Open it and follow the on-screen instructions. You will also need to add the Doxygen `bin` to your path:
 1. In the search bar at the bottom left of the screen, type in `Edit the system variables`.
 2. Click `Environment Variables`
@@ -398,8 +485,15 @@ The [Doxygen download page](https://www.doxygen.nl/download.html) has a Windows 
 4. Click `New` and add the installation path for Doxygen. By default, this path should be `C:\Program Files\doxygen\bin`
 5. Select `OK` and restart any open terminals. Your Doxygen setup should now be complete.
 
-#### Mac OS
+</details>
+
+<details>
+
+<summary><h4>Mac</h4></summary>
+
 The [Doxygen download page](https://www.doxygen.nl/download.html) has a disk image download for Mac OS. Open it and follow the on-screen instructions.
+
+</details>
 
 # Working with Drasil
 Congratulations! Now that you've successfully setup your workspace, you should move on to our [Contributer's Guide](https://github.com/JacquesCarette/Drasil/wiki/Contributor's-Guide).
