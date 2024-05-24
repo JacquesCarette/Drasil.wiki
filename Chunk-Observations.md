@@ -50,3 +50,9 @@ _(Note that this is just a brainstorming list; this knowledge could end up insid
 * Refinement traceability information. Many theories will depend on other theories for their justification (rationale).
 * Theory pre-conditions. Conditions that will need to be true to invoke a theory. That is you can only use a theory if you can satisfy the pre-conditions. The pre-conditions will be assumptions.
 * Theory post-conditions. The conditions that have to be true once a theory has been invoked.
+
+## Current Notes on Chunks
+### From group meeting [#3750](https://github.com/JacquesCarette/Drasil/issues/3750)
+![AtomsAndChunks](https://github.com/JacquesCarette/Drasil/assets/106560551/eddb4ecc-5b41-4a33-af4e-8fab733a71b3)
+
+
