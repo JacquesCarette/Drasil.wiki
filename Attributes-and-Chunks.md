@@ -48,4 +48,7 @@ Rather than listing the chunks, what I'll list are the information combinations 
   - `cc :: Idea c => c -> String -> ConceptChunk` (will grab what is in the idea, which could be just {1}) (very little)
   - cc' (example and internal)
   
+## Current Notes on Chunks
+### From group meeting [#3750](https://github.com/JacquesCarette/Drasil/issues/3750)
+![AtomsAndChunks](https://github.com/JacquesCarette/Drasil/assets/106560551/eddb4ecc-5b41-4a33-af4e-8fab733a71b3)
 
