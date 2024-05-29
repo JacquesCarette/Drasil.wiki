@@ -1,5 +1,8 @@
 ## Purpose
 It has become clear that there are issues with our current patterns for reading input parameters from the file.  This page seeks to analyze the patterns we currently have, and to propose improvements.
+
+Note that I have implemented case studies for the designs listed below.  They can be found [here](https://github.com/smiths/caseStudies/tree/FileInputTests/CaseStudies/FileInputTests).
+
 ## What We Have
 Currently, the `Choices` construct has two options for `inputStructure`, which defines how input is stored: `Bundled` and `Unbundled`.
 ### Unbundled Analysis
@@ -109,5 +112,3 @@ I like Design 2 the best.
 - While input parsing could be part of the class, it definitely doesn't need to be, and decoupling it from the class opens the door to using the same class with different input methods (e.g. file vs command-line).
 - I also think that constraint validation should be a part of the class, since the constraints are not coupled to the input method.
 	- There might be some validation that needs to be different (e.g. sanitizing strings based on how trustworthy their source is), but the constraints on the variables themselves (e.g. nonnegativity) will be the same.
-## PS
-I've been working on some case studies for these designs as I wrote this.  They're almost ready, so I'll provide a link when they're on the repo.
