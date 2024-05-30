@@ -5,6 +5,7 @@ Note that I have implemented case studies for the designs listed below.  They ca
 
 ## What We Have
 Currently, the `Choices` construct has two options for `inputStructure`, which defines how input is stored: `Bundled` and `Unbundled`.
+
 ### Unbundled Analysis
 #### Current:
 - There is no input object holding all the input parameters; instead each input parameter has its own variable within the main function.
@@ -35,6 +36,7 @@ Currently, the `Choices` construct has two options for `inputStructure`, which d
 - I'm not sure how many cases there are where it would actually be useful to use unbundled.
 - I guess if there's only a few variables, it would be nice to have an unqualified name, but that's hardly the end of the world.
 - Also, the code's being generated, so a qualified name won't take longer to write, and arguably makes it easier to understand.
+
 ### Bundled Analysis
 #### Current:
 - There's a special input object to hold the input parameters.
@@ -96,6 +98,18 @@ I like Design 2 the best.
 - While input parsing could be part of the class, it definitely doesn't need to be, and decoupling it from the class opens the door to using the same class with different input methods (e.g. file vs command-line).
 - I also think that constraint validation should be a part of the class, since the constraints are not coupled to the input method.
 	- There might be some validation that needs to be different (e.g. sanitizing strings based on how trustworthy their source is), but the constraints on the variables themselves (e.g. nonnegativity) will be the same.
+
+## Language-Specific Idioms
+Most of these notes are gained from conversations I had with Meta's AI and with Microsoft Copilot.  Note that while they're both pretty good at writing and explaining code, they're not very consistent with what they say, so take this section with a grain of salt.
+#### Java, C\#
+These languages have strong foundations in Design Patterns, and this definitely shows up here.  Particularly, the two terms that I heard a lot were Factory Pattern and Single Responsibility Principle.
+- With the Factory Pattern, you would have an external parser implementing the Factory interface.  Validation can go wherever suits you - either in the constructor, in the parser, or in its own function.
+- Following the Single Responsibility Principle, parsing, validation, and object creation must all be in their own functions.  Some of these functions could potentially call each other, but they at least have to be separate pieces of code.
+#### Swift
+Swift has 'failable initializers', which are allowed to return `nil` if something goes wrong.  Because of this, it is far more common to have parsing and validation inside the constructor of a Swift class/struct than in other programming languages.  Despite this, it was about 50/50 if the chatbot recommended putting the parsing logic within the initializer.
+#### Julia
+With Julia, the chatbot usually ended up agreeing that parsing should not be done inside the constructor (since if parsing fails, you have no choice but to throw an error), and that validation should be done inside the constructor (since Julia's inner constructors are designed for this very purpose).
+
 ## Note on Implementation
 One of the purposes of more clearly defining the structure of and constraints on constructors was to aid in designing translation from GOOL into procedural languages.  Here I'm commenting on any potential issues we might run into while implementing a procedural translator for each of the designs.
 #### Unbundled
