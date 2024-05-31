@@ -37,6 +37,8 @@ Currently, the `Choices` construct has two options for `inputStructure`, which d
 - I guess if there's only a few variables, it would be nice to have an unqualified name, but that's hardly the end of the world.
 - Also, the code's being generated, so a qualified name won't take longer to write, and arguably makes it easier to understand.
 
+I didn't see this till after, but this [page](https://www.baeldung.com/java-method-return-multiple-values) summarizes the first three options.
+
 ### Bundled Analysis
 #### Current:
 - There's a special input object to hold the input parameters.
