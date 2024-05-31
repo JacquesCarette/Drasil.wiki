@@ -6,6 +6,8 @@
 
 ### Meeting on May 28, 2024 (SCB)
 
+![IMG_0257 2](https://github.com/JacquesCarette/Drasil/assets/1422000/efd99f0b-1825-49bd-b083-373f8d26f071)
+
 Relevant links:
 * ["Upper Ontology"](https://en.wikipedia.org/wiki/Upper_ontology)
 * [`awesome-ontology`](https://github.com/ozekik/awesome-ontology)
