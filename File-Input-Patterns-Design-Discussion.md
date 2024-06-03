@@ -46,7 +46,7 @@ I didn't see this till after, but this [page](https://www.baeldung.com/java-meth
 	- `get_input`, which sets its members by reading and parsing a file.
 	- `input_constraints`, which validates its members based on given constraints.
 - Honestly, I don't hate the design.  It's modular and keeps the constructor simple.
-- The issue is, Swift wants all members to be defined in the constructor, and requires defaults even if the constructor calls methods to set these values.
+- The issue is, Swift wants all members to be defined in the constructor, and requires defaults even if the constructor calls methods to set these values.  Procedural languages are likely to have similar issues.
 - Examples: some versions of Projectile.
 ###### Special Case: GlassBR
 - The GlassBR is bundled, but it has some weird behaviour:
