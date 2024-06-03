@@ -102,16 +102,19 @@ See discussion above.
 - Constraints on parameters
 - Internal representation of the parameters.
 - The parameters themselves could be thought of as a secret, but they are unlikely to change, and most likely need to be shared between modules.
+
 In Design 4, all of the secrets are kept by the constructor.  In Designs 1-3, the secrets are split up the following way:
 - The input method and file format are kept secret by the parsing function/method.
 - The constraints on parameters are kept secret by the validation function/method.
 	- Although, code further on is likely dependent on the constraints, so I suppose they aren't fully kept secret.
 - The internal representation of the parameters and the parameters themselves are stored in the class and its constructor.
 	- Because the parameters are to be accessed directly rather than through getters, their representation is not secret within the module.
+
 Based on these, I can see two minor improvements we could choose to make:
 - Right now, input method and file structure are both secrets held by the parsing method.  This is probably fine, but we could split them up by using a factory pattern or something similar.
 - Because the parameters are accessed by directly accessing the class's members, their internal representation is not kept secret.  We could improve this by using getters instead.
 - These are more minor nitpicks in my opinion; they would make the code slightly easier to extend and modify, but it seems like small gains at the cost of a fair bit of complexity.
+
 #### Summary
 I like Design 2 the best.
 - While input parsing could be part of the class, it definitely doesn't need to be, and decoupling it from the class opens the door to using the same class with different input methods (e.g. file vs command-line).
