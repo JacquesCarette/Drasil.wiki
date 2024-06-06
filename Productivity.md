@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 The first thing to read would be our preprint [Long-term Productivity for Long-term Impact](https://arxiv.org/abs/2009.14015). Lays out our thinking.
 
 The point of this page is to continue the evolution of those ideas.

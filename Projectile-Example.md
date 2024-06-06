@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 This wiki page is for keeping track of progress on the Projectile example, as well as documenting the process of generating the artifacts.
 
 # SRS

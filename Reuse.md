@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 Right now, just a dumping ground for papers.
 
 - There was a survey done in 2005 [Software Reuse Research: Status and Future](http://www.cse.chalmers.se/~feldt/courses/sple/papers/frakes_2005_sw_reuse_status_and_future.pdf), cited 1043 times.

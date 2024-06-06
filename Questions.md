@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 This is a question-driven exploration of future work on Drasil.
 
 1. What artifacts occur in **software projects**?

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 <sup>_Quotations taken from discussion on [#3654](https://github.com/JacquesCarette/Drasil/issues/3654)_</sup>
 ***
 This section has lists of suggested readings on a variety of topics. Realize that "how long you spend on a paper should be proportional to how useful the paper is." It is often helpful to "start with only a quick survey of a paper", starting by "read[ing] the abstract ... to know if it [the paper] is relevant."

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 If you would like to fork Drasil and use our default method (GitHub Actions) of builds and deployments to GitHub Pages, you will need to:
 
 1. Enable "Actions" on your forked repository (under the Settings section of your repository).

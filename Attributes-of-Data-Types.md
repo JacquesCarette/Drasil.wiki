@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 **Note:** The material in this page is likely all obsolete, and will be deleted at some point.
 
 Branching from Issue [#514](https://github.com/JacquesCarette/Drasil/issues/514), it seems as though an attributes field should not necessarily be added to all data types. For example, looking at how types are defined as of commit [eef8b385](https://github.com/JacquesCarette/Drasil/commit/eef8b385823902a8af5f548fac64988877f20ae7#commit) in Constrained.hs, the following description should be kept in mind: 

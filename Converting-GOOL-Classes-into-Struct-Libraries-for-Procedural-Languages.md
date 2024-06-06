@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 ## Explanation
 Essentially, converting from GOOL classes into procedural structs means putting the class's data into a struct, and converting the class's methods into functions that take an instance of the struct as their first parameter.  For example, a class that looks like this in Java:
 ```java

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 [Captures Jacques' thoughts on the matter as of Oct. 28th, 2018]
 
 After looking a number of examples, I have come to the tentative conclusion that 'general definition' means:

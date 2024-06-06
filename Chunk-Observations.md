@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 _Migrated from [#3196](https://github.com/JacquesCarette/Drasil/issues/3196)._
 
 ---

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 **Note:** Everything in this page seems to be obsolete. Will likely get deleted soon.
 
 ## The Requirements ##

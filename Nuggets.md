@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 The name _nugget_ is not necessarily meant to stick, or even to mean something small.
 
 The idea is that we need to declare that some knowledge is _atomic_. In other words, while it may have internal structure, we largely ignore it, and consider it as an indivisible whole. The clearest example is the notion of _term_: it is purely nominal (i.e. is _has_ a name, but that's it). The natural analogy is with _natural language_ (such as English): the words of English are a convention that we agree with as speakers of the language, and the meaning associated to each word is _also_ an agreed-upon convention. [Aside: yes, those conventions shift over time; let's ignore that for now.] (TODO: find references)

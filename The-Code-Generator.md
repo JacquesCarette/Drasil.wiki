@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 # Generate softifacts
 In the Drasil, we call `genCode` to generate [softifacts](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/wikis/Advice-and-Checklists-for-Repos-(including-a-list-of-recommended-artifacts)), including executable code, documentation, logging file, and other auxiliary files. The `genCode` takes two parameters `Choices` and `CodeSpec`, and output a Haskell IO type.
 

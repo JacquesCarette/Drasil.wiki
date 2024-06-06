@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 Please see [Chunks](Chunks), [Recipes](Recipes), and [Information Encoding](Information-Encoding) for more details on the use of data types in Drasil.
 
 ## Using Haskell types for Drasil

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 The design and implementation of Drasil are not complete, but we suspect that there is almost enough functionality to use it on real projects.  We just need a little more information on how scientists/engineers typically develop code.  We have a research project with Olu that is looking at open source projects through their repositories.  What is currently missing is an investigation of smaller software projects - the ones that are created by end user developers to further their own research, but not shared externally.  The software might not be shared because the developer feels the scope is too small, or maybe because the developer does not know how to share code, and does not see any value in learning how.
 
 Our goal is to learn the following from non-public research software developers:

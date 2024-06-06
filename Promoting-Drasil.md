@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 Potential projects for promoting Drasil include the following:
 
 - [white paper on Generating Everything](https://github.com/JacquesCarette/Drasil/blob/whitePaperOnDrasil/Papers/WP_GenerateEverything/GenerateEverything.tex)

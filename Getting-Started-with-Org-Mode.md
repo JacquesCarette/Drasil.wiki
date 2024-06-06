@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 # Org Mode
 
 Given that we may expand Drasil in the future so that it can generate org mode files for emaccs, we will paste some relevant "getting started" links and information here.  With org mode we can write our documentation using a "markdown notation like" notation and we can mix the documentation with code as a literate document.  The org mode document (mixing documentation and code) can be exported to multiple formats, including html, LaTeX and code.

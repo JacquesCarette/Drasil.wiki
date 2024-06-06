@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 Perhaps a more programming-oriented way of thinking about [chunks](Chunks) is to view them as [lenses](https://hackage.haskell.org/package/lens). In functional programming (and Haskell specifically), [lenses](https://stackoverflow.com/questions/8307370/functional-lenses) are a popular method of getting and setting information in a [record type](http://learnyouahaskell.com/making-our-own-types-and-typeclasses). Although complex, these are used to make programming much easier and concise, as developers and users alike should not need to fiddle around with the record type syntax more than necessary. Instead, this provides an easy way of reading and writing information to chunks (which are all record types). Here is a great summary of lenses to get started: [Basic Lensing](https://www.schoolofhaskell.com/school/to-infinity-and-beyond/pick-of-the-week/basic-lensing).
 
 ## Defining Lenses

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 The word "attribute" comes from [Formal Concept Analysis](https://en.wikipedia.org/wiki/Formal_concept_analysis). Our context is different: we don't have what they call "objects" as pre-defined. Rather we are trying to discover our objects, by seeing them as those things that share a similar collection of attributes! Do see the [[Nuggets]] page for related thoughts.
 
 Investigating this, we drew the following diagram:

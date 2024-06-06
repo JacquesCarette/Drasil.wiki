@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 This page is for keeping track of the instances of the main `UnitalChunk` constructors, as discussed in [#3199](https://github.com/JacquesCarette/Drasil/issues/3199).
 
 # Summary of `UnitalChunk` constructors

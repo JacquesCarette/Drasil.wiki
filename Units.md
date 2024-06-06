@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 These are notes around the topic of units that need to be reorganized.
 
 - Wikipedia's page on [System of Measurement](https://en.wikipedia.org/wiki/System_of_measurement) points out that there are 'monetary units' as well

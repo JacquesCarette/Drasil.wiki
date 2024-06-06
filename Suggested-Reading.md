@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 > All of these papers are suggesting DSLs as future work, as far as I can tell, we are well ahead of others are making this a reality.
 >
 > https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/blob/ffcebd8967c05be2a2b3d5a3d73c2e31c7d0297b/SciCompAndSoftEngPapers/SimmEtAl2018.pdf

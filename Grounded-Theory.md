@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 # A reading list
 
 There is a semi-official online definition of Grounded Theory (GT) at [groundedtheory.com](http://www.groundedtheory.com/what-is-gt.aspx). That site is quite horrible. [What is Grounded Theory?](http://www.groundedtheoryonline.com/what-is-grounded-theory/) at [Grounded Theory online](http://www.groundedtheoryonline.com) is nicer. There's a 'How to do it' tab on that site which is a nice intro.  The [Resources page](http://www.groundedtheoryonline.com/bibliography-and-references/) lists several books in the sidebar that seem to be ones we should acquire - though most seem to be available in the library at McMaster, so they should be checked out from there first!  Having said all of that, I must say that the [Wikipedia page](https://en.wikipedia.org/wiki/Grounded_theory) is rather good, and is probably the best place to start.

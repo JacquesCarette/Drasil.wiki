@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 To see a more in-depth list of all documents about Drasil, visit the [`Presentations`](https://github.com/JacquesCarette/Drasil/tree/master/Presentations), [`People`](https://github.com/JacquesCarette/Drasil/tree/master/People), or [`Papers`](https://github.com/JacquesCarette/Drasil/tree/master/Papers) folders. Also check out some of the other Wiki pages for more programming-oriented documentation. The following is a list of all papers and documents written about Drasil, gathered for convenience:
 - [Position Paper: A Knowledge-Based Approach to Scientific Software Development](https://github.com/JacquesCarette/Drasil/blob/master/People/Dan/ICSE%20Workshop%20-%20SE4Science/ICSE_LiterateFrameworkForSCSoftware_LSS.pdf)
 - [GOOL: A Generic Object-Oriented Language](https://github.com/JacquesCarette/Drasil/blob/master/Papers/GOOL/GOOL.pdf) or download an extended version [here](https://arxiv.org/abs/1911.11824)

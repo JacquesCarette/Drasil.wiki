@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 # Printing Option -- Engineering Notation and Scientific Notation
 In drasil, Engineering Notation is currently set as default.
 ### Normalized Scientific Notation

@@ -1,3 +1,5 @@
+<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+
 There is a lot of work that's related, for various versions of 'related'. Right now, this page will be unclassified, but that also really ought to be done.
 
 Table of Contents:
