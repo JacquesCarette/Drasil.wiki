@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 This following list provides readings for generative programming (in relative decreasing order of importance) and was migrated from [this issue](https://gitlab.cas.mcmaster.ca/SEforSC/se4sc/-/issues/426) on GitLab.
 

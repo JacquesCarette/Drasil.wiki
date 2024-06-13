@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 To get started with Drasil, try running `make`. You can also run `make help` in `Drasil/code` to get a list of available commands, as well as some starting instructions. For convenience, we will list more Makefile information below, however it may not be as up-to-date as `make help`.
 

@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 Here are a few papers (and books) that are relevant:
 * One of the papers that got me really thinking along these lines (other than my own work on simplification) was Todd Veldhuizen's [Parsimony Principles for Software Components and Metalanguages](https://arxiv.org/abs/0707.4166). This one should be a must-read. Interestingly, Krzysztof Czarnecki understood the value of this at one point (see the abstract for this talk [Understanding Variability Abstraction](https://link.springer.com/chapter/10.1007/978-3-642-21347-2_1) at ICSR 2011), but didn't seem to pursue it aggressively. Todd had said similar things in [Software Libraries and Their Reuse: Entropy, Kolmogorov Complexity, and Zipf's Law](https://arxiv.org/abs/cs/0508023) where there is actually some empirical data.

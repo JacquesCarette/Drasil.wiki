@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 This is basically a hodge podge of stuff on "model driven", "model based" and other sundry "model XXX" that we ought to sort out. Some of it is also "domain XXX" stuff which is in the same general orbit.
 

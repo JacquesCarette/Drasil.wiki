@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 The traceability and dependence between knowledge currently in Drasil is not always explicit.  This makes it difficult to systematically analyze and reuse the existing information.  We don't currently explicitly know if an existing theory can be reused in another problem.  For instance, the equations for projectile motion only mention the translation of the body, not its orientation.  The fact that orientation is out of scope is not explicit in the current version of Projectile, so someone could naively use the existing theories inappropriately. A more formal version of the theories will also help with codifying the knowledge in the Drasil DSLs. 
 

@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 # Purpose of this Wiki
 This is a wiki to note a new way to think about symbol `Concepts` to be used in these SRS documents. This is to help with a number of current issues with capturing and rendering the knowledge. See [#91](https://github.com/JacquesCarette/literate-scientific-software/issues/91) or [#265](https://github.com/JacquesCarette/literate-scientific-software/issues/265) for example.

@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 To assist with progress on Drasil, we need to know the best practices for capturing and documenting (scientific and computing) knowledge.  We should also take advantage of any previous classifications and organizations of (scientific) knowledge.
 

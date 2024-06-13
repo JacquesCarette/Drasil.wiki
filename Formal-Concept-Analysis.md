@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 [Formal Concept Analysis](https://en.wikipedia.org/wiki/Formal_concept_analysis) provides some mathematical grounding to creating a 'lattice' of knowledge. This [blog post](https://golem.ph.utexas.edu/category/2013/09/formal_concept_analysis.html) from 2013 is a nice introduction to the core ideas (the first bits are general and understandable, and then it goes deep into category theory to explain the rest; most other introductions take a deep dive into lattice theory to achieve the same thing - in both cases, being obscure to those without the necessary background.)  There's [February 2022 follow-up](https://golem.ph.utexas.edu/category/2022/02/concepts_and_profunctor_nuclei.html) that is even more hard-core, but also shows that generalizations of the ideas are useful too.
 

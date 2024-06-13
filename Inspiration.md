@@ -1,4 +1,4 @@
-<small><i>Warning for Drasil Authors: This wiki should not be edited through the web GUI. Please use the wiki/ folder in the repository and follow the normal commit-PR workflow.</i></small>
+_Warning: Wiki should not be edited directly. Edit the files in the ./wiki/ folder instead and make a PR._
 
 Unlike the [Related Work](Related-Work) the work here has different aims and goals than Drasil. But it contains ideas that have inspired us. At a minimum, we reuse the ideas, but sometimes much more.
 
